@@ -5,7 +5,7 @@ const formats = ['imagem', 'carrossel'];
 export const maxPages = 12;
 const page = (id, title, body, art) => ({ id, title, body, art, alt: null, photo: null });
 export const firstDrafts = {
-  imagem: { placement: 'post', direction: '', pages: [page('original', 'O tempo da imagem', '', 'camera')] },
+  imagem: { placement: 'post', direction: '', pages: [page('original', 'Luz e vidro', '', 'luz')] },
   carrossel: { placement: 'post', direction: '', pages: [
     page('capa', 'Três olhares sobre a forma', '', 'camera'),
     page('meio', 'Linhas e espaço', 'A arquitetura convida a observar o que existe entre as formas.', 'arquitetura'),

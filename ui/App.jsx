@@ -201,6 +201,7 @@ export default function App() {
     const url = new URL(location.href);
     if (next === 'inicio') url.searchParams.delete('formato');
     else url.searchParams.set('formato', next);
+    url.searchParams.delete('prompts');
     url.hash = '';
     history.replaceState(history.state, '', url);
   }
@@ -292,7 +293,7 @@ export default function App() {
       <div className="nav wrap">
         <a className="brand" href="./" onClick={event => followTrail(event, 'inicio')} aria-label="Pauta, início"><img src={brand} alt="" width="32" height="32" />Pauta</a>
         <nav aria-label="Navegação principal">
-          {format === 'inicio' ? <a className="home-format-link" href="#trilhas">Formatos de post</a> : <PromptLibrary format={format} copy={copy} />}
+          {format === 'inicio' ? <a className="home-format-link" href="#publicar">Como publicar</a> : <PromptLibrary format={format} copy={copy} />}
         </nav>
       </div>
     </header>
@@ -355,6 +356,7 @@ export default function App() {
     </main>
     <footer className="footer wrap">
       <Button id="privacy-open" className="quiet" onClick={() => showModal('privacy')}><LockKeyhole aria-hidden="true" />Privacidade dos arquivos</Button>
+      {format !== 'inicio' && <a href="./#publicar">Como publicar</a>}
       <GuideButton id="agent-open" onClick={() => showModal('agent')}>Guia do agente</GuideButton>
       <a href={repo} target="_blank" rel="noopener noreferrer"><BookOpen aria-hidden="true" />Projeto no GitHub</a>
     </footer>

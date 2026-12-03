@@ -8,6 +8,8 @@ import print from '../../assets/studio-print.webp';
 import cameraThumb from '../../assets/studio-cover-thumb.webp';
 import architectureThumb from '../../assets/studio-architecture-thumb.webp';
 import printThumb from '../../assets/studio-print-thumb.webp';
+import light from '../../assets/folhas-de-luz.webp';
+import lightThumb from '../../assets/folhas-de-luz-thumb.webp';
 import './art-library.css';
 
 const TextureMaker = lazy(() => import('./TextureMaker.jsx'));
@@ -16,6 +18,7 @@ export const artLibrary = [
   { id: 'camera', label: 'Câmera', src: camera, thumb: cameraThumb, alt: 'Câmera analógica de metal e couro sobre papel laranja, sob luz lateral.' },
   { id: 'arquitetura', label: 'Arquitetura', src: architecture, thumb: architectureThumb, alt: 'Paredes de concreto azul com uma janela redonda e sombra diagonal.' },
   { id: 'impressao', label: 'Serigrafia', src: print, thumb: printThumb, alt: 'Mão puxando um rodo de madeira com tinta amarela sobre uma tela verde.' },
+  { id: 'luz', label: 'Luz e vidro', src: light, thumb: lightThumb, alt: 'Lâminas de acrílico azul e verde refletidas sobre vidro escuro.' },
 ];
 const options = artLibrary.map(({ id, label, thumb }) => ({ value: id, label, src: thumb }));
 

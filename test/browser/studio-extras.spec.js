@@ -5,7 +5,7 @@ import { unzipSync, strFromU8 } from 'fflate';
 test('quem ainda não posta pode pedir ideias sobre tecnologia ou personalizar um modelo', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read','clipboard-write']);
   await page.goto('./?prompts=1');
-  const library = page.getByRole('dialog', { name: 'Ideias e prompts' });
+  const library = page.locator('.home-prompt-panel');
   await library.getByRole('button', { name: 'Notícias de tecnologia', exact: true }).click();
   await library.getByText('Personalizar público e frequência', { exact: true }).click();
   await library.getByLabel('Quem você quer alcançar?', { exact: false }).fill('Quem está estudando redes.');
@@ -14,7 +14,6 @@ test('quem ainda não posta pode pedir ideias sobre tecnologia ou personalizar u
   expect(ideas).toContain('Notícias de tecnologia');
   expect(ideas).toContain('Quem está estudando redes.');
   expect(ideas.toLowerCase()).toContain('fonte');
-  await page.getByRole('button', { name: 'Encontrar uma ideia', exact: true }).click();
   await library.getByRole('button', { name: 'Modelos de post' }).click();
   await library.getByLabel('Buscar modelo').fill('xyz-inexistente');
   await expect(library.getByText('Nenhum modelo encontrado.', {exact:false})).toBeVisible();
