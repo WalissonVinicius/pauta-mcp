@@ -1,0 +1,23 @@
+# Créditos dos componentes do editor
+
+O editor Pauta inclui adaptações dos seguintes componentes. Os arquivos indicados conservam as licenças de seus autores. Os arquivos CSS de mesmo nome fazem parte de cada adaptação.
+
+| Componente no Pauta | Origem e versão | Adaptação |
+| --- | --- | --- |
+| [BlurText](BlurText.jsx) | [React Bits · BlurText](https://github.com/DavidHDev/react-bits/tree/1eeb6f105c68b964289d85dabbe84a1d551f3797/src/content/TextAnimations/BlurText) | Entrada por palavra dentro do título, texto contínuo para leitores de tela e movimento reduzido. |
+| [SpotlightCard](SpotlightCard.jsx) | [React Bits · SpotlightCard](https://github.com/DavidHDev/react-bits/tree/1eeb6f105c68b964289d85dabbe84a1d551f3797/src/content/Components/SpotlightCard) | Destaque por ponteiro na superfície do roteiro, com dimensões definidas pelo editor. |
+| [StarBorder](StarBorder.jsx) | [React Bits · StarBorder](https://github.com/DavidHDev/react-bits/tree/1eeb6f105c68b964289d85dabbe84a1d551f3797/src/content/Animations/StarBorder) | Borda do botão de cópia, movimento por foco ou ponteiro e suporte a movimento reduzido. |
+| [GridPattern](GridPattern.jsx) | [Magic UI · GridPattern](https://github.com/magicuidesign/magicui/blob/2ef6969696aa8ddea19dbaf9a77536285e318694/apps/www/registry/magicui/grid-pattern.tsx) | O padrão SVG usa as cores do editor e estilos locais. |
+| [PaperSurface](PaperSurface.jsx) | [Paper Design · Dithering](https://github.com/paper-design/shaders/blob/0b37965274993bdc37217cdb70bbbed6360a3b40/packages/shaders-react/src/shaders/dithering.tsx) | O shader oficial do pacote `@paper-design/shaders-react` 0.0.84 desenha a retícula azul do roteiro. Em telas pequenas, movimento reduzido e navegadores sem WebGL 2, a camada usa a retícula em CSS. [Licença Apache-2.0](https://github.com/paper-design/shaders/blob/0b37965274993bdc37217cdb70bbbed6360a3b40/LICENSE). |
+
+Os componentes do **React Bits** são de David Haz e foram integrados ao Pauta sob a [MIT + Commons Clause](licenses/react-bits.txt). Essa licença autoriza o uso em aplicações, sites e produtos e restringe a redistribuição, venda e sublicenciamento dos componentes avulsos ou em pacotes. O componente da **Magic UI** usa a [licença MIT da Magic UI](licenses/magic-ui.txt).
+
+### Aviso distribuído com Paper Shaders
+
+```text
+Paper Shaders
+Copyright 2026 Paper
+
+Powered by Paper Shaders:
+https://shaders.paper.design
+```

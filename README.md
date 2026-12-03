@@ -2,7 +2,7 @@
 
 Escreva um post para o LinkedIn com a IA que você já usa. O Pauta ajuda a encontrar uma história em um projeto, um aprendizado ou uma oportunidade. Você conversa com a IA, ajusta o texto no seu tom e leva a versão final para o LinkedIn.
 
-**[Abrir o editor](https://walissonvinicius.github.io/pauta-mcp/)** · [Instruções para a IA](skills/pauta/SKILL.md) · [Coleção Bruno](bruno/) · [Testes no GitHub](https://github.com/WalissonVinicius/pauta-mcp/actions/workflows/check.yml)
+**[Abrir o editor](https://pauta.walisson.dev/)** · [Instruções para a IA](skills/pauta/SKILL.md) · [Coleção Bruno](bruno/) · [Testes no GitHub](https://github.com/WalissonVinicius/pauta-mcp/actions/workflows/check.yml)
 
 ## Comece na sua conversa
 
@@ -65,15 +65,35 @@ No Windows, use um caminho como `C:/projetos/pauta-mcp/bin/pauta-mcp.js`. O serv
 
 ## Onde o texto fica
 
-A conversa e o uso do modelo acontecem no serviço de IA escolhido pela pessoa, de acordo com o plano e as regras desse serviço. O Pauta é gratuito e o código tem licença MIT.
+A conversa e o uso do modelo acontecem no serviço de IA escolhido pela pessoa, de acordo com o plano e as regras desse serviço. O Pauta é gratuito. O código próprio usa a licença MIT. Os componentes de terceiros conservam as licenças de seus autores.
 
-- **Editor.** O rascunho é salvo no navegador em uso. **Descartar** apaga a cópia local. Um link com outro rascunho pede confirmação antes de substituir o texto existente.
+- **Editor.** O rascunho é salvo no navegador e no endereço em que você escreveu. **Descartar** apaga a cópia local. Um link com outro rascunho pede confirmação antes de substituir o texto existente. Para recuperar um rascunho criado no endereço anterior, abra o [editor no GitHub Pages](https://walissonvinicius.github.io/pauta-mcp/).
 - **Link de revisão.** O texto viaja no fragmento, depois de `#p=`. Quem receber o link completo consegue ler o conteúdo. A página retira o fragmento da barra de endereço depois de processá-lo.
 - **MCP remoto.** Ao chamar `prepare_review`, o agente envia aquele texto à função no Supabase para montar o link. O código processa a requisição em memória. Pelo conector local, essa operação acontece no seu computador. Nenhuma das duas opções precisa de banco de dados ou conta do LinkedIn.
 
 ## Desenvolver e testar
 
-O frontend consiste em arquivos estáticos em [web/](web/). A [Edge Function](supabase/functions/pauta-api/) e o conector local usam a mesma implementação das ferramentas.
+Use Node.js 22.12 ou mais recente para desenvolver a interface.
+
+O editor usa React e Vite. A [interface](ui/App.jsx) importa as mesmas perguntas oferecidas pelo MCP e usa componentes de React Bits, Magic UI, Radix UI e Headless UI, com ícones Lucide. A mascote é o [livro da galeria Open Bot Avatar](https://github.com/DominikScholz/open-bot-avatar/blob/e10afe49d46da8ffcc6545f5d6e8ba1de4ea8c5d/gallery/book.json), renderizado localmente com a versão 0.5.2. Os créditos dos componentes adaptados e as condições da licença MIT + Commons Clause do React Bits estão no [registro de componentes](ui/components/NOTICE.md). A [Edge Function](supabase/functions/pauta-api/) e o conector local usam a mesma implementação das ferramentas.
+
+### Peças da interface
+
+| Onde aparece | Origem |
+| --- | --- |
+| Entrada do título, iluminação do cartão e borda do botão de instruções | [React Bits](https://reactbits.dev/) |
+| Textura do papel atrás das perguntas | [Paper Shaders](https://shaders.paper.design/) |
+| Grade atrás da prévia do post | [Magic UI](https://github.com/magicuidesign/magicui) |
+| Confirmação no botão de copiar o texto | [Componentry](https://github.com/harshjdhv/componentry/blob/12026e250aad985eeaaea01d0710b0e3a13dbd04/apps/web/components/copy-button.tsx) |
+| Dicas nos controles da prévia | [Rare UI](https://rareui.com) · [código da dica](https://github.com/swamimalode07/rare-ui/blob/93fd24e62ac8392786075a16772cf770d3b64478/components/Tooltip.tsx) |
+| Silhueta do post na prévia vazia | [Skullet](https://github.com/lochie/skullet) |
+| Livro que acompanha as perguntas | [Open Bot Avatar](https://github.com/DominikScholz/open-bot-avatar) |
+| Destaque do endereço MCP ao abrir o guia | [Border Beam, de Libraries.dev](https://github.com/Jakubantalik/Libraries.dev/tree/a1b5bde2fb00fcecc4143f0f1d516f3bb5e5759a/packages/border-beam) |
+| Marca-texto no guia para usar sua IA | [Hero Highlight, da Aceternity UI](https://ui.aceternity.com/components/hero-highlight) |
+
+O desenho e a revisão de usabilidade seguiram as referências [Taste Skill](https://github.com/Leonxlnx/taste-skill) e [Impeccable](https://github.com/pbakaus/impeccable). Os avisos de licença acompanham a distribuição estática em `dist/licenses/`.
+
+No primeiro build, o Pauta obtém o Hero Highlight diretamente do registro gratuito da Aceternity e confere o hash do componente. O site publicado serve os arquivos no próprio domínio. [Origem e condições da Aceternity](ui/components/aceternity/NOTICE.md)
 
 ~~~sh
 npm ci
@@ -91,6 +111,8 @@ Para usar no desenvolvimento, rode `npm run web` (editor em `http://127.0.0.1:43
 
 ### Hospedar sua cópia
 
-Sirva `web/` em uma hospedagem estática HTTPS. Para ter um conector próprio, publique a função `pauta-api` em um projeto Supabase e configure `PAUTA_REVIEW_URL` com a URL exata do seu editor. O endereço da função para exibição no frontend fica em [web/config.js](web/config.js). A função tem acesso público, processa apenas as duas ferramentas editoriais e não precisa de tabelas, migrações ou segredos de IA. O [workflow do GitHub](.github/workflows/check.yml) publica o editor depois que os testes passam, com Pages configurado para **GitHub Actions**.
+Rode `npm run build` e sirva `dist/` por HTTPS. Na Vercel, importe o repositório com a [configuração incluída](vercel.json). Também é possível usar GitHub Pages com a origem **GitHub Actions**. O [workflow](.github/workflows/check.yml) testa e publica a mesma saída estática.
+
+Para ter um conector próprio, publique a função `pauta-api` em um projeto Supabase e configure `PAUTA_REVIEW_URL` com a URL do seu editor. O endereço do conector exibido no frontend fica em [web/config.js](web/config.js). A função processa as duas ferramentas editoriais em memória.
 
 Contribuições com exemplos de uso, melhorias nos roteiros e correções são bem-vindas. Use histórias fictícias ou exemplos que você tenha permissão para compartilhar. [Licença do projeto](LICENSE)

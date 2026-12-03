@@ -1,6 +1,6 @@
 const versions = ["2025-11-25", "2025-06-18", "2025-03-26"];
 const maxBodyBytes = 32768;
-const guides = {
+export const guides = {
   projeto: {
     questions: ["O que você queria resolver e para quem?", "Que decisão foi sua?", "O que mudou e como você percebeu?"],
     outline: ["Situação concreta", "Uma escolha e seu motivo", "Resultado observado ou o que ainda está em teste"]

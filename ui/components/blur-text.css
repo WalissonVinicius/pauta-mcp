@@ -1,0 +1,13 @@
+.pauta-blur-reader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  user-select: none;
+}
+.pauta-blur-piece { display: inline-block; }
+@media (prefers-reduced-motion: reduce) {
+  .pauta-blur-piece { transform: none !important; filter: none !important; opacity: 1 !important; }
+}

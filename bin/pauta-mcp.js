@@ -2,7 +2,7 @@
 import { createInterface } from "node:readline";
 import { dispatchText } from "../supabase/functions/pauta-api/mcp.js";
 
-const reviewUrl = new URL(process.env.PAUTA_REVIEW_URL || "https://walissonvinicius.github.io/pauta-mcp/");
+const reviewUrl = new URL(process.env.PAUTA_REVIEW_URL || "https://pauta.walisson.dev/");
 if (reviewUrl.protocol !== "https:" && !(reviewUrl.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(reviewUrl.hostname))) {
   throw new Error("PAUTA_REVIEW_URL must use HTTPS or a loopback HTTP address.");
 }

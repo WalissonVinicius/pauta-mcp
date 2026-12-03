@@ -1,0 +1,311 @@
+import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { Button, Input, Textarea } from '@headlessui/react';
+import * as Dialog from '@radix-ui/react-dialog';
+import * as ToggleGroup from '@radix-ui/react-toggle-group';
+import { useReducedMotion } from 'motion/react';
+import {
+  ArrowDown, ArrowUpRight, BookOpen, BriefcaseBusiness, Check, CircleHelp,
+  Code2, Copy, FileText, FolderOpen, Lightbulb, LockKeyhole, Monitor, PencilLine,
+  Smartphone, Trash2, UserRound, X,
+} from 'lucide-react';
+import SpotlightCard from './components/SpotlightCard.jsx';
+import StarBorder from './components/StarBorder.jsx';
+import BlurText from './components/BlurText.jsx';
+import { GridPattern } from './components/GridPattern.jsx';
+import PaperSurface from './components/PaperSurface.jsx';
+import { CopyButton } from './components/CopyButton.jsx';
+import Tooltip from './components/Tooltip.jsx';
+import PautaHighlight from './components/aceternity/PautaHighlight.jsx';
+import { guides } from '../supabase/functions/pauta-api/mcp.js';
+import { MCP_URL } from '../web/config.js';
+import brand from '../web/assets/mark.svg';
+import notebook from '../web/assets/pauta-book.svg';
+
+const repo = 'https://github.com/WalissonVinicius/pauta-mcp';
+const BorderBeam = lazy(() => import('border-beam').then(module => ({ default: module.BorderBeam })));
+const EmptyPostSkeleton = lazy(() => import('./components/skullet/EmptyPostSkeleton.jsx'));
+const draftKey = 'pauta.draft.v1';
+const limit = 3000;
+const topics = {
+  projeto: { name: 'Projeto', title: 'Conte um projeto', icon: FolderOpen },
+  aprendizado: { name: 'Aprendizado', title: 'Conte um aprendizado', icon: Lightbulb },
+  oportunidade: { name: 'Oportunidade', title: 'Apresente uma oportunidade', icon: BriefcaseBusiness },
+};
+
+function readSavedDraft() {
+  try { return { text: localStorage.getItem(draftKey) || '', writable: true }; }
+  catch { return { text: '', writable: false }; }
+}
+
+function decodeReview(encoded) {
+  if (encoded.length > 70000 || !/^[A-Za-z0-9_-]+$/.test(encoded)) throw new Error('invalid');
+  const binary = atob(encoded.replace(/-/g, '+').replace(/_/g, '/'));
+  const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+  const draft = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+  if (typeof draft?.text !== 'string' || !draft.text.trim() || [...draft.text].length > limit) throw new Error('invalid');
+  return draft.text;
+}
+
+function instructions(kind) {
+  return [
+    'Quero escrever um post para meu perfil no LinkedIn em português do Brasil.',
+    'Roteiro escolhido: ' + kind + '.',
+    'Faça uma pergunta por vez. Aproveite o que eu já contei e preserve meu jeito de falar.',
+    ...guides[kind].questions.map((question, index) => (index + 1) + '. ' + question),
+    'Monte um rascunho com até 3.000 caracteres usando os fatos que eu trouxer. Mostre o texto para eu revisar.',
+    'Se você tiver o conector MCP do Pauta, use prepare_review com o texto aprovado e me devolva o link. Caso contrário, entregue o texto pronto para copiar.',
+    'Guia: ' + repo,
+  ].join('\n');
+}
+
+function Brief({ kind, setKind, copy }) {
+  const topic = topics[kind];
+  return <section className="brief layout" aria-labelledby="brief-heading">
+    <div className="brief-copy">
+      <h1 id="brief-heading">O que você<br /><em><BlurText text="quer contar?" /></em></h1>
+      <p>Escolha um roteiro e copie as perguntas para a IA que você já usa.</p>
+      <ToggleGroup.Root type="single" value={kind} onValueChange={value => value && setKind(value)}
+        aria-label="Escolha um roteiro" className="topics">
+        {Object.entries(topics).map(([key, item]) => <ToggleGroup.Item key={key} value={key} data-kind={key}>
+          <item.icon aria-hidden="true" />{item.name}
+        </ToggleGroup.Item>)}
+      </ToggleGroup.Root>
+      <div className="brief-actions">
+        <StarBorder id="copy-instructions" type="button" color="#bdcdff"
+          onClick={() => copy(instructions(kind), 'Roteiro copiado. Cole na conversa com a sua IA.')}>
+          <Copy aria-hidden="true" /> Copiar instruções para minha IA
+        </StarBorder>
+        <a href="#editor" className="draft-shortcut">Ir ao rascunho <ArrowDown aria-hidden="true" /></a>
+      </div>
+    </div>
+    <SpotlightCard className="brief-stage" spotlightColor="rgba(167, 191, 255, 0.18)">
+      <PaperSurface />
+      <div className="sheet-stack">
+        <div className="prompt-sheet" key={kind}>
+          <div className="sheet-heading">
+            <div><span className="sheet-label">Roteiro para sua IA</span><h2>{topic.title}</h2></div>
+            <img className="book-mascot" src={notebook} alt="" width="58" height="58" />
+          </div>
+          <ol className="questions">{guides[kind].questions.map(question => <li key={question}>{question}</li>)}</ol>
+        </div>
+      </div>
+    </SpotlightCard>
+  </section>;
+}
+
+function PostPreview({ text }) {
+  const [view, setView] = useState('desktop');
+  return <section className="preview-area" aria-labelledby="preview-title">
+    <header className="section-head">
+      <h2 id="preview-title">Prévia do post</h2>
+      <ToggleGroup.Root type="single" aria-label="Largura da prévia" value={view}
+        onValueChange={value => value && setView(value)} className="view-modes">
+        <Tooltip label="Computador"><ToggleGroup.Item value="desktop" data-view="desktop" aria-label="Prévia de computador"><Monitor /></ToggleGroup.Item></Tooltip>
+        <Tooltip label="Celular" align="end"><ToggleGroup.Item value="mobile" data-view="mobile" aria-label="Prévia de celular"><Smartphone /></ToggleGroup.Item></Tooltip>
+      </ToggleGroup.Root>
+    </header>
+    <div className="proof-stage">
+      <GridPattern width={13} height={13} className="preview-grid" />
+      <article className={'post ' + view} id="preview">
+        <header className="post-head">
+          <span className="avatar" aria-hidden="true"><UserRound /></span>
+          <div><strong>Seu perfil</strong><span>Prévia ilustrativa</span></div>
+          <span className="network">LinkedIn</span>
+        </header>
+        {text.trim() ? <p id="preview-text" dir="auto">{text}</p> :
+          <div id="empty-preview" className="preview-empty">
+            <Suspense fallback={null}><EmptyPostSkeleton /></Suspense>
+            <p>Seu texto aparece aqui enquanto você escreve.</p>
+          </div>}
+      </article>
+    </div>
+  </section>;
+}
+
+const dialogContent = {
+  agent: ['Guia do agente', <>Envie o roteiro do Pauta à <PautaHighlight>sua IA</PautaHighlight>. Ela usa suas respostas para preparar um texto que você pode trazer para o editor.</>],
+  privacy: ['Seu rascunho', 'O editor guarda o texto neste navegador. Use Descartar para apagar a cópia local.'],
+  discard: ['Descartar o rascunho?', 'O texto salvo neste navegador será apagado.'],
+  import: ['Abrir outro rascunho?', 'Você já tem um texto salvo. Copie o atual antes de substituí-lo se quiser guardar os dois.'],
+  manual: ['Copiar manualmente', 'Seu navegador bloqueou a cópia. Selecione o conteúdo e use a opção Copiar do seu dispositivo.'],
+};
+
+function AgentEndpoint() {
+  const [highlight, setHighlight] = useState(true);
+  const reduced = useReducedMotion();
+  useEffect(() => {
+    const timeout = setTimeout(() => setHighlight(false), 1650);
+    return () => clearTimeout(timeout);
+  }, []);
+  return <div className="endpoint">
+    <label htmlFor="mcp-address">Endereço do conector MCP</label>
+    <div className="endpoint-field">
+      <Input id="mcp-address" readOnly value={MCP_URL} onFocus={event => event.target.select()} />
+      {highlight && !reduced && <Suspense fallback={null}>
+        <BorderBeam className="endpoint-beam" size="sm" theme="light" colorVariant="ocean"
+          staticColors strength={.65} duration={1.5} borderRadius={6} aria-hidden="true"><span /></BorderBeam>
+      </Suspense>}
+    </div>
+  </div>;
+}
+
+export default function App() {
+  const [saved] = useState(readSavedDraft);
+  const [text, setText] = useState(saved.text);
+  const [writable, setWritable] = useState(saved.writable);
+  const [kind, setKind] = useState('projeto');
+  const [message, setMessage] = useState('');
+  const [modal, setModal] = useState(null);
+  const [pending, setPending] = useState('');
+  const [manual, setManual] = useState('');
+  const editor = useRef(null);
+  const previousFocus = useRef(null);
+  const currentText = useRef(text);
+  const count = [...text].length;
+  const tooLong = count > limit;
+
+  function updateText(value) {
+    currentText.current = value;
+    setText(value);
+    try {
+      if (value) localStorage.setItem(draftKey, value);
+      else localStorage.removeItem(draftKey);
+      setWritable(true);
+    } catch { setWritable(false); }
+  }
+
+  function showModal(name) {
+    previousFocus.current = document.activeElement;
+    setModal(name);
+  }
+
+  function acceptDraft(value) {
+    updateText(value);
+    setMessage('Rascunho recebido. Você pode editar o texto abaixo.');
+    requestAnimationFrame(() => document.getElementById('editor')?.scrollIntoView({ block: 'start' }));
+  }
+
+  useEffect(() => {
+    function importFromURL() {
+      if (!location.hash.startsWith('#p=')) return;
+      try {
+        const draft = decodeReview(location.hash.slice(3));
+        if (currentText.current && currentText.current !== draft) {
+          setPending(draft);
+          showModal('import');
+        } else acceptDraft(draft);
+      } catch { setMessage('Este link de revisão é inválido. Peça um novo link à sua IA ou cole o texto no editor.'); }
+      history.replaceState(history.state, '', location.pathname + location.search);
+    }
+    importFromURL();
+    window.addEventListener('hashchange', importFromURL);
+    return () => window.removeEventListener('hashchange', importFromURL);
+  }, []);
+
+  async function copy(value, success) {
+    try {
+      await navigator.clipboard.writeText(value);
+      setMessage(success);
+      return true;
+    } catch {
+      setManual(value);
+      showModal('manual');
+      return false;
+    }
+  }
+
+  function close() { setModal(null); setPending(''); }
+  return <>
+    <a className="skip-link" href="#editor">Ir ao editor</a>
+    <header className="masthead">
+      <div className="nav layout">
+        <a className="brand" href="./" aria-label="Pauta, início"><img src={brand} alt="" width="32" height="32" />Pauta</a>
+        <nav aria-label="Navegação principal">
+          <Button className="nav-link" id="agent-open" onClick={() => showModal('agent')}><Code2 aria-hidden="true" />Guia do agente</Button>
+          <a className="github" href={repo} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight aria-hidden="true" /></a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <Brief kind={kind} setKind={setKind} copy={copy} />
+      <div className="workspace-wrap">
+        <div id="editor" className="workspace layout" tabIndex="-1">
+          <section className="editor-area" aria-labelledby="draft-title">
+            <header className="section-head">
+              <h2 id="draft-title">Seu rascunho</h2>
+              <span className="save-state" id="save-state">{writable && text ? <Check aria-hidden="true" /> : <FileText aria-hidden="true" />}
+                {!writable ? 'Somente nesta tela' : text ? 'Salvo neste navegador' : 'Neste navegador'}
+              </span>
+            </header>
+            <div className={'editor-paper' + (tooLong ? ' over-limit' : '')}>
+              <label className="sr-only" htmlFor="post-text">Texto da publicação</label>
+              <Textarea ref={editor} id="post-text" spellCheck value={text} aria-invalid={tooLong}
+                aria-describedby="text-count text-error" placeholder="Cole aqui o rascunho da sua IA ou comece a escrever…"
+                onChange={event => { updateText(event.target.value); setMessage(''); }} />
+              <div className="editor-meta">
+                <PencilLine aria-hidden="true" />
+                <span id="text-count">{count.toLocaleString('pt-BR')} / 3.000 caracteres</span>
+              </div>
+            </div>
+            <p id="text-error" className="field-error" hidden={!tooLong}>Encurte o texto para até 3.000 caracteres.</p>
+            <div className="editor-actions">
+              <CopyButton id="copy" className="primary" disabled={!text.trim() || tooLong} onCopy={() => copy(text, 'Texto copiado. Cole o rascunho no LinkedIn para publicar.')} />
+              <a id="linkedin-open" className="secondary" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener noreferrer">Abrir LinkedIn<ArrowUpRight aria-hidden="true" /></a>
+              <Button id="discard" className="quiet discard" aria-label="Descartar rascunho" title="Descartar rascunho" disabled={!text} onClick={() => showModal('discard')}><Trash2 aria-hidden="true" /></Button>
+            </div>
+          </section>
+          <PostPreview text={text} />
+        </div>
+      </div>
+    </main>
+    <footer className="footer layout">
+      <Button id="privacy-open" className="quiet" onClick={() => showModal('privacy')}><LockKeyhole aria-hidden="true" />Privacidade do rascunho</Button>
+      <a href={repo + '/blob/main/skills/pauta/SKILL.md'} target="_blank" rel="noopener noreferrer"><BookOpen aria-hidden="true" />Roteiro no GitHub</a>
+    </footer>
+    <div id="message" className={'notice' + (message ? ' visible' : '')} role="status" aria-live="polite">
+      {message && <><CircleHelp aria-hidden="true" />{message}<Button aria-label="Dispensar aviso" onClick={() => setMessage('')}><X /></Button></>}
+    </div>
+    <Dialog.Root open={Boolean(modal)} onOpenChange={open => { if (!open) close(); }}>
+      {modal && <Dialog.Portal>
+        <Dialog.Overlay className="dialog-overlay" />
+        <Dialog.Content className="dialog-content" id={modal + '-dialog'}
+          onOpenAutoFocus={event => {
+            if (modal === 'manual') {
+              event.preventDefault();
+              const field = document.getElementById('manual-copy-text');
+              field?.focus(); field?.select();
+            }
+          }}
+          onCloseAutoFocus={event => {
+            event.preventDefault();
+            const target = previousFocus.current;
+            if (target && target !== document.body && target.isConnected && !target.disabled) target.focus();
+            else editor.current?.focus({ preventScroll: true });
+          }}>
+          <Dialog.Close asChild><Button className="dialog-x" aria-label="Fechar"><X /></Button></Dialog.Close>
+          <Dialog.Title>{dialogContent[modal][0]}</Dialog.Title>
+          <Dialog.Description>{dialogContent[modal][1]}</Dialog.Description>
+          {modal === 'agent' && <>
+            {MCP_URL && <AgentEndpoint />}
+            <p>Com MCP, o agente pode devolver um link que já abre seu texto no editor.</p>
+            <a className="primary" href={repo + '#para-agentes'} target="_blank" rel="noopener noreferrer">Ver guia no GitHub<ArrowUpRight /></a>
+          </>}
+          {modal === 'privacy' && <>
+            <p>Quem recebe um link de revisão completo consegue ler o texto no trecho após o sinal #. O MCP remoto recebe o rascunho para montar o link. Com o conector local, essa etapa acontece no seu computador.</p>
+            <p>A publicação acontece quando você cola e confirma o texto no próprio LinkedIn.</p>
+            <p>Começou no endereço antigo? Seu rascunho continua no <a href="https://walissonvinicius.github.io/pauta-mcp/" target="_blank" rel="noopener noreferrer">editor do GitHub Pages</a>. Abra lá e copie o texto para cá.</p>
+          </>}
+          {modal === 'manual' && <Textarea id="manual-copy-text" aria-label="Conteúdo para copiar" readOnly value={manual} />}
+          {(modal === 'discard' || modal === 'import') && <div className="modal-actions">
+            <Dialog.Close asChild><Button className="secondary">{modal === 'discard' ? 'Continuar editando' : 'Manter o meu'}</Button></Dialog.Close>
+            {modal === 'discard' ? <Button className="primary" id="confirm-discard" onClick={() => {
+              updateText(''); close(); setMessage('Rascunho descartado.');
+            }}>Descartar rascunho</Button> : <Button className="primary" id="confirm-import" onClick={() => {
+              acceptDraft(pending); close();
+            }}>Usar texto do link</Button>}
+          </div>}
+        </Dialog.Content>
+      </Dialog.Portal>}
+    </Dialog.Root>
+  </>;
+}

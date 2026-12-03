@@ -1,0 +1,64 @@
+.star-border-container {
+  position: relative;
+  display: inline-grid;
+  isolation: isolate;
+  align-items: stretch;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--pauta-star-radius, .65rem);
+  padding: var(--pauta-star-thickness, 1px);
+  background: var(--pauta-star-border, currentColor);
+  font: inherit;
+  cursor: pointer;
+}
+
+.star-border-container:disabled { opacity: .55; cursor: default; }
+.star-border-container:focus-visible { outline: 3px solid Highlight; outline-offset: 3px; }
+
+.star-border-bottom, .star-border-top {
+  position: absolute;
+  z-index: -1;
+  width: 300%;
+  height: 70%;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: .75;
+}
+.star-border-bottom { bottom: -10%; right: -250%; }
+.star-border-top { top: -10%; left: -250%; }
+.star-border-content {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  padding: var(--pauta-star-padding, .75rem 1rem);
+  border: 1px solid var(--pauta-star-border, transparent);
+  border-radius: inherit;
+  background: var(--pauta-star-background, #192124);
+  color: var(--pauta-star-text, white);
+  font: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .star-border-container:not(:disabled):is(:hover, :focus-visible) > .star-border-bottom {
+    animation-name: pauta-star-bottom;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+  }
+  .star-border-container:not(:disabled):is(:hover, :focus-visible) > .star-border-top {
+    animation-name: pauta-star-top;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+  }
+}
+@keyframes pauta-star-bottom {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(-100%); opacity: 0; }
+}
+@keyframes pauta-star-top {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}

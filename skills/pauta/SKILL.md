@@ -32,4 +32,4 @@ Com MCP conectado, `start_post` devolve perguntas e uma estrutura. Escolha o `ki
 
 O texto no chat já é uma entrega completa. Para revisar no navegador com MCP, chame `prepare_review` com o campo `text`. Mostre a URL exatamente como veio, em um link **Revisar no Pauta**. O fragmento depois de `#p=` contém o rascunho. Quem receber o link completo pode ler o texto.
 
-Se o MCP estiver indisponível, entregue o mesmo texto no chat e o link do [editor Pauta](https://walissonvinicius.github.io/pauta-mcp/) para a pessoa colá-lo, editá-lo e copiá-lo. A publicação fica com a pessoa no próprio LinkedIn.
+Se o MCP estiver indisponível, entregue o mesmo texto no chat e o link do [editor Pauta](https://pauta.walisson.dev/) para a pessoa colá-lo, editá-lo e copiá-lo. A publicação fica com a pessoa no próprio LinkedIn.

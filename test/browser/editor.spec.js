@@ -54,3 +54,36 @@ test('o limite de caracteres conta emojis e o texto permanece editável', async 
   await expect(page.locator('#text-error')).toBeVisible();
   await expect(page.locator('#copy')).toBeDisabled();
 });
+
+test('o roteiro usa as perguntas do agente e o guia devolve o foco ao fechar', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./');
+  await page.locator('[data-kind="oportunidade"]').click();
+  await expect(page.getByRole('heading', { name: 'Apresente uma oportunidade' })).toBeVisible();
+  await expect(page.locator('.questions li')).toHaveCount(3);
+  await expect(page.locator('.questions')).toContainText('Que trabalho procura ou oferece?');
+  await page.locator('#agent-open').click();
+  await expect(page.getByRole('dialog')).toHaveAccessibleName('Guia do agente');
+  await expect(page.locator('#mcp-address')).toHaveValue(/\/mcp$/);
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.locator('#agent-open')).toBeFocused();
+});
+
+test('o editor funciona com movimento reduzido e oferece cópia manual quando necessário', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {
+    configurable: true, value: { writeText: async () => { throw new Error('Clipboard unavailable'); } }
+  }));
+  await page.goto('./');
+  await expect(page.locator('#empty-preview')).toBeVisible();
+  await expect(page.locator('.pauta-paper-surface canvas')).toHaveCount(0);
+  const text = 'Um detalhe que aprendi enquanto escrevia.';
+  await page.locator('#post-text').fill(text);
+  await expect(page.locator('#empty-preview')).toHaveCount(0);
+  await page.locator('#copy').click();
+  await expect(page.getByRole('dialog')).toHaveAccessibleName('Copiar manualmente');
+  await expect(page.locator('#manual-copy-text')).toHaveValue(text);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#copy')).toBeFocused();
+});

@@ -1,0 +1,15 @@
+.pauta-post-skeleton {
+  --skullet-animation: none;
+  --skullet-base: #e2e5e3;
+  --skullet-highlight: #e2e5e3;
+  --skullet-radius: 3px;
+  max-width: 100%;
+  pointer-events: none;
+}
+
+.pauta-post-skeleton-lines {
+  display: grid;
+  gap: .35rem;
+  font-size: .82rem;
+  line-height: 1.3;
+}
