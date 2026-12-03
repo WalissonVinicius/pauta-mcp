@@ -292,8 +292,7 @@ export default function App() {
       <div className="nav wrap">
         <a className="brand" href="./" onClick={event => followTrail(event, 'inicio')} aria-label="Pauta, início"><img src={brand} alt="" width="32" height="32" />Pauta</a>
         <nav aria-label="Navegação principal">
-          <div className="nav-library"><PromptLibrary format={format} copy={copy} /></div>
-          <GuideButton id="agent-open" onClick={() => showModal('agent')}>Guia do agente</GuideButton>
+          {format === 'inicio' ? <a className="home-format-link" href="#trilhas">Formatos de post</a> : <PromptLibrary format={format} copy={copy} />}
         </nav>
       </div>
     </header>
@@ -303,7 +302,7 @@ export default function App() {
       <section className="studio-shell-body" aria-labelledby="studio-title" hidden={format === 'inicio'}>
       {format !== 'inicio' && <header className="studio-toolbar wrap">
         <div className="studio-trail-title">
-          <a href="./" onClick={event => followTrail(event, 'inicio')}><ArrowLeft aria-hidden="true" />Todas as trilhas</a>
+          <a href="./" onClick={event => followTrail(event, 'inicio')}><ArrowLeft aria-hidden="true" />Voltar aos formatos</a>
           <h1 id="studio-title" tabIndex={-1}>{formats.find(item => item.key === format)?.label}</h1>
         </div>
         <ToggleGroup.Root className="format-switch" type="single" value={format} onValueChange={chooseFormat} aria-label="Formato da publicação">
@@ -356,6 +355,7 @@ export default function App() {
     </main>
     <footer className="footer wrap">
       <Button id="privacy-open" className="quiet" onClick={() => showModal('privacy')}><LockKeyhole aria-hidden="true" />Privacidade dos arquivos</Button>
+      <GuideButton id="agent-open" onClick={() => showModal('agent')}>Guia do agente</GuideButton>
       <a href={repo} target="_blank" rel="noopener noreferrer"><BookOpen aria-hidden="true" />Projeto no GitHub</a>
     </footer>
     <div id="message" className={'notice' + (message ? ' visible' : '')} role="status" aria-live="polite">
@@ -382,13 +382,8 @@ export default function App() {
           <Dialog.Title>{dialogContent[modal][0]}</Dialog.Title>
           <Dialog.Description>{dialogContent[modal][1]}</Dialog.Description>
           {modal === 'agent' && <>
-            <p>Sem tema? Peça à sua IA para usar <code>find_post_prompts</code> e sugerir ideias para hoje ou uma pauta semanal. Os modelos também ficam em <strong>Ideias e prompts</strong>.</p>
-            <ul className="agent-formats">
-              <li><strong>Imagem.</strong> Peça um briefing, gere a imagem na sua IA e carregue o arquivo no estúdio.</li>
-              <li><strong>Carrossel.</strong> Peça o roteiro por páginas e monte a sequência para exportar em PDF.</li>
-              <li><strong>Texto.</strong> Peça um rascunho e abra o link de revisão para editar o post.</li>
-            </ul>
-            {MCP_URL && <AgentEndpoint />}
+            <p><a href="./llms.txt">Ler instruções para a IA (llms.txt)</a></p>
+            {MCP_URL && <details><summary>Configuração para quem usa MCP</summary><AgentEndpoint /></details>}
             <a className="primary" href={repo + '#para-agentes'} target="_blank" rel="noopener noreferrer">Ver guia no GitHub<ArrowUpRight /></a>
           </>}
           {modal === 'privacy' && <>

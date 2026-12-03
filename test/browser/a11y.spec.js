@@ -11,6 +11,12 @@ test('os controles de escrita e os diálogos atendem às verificações de acess
     expect(issues, screen).toEqual([]);
   }
   await check('Trilhas');
+  await page.getByRole('button', { name: 'Encontrar uma ideia' }).click();
+  await expect(page.getByRole('button', { name: 'Copiar pedido de ideias' })).toBeVisible();
+  await check('Ideias para o primeiro post');
+  await page.getByRole('button', { name: 'Modelos de post' }).click();
+  await check('Biblioteca de modelos');
+  await page.keyboard.press('Escape');
   await page.locator('[data-format="imagem"]').click();
   await expect(page.getByRole('heading', { name: 'Editar imagem' })).toBeVisible();
   await check('Estúdio de imagens');

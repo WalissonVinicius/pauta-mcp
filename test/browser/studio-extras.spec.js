@@ -7,13 +7,14 @@ test('quem ainda não posta pode pedir ideias sobre tecnologia ou personalizar u
   await page.goto('./?prompts=1');
   const library = page.getByRole('dialog', { name: 'Ideias e prompts' });
   await library.getByRole('button', { name: 'Notícias de tecnologia', exact: true }).click();
+  await library.getByText('Personalizar público e frequência', { exact: true }).click();
   await library.getByLabel('Quem você quer alcançar?', { exact: false }).fill('Quem está estudando redes.');
   await library.getByRole('button', { name: 'Copiar pedido de ideias' }).click();
   const ideas = await page.evaluate(() => navigator.clipboard.readText());
   expect(ideas).toContain('Notícias de tecnologia');
   expect(ideas).toContain('Quem está estudando redes.');
   expect(ideas.toLowerCase()).toContain('fonte');
-  await page.getByRole('button', { name: 'Ideias e prompts', exact: true }).click();
+  await page.getByRole('button', { name: 'Encontrar uma ideia', exact: true }).click();
   await library.getByRole('button', { name: 'Modelos de post' }).click();
   await library.getByLabel('Buscar modelo').fill('xyz-inexistente');
   await expect(library.getByText('Nenhum modelo encontrado.', {exact:false})).toBeVisible();

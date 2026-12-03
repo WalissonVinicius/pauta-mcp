@@ -95,6 +95,8 @@ test('o roteiro usa as perguntas do agente e o guia devolve o foco ao fechar', a
   await expect(page.locator('.questions')).toContainText('Que trabalho procura ou oferece?');
   await page.locator('#agent-open').click();
   await expect(page.getByRole('dialog')).toHaveAccessibleName('Guia do agente');
+  await page.getByText('Configuração para quem usa MCP', { exact: true }).click();
+  await expect(page.locator('#mcp-address')).toBeVisible();
   await expect(page.locator('#mcp-address')).toHaveValue(/\/mcp$/);
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);

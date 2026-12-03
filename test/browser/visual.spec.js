@@ -6,10 +6,14 @@ const enter = async (page, format) => { await page.goto('./'); await page.locato
 const studio = page => page.locator('.visual-studio');
 const saved = page => expect(studio(page).getByRole('status')).toContainText('Salvo neste navegador');
 
-test('a pessoa escolhe uma foto, leva o briefing à IA e baixa a composição horizontal em PNG', async ({ page, context }) => {
+test('a pessoa escolhe uma foto, leva o briefing à IA e baixa a composição horizontal em PNG', async ({ page, context, isMobile }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await enter(page, 'imagem');
   const editor = studio(page);
+  if (isMobile) {
+    await editor.getByRole('link', { name: 'Editar', exact: true }).click();
+    await expect(page.locator('#ajustes-da-arte')).toBeFocused();
+  }
   const title = editor.getByLabel('Título na arte');
   await title.fill('Meu primeiro ensaio');
   await editor.getByLabel('Formato da imagem').selectOption('site');
@@ -20,10 +24,10 @@ test('a pessoa escolhe uma foto, leva o briefing à IA e baixa a composição ho
   await expect(editor.getByText('ensaio.webp')).toBeVisible();
   await editor.getByText('Texto alternativo', { exact: true }).click();
   await editor.getByLabel('Descrição para quem não vê a imagem').fill('Mão sobre uma tela de serigrafia.');
-  await editor.getByText('Criar imagem com minha IA').click();
+  await editor.getByText('Pedir uma imagem à minha IA').click();
   await editor.getByLabel('Assunto da imagem').fill('Oficina de serigrafia');
   await editor.getByLabel('Direção visual').fill('Use luz de janela e mostre a tinta.');
-  await editor.getByRole('button', { name: 'Copiar briefing' }).click();
+  await editor.getByRole('button', { name: 'Copiar pedido de imagem' }).click();
   const brief = await page.evaluate(() => navigator.clipboard.readText());
   expect(brief).toContain('16:9');
   expect(brief).toContain('Oficina de serigrafia');
@@ -39,7 +43,7 @@ test('a pessoa escolhe uma foto, leva o briefing à IA e baixa a composição ho
   await page.locator('[data-format="imagem"]').click();
   await expect(title).toHaveValue('Meu primeiro ensaio');
   const nextDownload = page.waitForEvent('download');
-  await editor.getByRole('button', { name: 'Baixar PNG', exact: true }).click();
+  await editor.getByRole('button', { name: 'Baixar imagem', exact: true }).click();
   const file = await nextDownload;
   expect(file.suggestedFilename()).toBe('pauta-imagem.png');
   const bytes = await readFile(await file.path());
@@ -69,7 +73,7 @@ test('o carrossel conserva a ordem das páginas editadas e exporta todas no PDF'
   await expect(editor.getByText('Página 1 de 3')).toBeVisible();
   await saved(page);
   const nextDownload = page.waitForEvent('download');
-  await editor.getByRole('button', { name: 'Baixar PDF', exact: true }).click();
+  await editor.getByRole('button', { name: 'Baixar carrossel', exact: true }).click();
   const file = await nextDownload;
   expect(file.suggestedFilename()).toBe('pauta-carrossel.pdf');
   const doc = await PDFDocument.load(await readFile(await file.path()));
@@ -108,7 +112,7 @@ test('a arte continua exportável quando o navegador bloqueia o armazenamento', 
   await editor.getByRole('button', { name: 'Tentar salvar' }).click();
   await expect(editor.getByLabel('Título na arte')).toHaveValue('Conservar a versão aberta');
   const nextDownload = page.waitForEvent('download');
-  await editor.getByRole('button', { name: 'Baixar PNG', exact: true }).click();
+  await editor.getByRole('button', { name: 'Baixar imagem', exact: true }).click();
   const file = await nextDownload;
   const bytes = await readFile(await file.path());
   expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([1080, 1350]);

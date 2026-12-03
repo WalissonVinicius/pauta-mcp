@@ -14,18 +14,20 @@ function Ideas({ onCopy }) {
   const prompt = buildIdeaPrompt({ topic, audience, routine });
   return <div className="idea-form">
     <h3>Sobre o que você poderia postar?</h3>
-    <p>Comece com um tema ou peça à sua IA para entrevistar você e descobrir um.</p>
-    <label>Assunto que você acompanha<input value={topic} maxLength={300} onChange={e => setTopic(e.target.value)} placeholder="Ex.: tecnologia no dia a dia de quem programa" /></label>
+    <p>Escolha um tema ou deixe em branco. Sua IA vai sugerir {routine === 'semana' ? 'três posts para a semana' : 'um post para hoje'}.</p>
+    <label>Assunto que você acompanha <span className="prompt-optional">Opcional</span><input value={topic} maxLength={300} onChange={e => setTopic(e.target.value)} placeholder="Ex.: tecnologia no dia a dia de quem programa" /></label>
     <div className="idea-suggestions" aria-label="Sugestões de assunto">
       {suggestions.map(s => <button type="button" key={s} aria-pressed={topic === s} onClick={() => setTopic(s)}>{s}</button>)}
     </div>
-    {topic === suggestions[0] && <p className="model-description">Uma ideia para começar: pegue uma novidade técnica, mostre o que mudou e sugira um teste que o leitor pode fazer. O prompt pede à IA uma fonte e a data.</p>}
-    <label>Quem você quer alcançar? <span className="prompt-optional">Opcional</span>
-      <input value={audience} onChange={e => setAudience(e.target.value)} maxLength={300} placeholder="Ex.: pessoas começando na minha área" />
-    </label>
-    <label>O que você quer preparar?<select value={routine} onChange={e => setRoutine(e.target.value)}>
-      <option value="semana">Três ideias para a semana</option><option value="hoje">Uma publicação para hoje</option>
-    </select></label>
+    <details className="idea-options">
+      <summary>Personalizar público e frequência</summary>
+      <label>Quem você quer alcançar? <span className="prompt-optional">Opcional</span>
+        <input value={audience} onChange={e => setAudience(e.target.value)} maxLength={300} placeholder="Ex.: pessoas começando na minha área" />
+      </label>
+      <label>O que você quer preparar?<select value={routine} onChange={e => setRoutine(e.target.value)}>
+        <option value="semana">Três ideias para a semana</option><option value="hoje">Uma publicação para hoje</option>
+      </select></label>
+    </details>
     <PromptOutput prompt={prompt} onCopy={onCopy} label="Copiar pedido de ideias" />
   </div>;
 }

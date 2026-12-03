@@ -27,6 +27,12 @@
 .vs-stage-bar > div { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: .65rem; }
 .vs-stage-bar span:first-child { color: var(--vs-text); font-weight: 650; }
 .vs-stage-bar span:last-child, .vs-pager span { font-variant-numeric: tabular-nums; }
+.vs-jump { display: none; }
+@media (max-width: 48rem) {
+  .vs-jump { display: inline-flex; align-items: center; min-height: 44px; color: var(--vs-text); }
+  .vs-stage-bar > div > span:last-child { display: none; }
+  .vs-stage-bar > div { margin-right: auto; }
+}
 .vs-pasteboard { display: grid; place-items: center; padding: .15rem clamp(.8rem, 3vw, 3rem) clamp(1rem, 2.2vw, 2rem); }
 .vs-print { width: min(100%, clamp(21rem, 58vh, 38rem)); aspect-ratio: 4 / 5; background: #1d1e1b; overflow: hidden; }
 .vs-landscape .vs-print { width: 100%; aspect-ratio: 16 / 9; }

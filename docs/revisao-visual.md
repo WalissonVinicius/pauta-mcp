@@ -1,5 +1,13 @@
 # Revisão visual do estúdio
 
+## Abertura para o primeiro post
+
+A abertura usa uma imagem exportada do Pauta como exemplo. **Encontrar uma ideia** abre a biblioteca. **Copiar prompt** leva o método para a IA da pessoa. A leitura do `llms.txt` e a configuração MCP ficam no guia do rodapé. No celular, **Editar** leva da prévia às ferramentas de imagem e carrossel.
+
+O hover e o estado após a cópia foram conferidos no navegador. Também foram exercitados a escolha de uma ideia, os três editores e a volta aos formatos em 320, 390, 768 e 1440 px. A avaliação do Impeccable terminou sem ocorrências nessas larguras. O trabalho de hierarquia e de exemplo visual usou como referências a apresentação de formatos da Korely e a demonstração do produto da Hyze Cloud. [Korely](https://korely.com.br/) · [Hyze Cloud](https://hyzecloud.com/pt-br)
+
+O Taste registrou `GATE: OPEN 30` e sete avisos. Os apontamentos se concentram em altura da abertura, posição das seções e alinhamentos. O verificador também sinalizou a sobreposição do fundo com a grade decorativa, a inclinação da pilha, a diferença entre o botão principal e o guia do rodapé e a ausência de um botão separado após os cartões. Os cartões já levam aos editores e a inspeção nas quatro larguras confirmou que a página cabe na tela.
+
 ## Entrada com trilhas e animação
 
 A página inicial traz quatro trilhas no Bento Grid da Aceternity. Cada cartão abre uma tela própria, com as ferramentas no formato escolhido. A área **Tudo na sua IA** copia um prompt que aponta para `/llms.txt`.

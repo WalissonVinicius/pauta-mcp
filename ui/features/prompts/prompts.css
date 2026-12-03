@@ -23,6 +23,8 @@
 .prompt-search input { padding-left: 2.15rem; }
 .prompt-output { padding-top: .4rem; gap: .45rem; }
 .prompt-output summary { cursor: pointer; display: list-item; min-height: 44px; padding-block: .5rem; color: #ebecdc; font-size: .93rem; }
+.idea-options summary { cursor: pointer; min-height: 44px; padding-block: .6rem; }
+.idea-options label + label { margin-top: .8rem; }
 .prompt-output pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; color: #d9dbcf; margin: 0 0 .75rem; }
 .prompt-copy { display: inline-flex; align-items: center; gap: .45rem; justify-content: center; width: fit-content; min-height: 44px; padding: .6rem .95rem; background: #f4f3e9; border-radius: .3rem; border: 0; color: #202219; font-weight: 650; }
 .no-prompts button { display: inline-block; color: inherit; background: transparent; border: 0; min-height: 44px; text-decoration: underline; }

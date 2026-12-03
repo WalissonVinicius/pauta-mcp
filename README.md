@@ -4,11 +4,11 @@ O Pauta é um estúdio gratuito para quem quer começar a publicar no LinkedIn. 
 
 **[Abrir as trilhas](https://pauta.walisson.dev/)** · [Estou sem ideias](https://pauta.walisson.dev/?prompts=1) · [llms.txt para sua IA](https://pauta.walisson.dev/llms.txt) · [Coleção Bruno](bruno/)
 
-Na abertura, escolha **Ideias**, **Imagem**, **Carrossel** ou **Texto**. Os editores abrem em telas próprias. Para fazer tudo na conversa, use **Copiar prompt** no cartão **Tudo na sua IA**. O pedido já inclui o endereço do guia e o fluxo básico para a conversa.
+Na abertura, use **Encontrar uma ideia** para começar ou **Copiar prompt** para levar o passo a passo à sua IA. Se já tiver o que publicar, escolha texto, imagem ou carrossel. Cada formato abre em seu próprio editor.
 
 ## Meu LinkedIn está vazio. Sobre o que posso postar?
 
-Abra **Ideias e prompts → Estou sem ideias**. Escolha um assunto ou deixe o campo em branco para a sua IA entrevistar você. Peça uma pauta para hoje ou três para a semana. **Copiar pedido de ideias** prepara a mensagem para colar na conversa.
+Abra **Encontrar uma ideia**. Escolha um assunto ou deixe o campo em branco para sua IA entrevistar você. Por padrão, o pedido sugere três posts para a semana. Em **Personalizar público e frequência**, você também pode pedir um post para hoje.
 
 > Meu LinkedIn está vazio. Gosto de notícias de tecnologia e quero conversar com pessoas que estão começando a programar. Sugira três posts para a semana. Para o primeiro, procure uma novidade, cite a fonte original e a data e explique o que mudou. Para o segundo, sugira um teste que eu possa fazer antes de escrever. Para o terceiro, proponha uma pergunta que abra uma conversa. Espere eu escolher antes de escrever. Se você não puder pesquisar a notícia, peça que eu traga o link.
 
@@ -20,12 +20,12 @@ A aba **Modelos de post** traz 27 modelos em cinco categorias. Busque por notíc
 | --- | --- |
 | [Imagem](https://pauta.walisson.dev/?formato=imagem) | Escolha uma fotografia do estúdio, importe um JPG, PNG ou WebP ou crie um fundo de duas cores. Edite o título e o texto de apoio. Baixe o PNG vertical de 1080 × 1350 px. Você também pode copiar um briefing para gerar a foto na sua IA e trazer o resultado. |
 | [Carrossel](https://pauta.walisson.dev/?formato=carrossel) | Edite a capa, o conteúdo e o fechamento. Acrescente e reordene as páginas, confira a sequência e baixe o PDF para anexar como documento no LinkedIn. Cada página também pode ser exportada em PNG. |
-| Capa de site | Em **Imagem**, escolha **Capa de site · 16:9**. Exporte o PNG de 1600 × 900 px ou o pacote com HTML, texto alternativo e três WebPs responsivos. O título e o apoio são texto HTML no pacote. |
+| Capa de site | Em **Imagem**, escolha **Capa horizontal para site**. Exporte o PNG de 1600 × 900 px ou o pacote com HTML, texto alternativo e três WebPs responsivos. O título e o apoio são texto HTML no pacote. |
 | [Texto](https://pauta.walisson.dev/?formato=texto) | Monte um roteiro com três perguntas, cole seu rascunho e confira a prévia em computador ou celular. Você pode pedir à sua IA para encurtar, ajustar o tom ou checar fatos. |
 
 As três fotografias de exemplo foram geradas para este projeto. A pessoa escolhe os fatos, revisa a peça e publica na própria conta. O roteiro semanal pode ser reutilizado na sua IA. [Guia de criação visual](skills/pauta/references/guia-visual.md)
 
-![Página escura do Pauta com quatro trilhas visuais e botão para copiar o prompt para sua IA](docs/editor.png)
+![Página inicial do Pauta com os botões para encontrar uma ideia ou copiar o prompt e um exemplo exportado do editor de imagem](docs/editor.png)
 
 ## Para agentes
 
@@ -99,11 +99,11 @@ O editor usa React e Vite. A [interface](ui/App.jsx) importa as mesmas perguntas
 | --- | --- |
 | Título, reflexo da fotografia, pilha de imagens, iluminação dos cartões, borda do botão de instruções e navegação entre perguntas | [React Bits](https://reactbits.dev/) · [adaptação do Stepper](ui/features/workshop/NOTICE.md) |
 | Fundo animado da entrada e criação de fundos exportáveis | [Dithering](https://shaders.paper.design/dithering) · [Waves](https://shaders.paper.design/waves) · [Dot Grid](https://shaders.paper.design/dot-grid) |
-| Grade animada de Ideias, Terminal de Texto, borda do cartão da IA, botão do guia, moldura do celular e contador | [Magic UI](https://github.com/magicuidesign/magicui) · [origem das peças](ui/components/NOTICE.md) |
+| Grade animada, entrada e iluminação do exemplo, Terminal de Texto, botão do guia, moldura do celular e contador | [Magic UI](https://github.com/magicuidesign/magicui) · [origem das peças](ui/components/NOTICE.md) |
 | Confirmação de cópia e seletor de objetivos de revisão | [Componentry](https://github.com/harshjdhv/componentry/blob/12026e250aad985eeaaea01d0710b0e3a13dbd04/apps/web/components/copy-button.tsx) · [seletor com Headless UI](ui/features/revision/NOTICE.md) |
-| Dicas do link llms.txt e dos controles da prévia | [Rare UI](https://rareui.com) · [código da dica](https://github.com/swamimalode07/rare-ui/blob/93fd24e62ac8392786075a16772cf770d3b64478/components/Tooltip.tsx) |
+| Dicas dos controles da prévia | [Rare UI](https://rareui.com) · [código da dica](https://github.com/swamimalode07/rare-ui/blob/93fd24e62ac8392786075a16772cf770d3b64478/components/Tooltip.tsx) |
 | Silhueta de texto na trilha e na prévia do post | [Skullet](https://github.com/lochie/skullet) |
-| Mascote de livro no cartão da IA e no roteiro | [Open Bot Avatar](https://github.com/DominikScholz/open-bot-avatar) |
+| Mascote de livro no roteiro | [Open Bot Avatar](https://github.com/DominikScholz/open-bot-avatar) |
 | Destaque do endereço MCP ao abrir o guia | [Border Beam, de Libraries.dev](https://github.com/Jakubantalik/Libraries.dev/tree/a1b5bde2fb00fcecc4143f0f1d516f3bb5e5759a/packages/border-beam) |
 | Grade das trilhas, galeria de originais e marca-texto | [Bento Grid](https://ui.aceternity.com/components/bento-grid) · [Focus Cards](https://ui.aceternity.com/components/focus-cards) · [Hero Highlight](https://ui.aceternity.com/components/hero-highlight) |
 | Navegação do carrossel, PDF, armazenamento de imagens e pacote para sites | [Embla Carousel](https://github.com/davidjerleke/embla-carousel) · [pdf-lib](https://github.com/Hopding/pdf-lib) · [idb-keyval](https://github.com/jakearchibald/idb-keyval) · [fflate](https://github.com/101arrowz/fflate) |

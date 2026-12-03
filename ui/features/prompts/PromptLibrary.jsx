@@ -5,7 +5,7 @@ import './prompts.css';
 
 const PromptBrowser = lazy(() => import('./PromptBrowser.jsx'));
 
-export function PromptLibrary({ format, copy }) {
+export function PromptLibrary({ format, copy, label = 'Ideias e prompts', className = 'prompts-trigger' }) {
   const [open, setOpen] = useState(() => new URL(location.href).searchParams.get('prompts') === '1');
   function changeOpen(value) {
     setOpen(value);
@@ -20,7 +20,7 @@ export function PromptLibrary({ format, copy }) {
     return copy(prompt, 'Prompt copiado. Cole na conversa com a sua IA.');
   }
   return <Dialog.Root open={open} onOpenChange={changeOpen}>
-    <Dialog.Trigger className="prompts-trigger"><BookOpen aria-hidden="true" />Ideias e prompts</Dialog.Trigger>
+    <Dialog.Trigger className={className}><BookOpen aria-hidden="true" />{label}</Dialog.Trigger>
     <Dialog.Portal>
       <Dialog.Overlay className="prompts-overlay" />
       <Dialog.Content className="prompts-dialog" aria-describedby={undefined}>

@@ -79,8 +79,9 @@ function Preview({ draft, current, setCurrent, carousel, onExport, exportDisable
   return <div className={'vs-stage' + (placement === 'site' ? ' vs-landscape' : '') + (carousel ? ' vs-carousel' : '')}>
     <div className="vs-stage-bar">
       <div><span>Prévia</span><span>{sizes[placement].join(' × ')} px</span></div>
+      <a className="vs-jump" href="#ajustes-da-arte">Editar</a>
       <button className="vs-download" type="button" disabled={exportDisabled} onClick={onExport}>
-        <Download aria-hidden="true" />{carousel ? 'Baixar PDF' : 'Baixar PNG'}</button>
+        <Download aria-hidden="true" />{carousel ? 'Baixar carrossel' : 'Baixar imagem'}</button>
     </div>
     <div className="vs-pasteboard">
       <div className="vs-print" ref={viewport} aria-label={carousel ? 'Prévia navegável do carrossel' : 'Prévia da imagem'}>
@@ -187,7 +188,7 @@ function VisualEditor({ kind, draft, ready, status, edit, retry, copy }) {
   return <section className="visual-studio" aria-label={carousel ? 'Editor de carrossel' : 'Editor de imagem'}>
     <Preview draft={draft} current={page.id} setCurrent={select} carousel={carousel}
       onExport={() => exportFile(carousel)} exportDisabled={!ready || Boolean(busy)} />
-    <div className="vs-inspector">
+    <div className="vs-inspector" id="ajustes-da-arte" tabIndex={-1}>
       <div className="vs-heading"><h2>{carousel ? 'Editar carrossel' : 'Editar imagem'}</h2></div>
       <fieldset disabled={!ready} className="vs-controls">
         {carousel ? <div className="vs-pages">
@@ -203,7 +204,7 @@ function VisualEditor({ kind, draft, ready, status, edit, retry, copy }) {
             <button type="button" onClick={removePage}>Confirmar remoção</button></div>}
         </div> : <label className="vs-field"><span>Formato da imagem</span>
           <select value={draft.placement} onChange={e => field({ placement: e.target.value })}>
-            <option value="post">Vertical · 4:5</option><option value="site">Capa de site · 16:9</option>
+            <option value="post">Post vertical para LinkedIn</option><option value="site">Capa horizontal para site</option>
           </select></label>}
         <label className="vs-field"><span>Título na arte</span><input value={page.title} maxLength={100} onChange={e => patchPage({ title: e.target.value })} placeholder="Seu título" /></label>
         <label className="vs-field"><span>Texto de apoio</span><textarea value={page.body} maxLength={240} rows={2}
@@ -220,11 +221,11 @@ function VisualEditor({ kind, draft, ready, status, edit, retry, copy }) {
           {page.photo && <span className="vs-filename">{page.photoName}</span>}
         </div>
         <details className="vs-details">
-          <summary>Criar imagem com minha IA <ChevronDown /></summary>
-          <div><p>Copie o briefing para sua IA e traga a imagem gerada em “Usar meu arquivo”.</p>
+          <summary>Pedir uma imagem à minha IA <ChevronDown /></summary>
+          <div><p>Copie o pedido para sua IA. Quando ela gerar a imagem, volte aqui e use “Usar meu arquivo”.</p>
             <label className="vs-field"><span>Assunto da imagem</span><input value={topic} maxLength={300} onChange={e => field({ topic: e.target.value })}/></label>
             <label className="vs-field"><span>Direção visual</span><textarea rows={3} value={draft.direction} maxLength={1200} onChange={e => field({ direction: e.target.value })} placeholder="Cena, luz, cores e referências" /></label>
-            <button type="button" className="vs-upload" disabled={!topic.trim()} onClick={copyBrief}><Copy />Copiar briefing</button>
+            <button type="button" className="vs-upload" disabled={!topic.trim()} onClick={copyBrief}><Copy />Copiar pedido de imagem</button>
           </div>
         </details>
         <details className="vs-details">
