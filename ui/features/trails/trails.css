@@ -2,48 +2,68 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #161313;
+  background: #151124;
 }
 .launch-field {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: radial-gradient(ellipse at 72% 114%, #8d3624 3%, #492522 42%, transparent 74%);
+  background: linear-gradient(125deg, #141020 18%, #211737 55%, #36244e);
+}
+.launch-field::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #151124 3%, #151124df 36%, #1511241c 75%),
+    url('../../assets/mesa-pauta.webp') right 68% / auto 130% no-repeat;
+  pointer-events: none;
 }
 .launch-field .pauta-paper-surface {
-  opacity: .4;
-  mask-image: linear-gradient(180deg, transparent 9%, #000 86%);
+  z-index: 1;
+  opacity: .17;
+  mask-image: linear-gradient(110deg, transparent 22%, #000 91%);
 }
 .home-beams {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: .35;
+  z-index: 1;
+  opacity: .22;
   mix-blend-mode: luminosity;
 }
 .home-beams > div, .home-beams svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.launch-inner { max-width: 76rem; padding-block: clamp(2.5rem, 6.5vw, 5.75rem) clamp(2rem, 5vw, 4rem); }
-.launch-copy { display: grid; justify-items: center; text-align: center; }
-.launch h1 { font: 650 clamp(2.55rem, 7.2vw, 6rem)/.98 var(--studio-font); letter-spacing: -.04em; text-wrap: balance; }
-.launch-copy p { margin: 1.15rem 0 0; max-width: 38ch; color: var(--studio-muted); font-size: clamp(1.02rem, 2vw, 1.24rem); text-wrap: pretty; }
-.launch-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem; margin-top: 1.4rem; }
+.launch-inner { max-width: 76rem; padding-block: clamp(4rem, 9vw, 8.5rem); }
+.launch-copy { max-width: 46rem; }
+.launch h1 { font: 650 clamp(2.55rem, 6.5vw, 5.8rem)/1 var(--studio-font); letter-spacing: -.04em; text-wrap: balance; }
+.launch-copy p { margin: 1.15rem 0 0; max-width: 43ch; color: #e5d9f2; font-size: clamp(1.04rem, 2vw, 1.24rem); text-wrap: pretty; }
+.launch-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.4rem; }
 .launch-actions a { padding-inline: 1.05rem; min-height: 3rem; }
-.launch-demo { margin-top: clamp(2rem, 5vw, 4.4rem); }
-.home-showcase {
-  --color-background: #242020;
-  --color-border: #6a4c43;
-  position: relative;
-  isolation: isolate;
-  border: 1px solid transparent;
-  border-radius: 1rem;
-  padding: 1px;
-}
-.home-showcase > :not(:last-child) { position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; }
-.gallery { background: #201c1b; color: var(--studio-text); border-radius: .95rem; overflow: hidden; }
-.gallery-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .28rem 1rem; border-bottom: 1px solid var(--studio-line); }
-.gallery-bar h2 { font-size: .94rem; font-weight: 650; }
+.launch-actions .secondary { border-color: #967fa8; background: #1d162ba3; }
+.launch-actions .secondary:hover { background: #332541; }
+.demo-section, .faq-section { max-width: 76rem; padding-block: clamp(2.5rem, 6vw, 5rem); scroll-margin-top: 1rem; }
+.demo-header { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: .55rem 1.2rem; margin-bottom: 1.4rem; }
+.demo-header h2, .faq-section h2 { font-size: clamp(1.9rem, 5.5vw, 3.7rem); font-weight: 620; letter-spacing: -.037em; line-height: 1.04; }
+.demo-header p { margin-top: .55rem; color: var(--studio-muted); }
 .motion-control { min-height: 44px; color: var(--studio-muted); font-size: .82rem; }
-.gallery-body { display: grid; grid-template-columns: minmax(9rem, 2fr) minmax(0, 7fr) minmax(12rem, 3fr); min-height: 21rem; }
+.home-showcase { background: #201b2a; border: 1px solid #5b4766; border-radius: .9rem; overflow: hidden; }
+.format-switch.step-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .35rem; padding: .5rem; border: 0; border-radius: 0; border-bottom: 1px solid #5b4766; background: #231c30; }
+.format-switch.step-tabs button { gap: .7rem; justify-content: start; text-align: left; min-height: 3.35rem; }
+.step-tabs button:not([data-state="on"]):hover { background: #382944; }
+.step-index { font-size: .78rem; opacity: .78; font-variant-numeric: tabular-nums; }
+.step-tabs small { display: block; font-weight: 450; font-size: .81rem; }
+.demo-idea, .demo-publish { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(12rem, 1fr); min-height: 18rem; }
+.demo-chat { display: grid; align-content: center; gap: 1.3rem; padding: clamp(1rem, 3.3vw, 2.2rem); background: #2c223b; }
+.demo-chat > p { max-width: 35ch; justify-self: end; color: #f5edf9; }
+.demo-chat article { display: flex; align-items: start; gap: .75rem; max-width: 32rem; background: var(--paper); color: var(--ink); padding: 1rem; border-radius: .6rem; }
+.demo-chat article svg { margin-top: .18rem; color: #814a35; }
+.demo-chat h3 { font-size: clamp(1rem, 2vw, 1.35rem); line-height: 1.2; }
+.demo-chat article p { color: var(--muted); margin-top: .45rem; }
+.export-guide { display: grid; align-content: center; gap: 0; margin: 0; padding: clamp(1rem, 3.3vw, 2.2rem); list-style: none; background: #2c223b; }
+.export-guide li { display: flex; align-items: start; gap: .75rem; padding-block: .65rem; border-bottom: 1px solid #6f567d; }
+.export-guide li:first-child { border-top: 1px solid #6f567d; }
+.export-guide li svg { margin-top: .25rem; color: var(--studio-accent); }
+.export-guide p { color: #e5d9f2; }
+.gallery-body { display: grid; grid-template-columns: minmax(8rem, 2fr) minmax(0, 7fr) minmax(12rem, 3fr); min-height: 18rem; }
 .format-switch.gallery-tabs {
   display: flex;
   flex-direction: column;
@@ -68,7 +88,7 @@
 .gallery-stack { width: clamp(4.6rem, 12vw, 8.8rem); aspect-ratio: 4 / 5; flex: none; }
 .gallery-stack img, .trail-card-pages img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .gallery-carousel figcaption { max-width: 15rem; }
-.gallery-carousel strong, .gallery-sheet :is(h2, strong) { display: block; font-weight: 650; font-size: clamp(1.2rem, 3vw, 2rem); line-height: 1.08; letter-spacing: -.023em; }
+.gallery-carousel strong, .gallery-sheet h3 { display: block; font-weight: 650; font-size: clamp(1.2rem, 3vw, 2rem); line-height: 1.08; letter-spacing: -.023em; }
 .gallery-carousel p, .gallery-sheet p { margin-top: .65rem; }
 .gallery-carousel p { color: var(--studio-muted); }
 .gallery-sheet { width: min(calc(100% - 2rem), 32rem); margin: 1rem 0; padding: clamp(1rem, 3vw, 2rem); background: var(--paper); color: var(--ink); border-radius: .5rem; }
@@ -117,6 +137,16 @@
 .publish-steps li::before { content: counter(publish, decimal-leading-zero); position: absolute; left: .1rem; top: .9rem; font-variant-numeric: tabular-nums; color: var(--studio-accent); }
 .publish-steps strong { display: block; font-size: 1.05rem; }
 .publish-steps span { color: var(--studio-muted); }
+.faq-section { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: start; gap: clamp(1.25rem, 6vw, 5rem); }
+.faq-section h2 { max-width: 13ch; }
+.faq-list details { border-top: 1px solid var(--studio-line); }
+.faq-list details:last-child { border-bottom: 1px solid var(--studio-line); }
+.faq-list summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: .7rem; min-height: 3.12rem; cursor: pointer; list-style: none; font-weight: 600; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary:focus-visible { outline: 2px solid var(--studio-accent); outline-offset: 2px; }
+.faq-list summary svg { color: var(--studio-accent); }
+.faq-list details[open] summary svg { transform: rotate(180deg); }
+.faq-list p { margin-bottom: .9rem; color: var(--studio-muted); }
 .studio-trail-title > a { display: flex; align-items: center; gap: .45rem; width: fit-content; min-height: 44px; color: var(--studio-muted); font-size: .94rem; }
 .studio-trail-title > a:hover { color: var(--studio-text); }
 .visual-loading { padding-block: 2rem; color: var(--studio-muted); }
@@ -129,7 +159,16 @@
 }
 @media (max-width: 44rem) {
   .wide-break { display: none; }
-  .gallery-body, .home-prompt-panel, .publish-inner { grid-template-columns: 1fr; }
+  .launch-inner { padding-block: 3.5rem 9rem; }
+  .launch-copy { max-width: 34rem; }
+  .launch-field::after {
+    background-image: linear-gradient(180deg, #151124 4%, #151124ec 48%, #15112416 82%), url('../../assets/mesa-pauta.webp');
+    background-position: center, bottom right;
+    background-size: cover, 100% auto;
+  }
+  .gallery-body, .home-prompt-panel, .publish-inner, .demo-idea, .demo-publish, .faq-section { grid-template-columns: 1fr; }
+  .format-switch.step-tabs button { justify-content: center; padding-inline: .25rem; }
+  .step-tabs small { display: none; }
   .gallery-next { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .3rem .5rem; }
   .gallery-next :is(a, button) { grid-column: 2; grid-row: 1 / 3; }
   .gallery-preview { min-height: 13.5rem; }
@@ -139,6 +178,7 @@
 }
 @media (max-width: 25rem) {
   .gallery-tabs svg, .motion-control svg { display: none; }
+  .format-switch.step-tabs button { gap: .3rem; font-size: .82rem; }
   .format-switch.gallery-tabs { gap: .16rem; padding: .45rem; }
   .format-switch.gallery-tabs button { padding-inline: .15rem; font-size: .81rem; }
   .gallery-next { grid-template-columns: 1fr; }

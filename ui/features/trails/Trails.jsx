@@ -1,10 +1,9 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import * as ToggleGroup from '@radix-ui/react-toggle-group';
 import { useReducedMotion } from 'motion/react';
-import { ArrowDown, ArrowRight, ArrowUpRight, Bot, CirclePause, FileText, Images, Image as ImageIcon, Play } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Bot, ChevronDown, CirclePause, FileText, Images, Image as ImageIcon, Play, Send } from 'lucide-react';
 import { BentoGrid, BentoGridItem } from '../../components/aceternity/bento-grid.tsx';
 import { BlurFade } from '../../components/BlurFade.tsx';
-import { MagicCard } from '../../components/MagicCard.tsx';
 import Stack from '../../components/Stack.jsx';
 import GlareHover from '../../components/GlareHover.jsx';
 import PaperSurface from '../../components/PaperSurface.jsx';
@@ -30,7 +29,21 @@ const formats = [
   { id: 'imagem', label: 'Imagem', title: 'Montar uma imagem', detail: 'Traga sua foto ou escolha uma da galeria. Baixe em PNG.', icon: ImageIcon },
   { id: 'carrossel', label: 'Carrossel', title: 'Criar um carrossel', detail: 'Organize as páginas e exporte um PDF.', icon: Images },
 ];
-const previewTabs = [{ id: 'ia', label: 'Prompt', icon: Bot }, ...formats];
+const steps = [
+  { id: 'ideia', label: 'Ideia', note: 'Encontre um assunto' },
+  { id: 'rascunho', label: 'Rascunho', note: 'Escolha um formato' },
+  { id: 'publicar', label: 'Publicação', note: 'Leve ao LinkedIn' },
+];
+const exportGuide = [
+  { label: 'Texto', detail: 'Copie e cole na publicação.', icon: FileText },
+  { label: 'Imagem', detail: 'Anexe o PNG com a legenda.', icon: ImageIcon },
+  { label: 'Carrossel', detail: 'Anexe o PDF como Documento.', icon: Images },
+];
+const questions = [
+  ['Preciso conectar meu LinkedIn?', 'Abra o LinkedIn pela sua conta. O Pauta prepara o texto ou o arquivo, e você faz a publicação.'],
+  ['Preciso de uma IA para usar o editor?', 'Você pode escrever, montar uma imagem ou exportar um carrossel direto no site. A IA ajuda quando você quer ideias ou uma revisão.'],
+  ['Onde ficam meus rascunhos?', 'Os rascunhos, as fotos importadas e as páginas ficam neste navegador.'],
+];
 const pages = [print, architecture].map(src => <img key={src} src={src} width="180" height="224" alt="" />);
 
 function focusTrail() {
@@ -44,32 +57,27 @@ function GalleryPreview({ preview, animated }) {
     return <GlareHover className="gallery-photo" width="100%" height="100%" borderRadius="0"
       borderColor="transparent" glareColor="#fff4dd" glareOpacity={animated ? .2 : 0}>
       <img src={camera} width="600" height="750" alt="Câmera analógica sobre papel laranja" fetchPriority="high" />
-      <span>O que aprendi<br /> ao começar</span>
+      <span>Meu primeiro<br /> portfólio</span>
     </GlareHover>;
   }
   if (preview === 'carrossel') {
     return <figure className="gallery-carousel">
       <div aria-hidden="true" className="gallery-stack"><Stack cards={pages} disableDrag reducedMotion={!animated} /></div>
-      <figcaption><strong>Três olhares sobre a forma</strong><p>Capa, desenvolvimento e fechamento no mesmo PDF.</p></figcaption>
+      <figcaption><strong>Meu primeiro portfólio</strong><p>Como escolhi as fotos, o que aprendi montando a página e o que faria diferente.</p></figcaption>
     </figure>;
   }
-  if (preview === 'texto') {
-    return <article className="gallery-sheet">
-      <h2>O que aprendi ao começar</h2>
-      <p>Por uma semana, anotei as perguntas que apareciam mais de uma vez no trabalho. Uma delas virou o guia que eu queria ter lido no meu primeiro dia.</p>
-      <p>Que pergunta você ouve toda semana?</p>
-    </article>;
-  }
-  return <blockquote className="gallery-sheet">
-    <strong>Quero escrever meu primeiro post.</strong>
-    <p>Me pergunte sobre meu trabalho e quem vai ler. Sugira três ideias com um começo e um formato para cada uma.</p>
-  </blockquote>;
+  return <article className="gallery-sheet">
+    <h3>Meu primeiro portfólio</h3>
+    <p>Eu tinha dezenas de fotos guardadas. Escolhi cinco, montei uma página e pedi a dois colegas que me dissessem o que entenderam do meu trabalho.</p>
+    <p>A melhor pergunta virou a primeira frase da página. O que você mostraria no seu primeiro portfólio?</p>
+  </article>;
 }
 
 export default function Trails({ chooseFormat, copy, paused, toggleMotion }) {
   const reduced = useReducedMotion();
   const animated = !reduced && !paused;
   const [mode, setMode] = useState(() => new URLSearchParams(location.search).get('prompts') === '1' ? 'ia' : 'site');
+  const [step, setStep] = useState('ideia');
   const [preview, setPreview] = useState('imagem');
 
   useEffect(() => {
@@ -102,18 +110,18 @@ export default function Trails({ chooseFormat, copy, paused, toggleMotion }) {
     return copy(fullPrompt, 'Prompt copiado. Cole na conversa com a sua IA.');
   }
 
-  const current = previewTabs.find(tab => tab.id === preview);
+  const current = formats.find(format => format.id === preview);
 
   return <>
     <section className="launch" aria-labelledby="studio-title">
       <div className="launch-field">
-        <PaperSurface cover warm speed={animated ? .22 : 0} />
+        <PaperSurface cover speed={animated ? .22 : 0} />
         {animated && <Suspense fallback={null}><div className="home-beams" aria-hidden="true"><BackgroundBeams /></div></Suspense>}
       </div>
       <div className="launch-inner wrap">
         <div className="launch-copy">
-          <h1 id="studio-title">Do zero ao primeiro<br className="wide-break" /> post no LinkedIn.</h1>
-          <p>Encontre um assunto, teste um formato e prepare o que vai publicar.</p>
+          <h1 id="studio-title">Faça seu primeiro<br className="wide-break" /> post no LinkedIn.</h1>
+          <p>Encontre um assunto com a sua IA. Prepare texto, imagem ou carrossel e publique pela sua conta.</p>
           <div className="launch-actions">
             <a className="primary" href="?prompts=1#trilhas" onClick={event => follow(event, 'ia')}>
               Usar na minha IA<ArrowRight aria-hidden="true" />
@@ -123,39 +131,83 @@ export default function Trails({ chooseFormat, copy, paused, toggleMotion }) {
             </a>
           </div>
         </div>
-        <BlurFade className="launch-demo" initial={animated ? undefined : false} duration={animated ? .5 : 0} offset={9} blur="4px">
-          <MagicCard className="home-showcase" gradientFrom="#ff936d" gradientTo="#4a3531" gradientColor="#ff9772" gradientOpacity={animated ? .14 : 0}>
-            <div className="gallery">
-              <div className="gallery-bar">
-                <h2>Experimente no Pauta</h2>
-                {!reduced && <button type="button" className="quiet motion-control" onClick={toggleMotion}>
-                  {paused ? <Play aria-hidden="true" /> : <CirclePause aria-hidden="true" />}
-                  <span>{paused ? 'Ativar animações' : 'Pausar animações'}</span>
-                </button>}
-              </div>
-              <div className="gallery-body">
-                <ToggleGroup.Root type="single" className="format-switch gallery-tabs" value={preview} aria-label="Experimentar formatos"
-                  onValueChange={next => { if (next) setPreview(next); }}>
-                  {previewTabs.map(({ id, label, icon: Icon }) => <ToggleGroup.Item key={id} value={id} aria-controls="home-preview">
-                    <Icon aria-hidden="true" />{label}
-                  </ToggleGroup.Item>)}
-                </ToggleGroup.Root>
-                <div id="home-preview" className="gallery-preview" data-preview={preview}>
-                  <GalleryPreview preview={preview} animated={animated} />
-                </div>
-                <div className="gallery-next">
-                  <h3>{preview === 'ia' ? 'Use a IA que você já conhece' : current.title}</h3>
-                  <p>{preview === 'ia' ? 'Copie o roteiro e cole no seu chat.' : current.detail}</p>
-                  {preview === 'ia' ? <CopyButton className="primary" label="Copiar roteiro" onCopy={copyPrompt} /> :
-                    <a className="secondary" href={'?formato=' + preview} onClick={event => chooseFormat(event, preview)}>
-                      Abrir editor<ArrowRight aria-hidden="true" />
-                    </a>}
-                </div>
-              </div>
-            </div>
-          </MagicCard>
-        </BlurFade>
       </div>
+    </section>
+
+    <section id="demonstracao" className="demo-section wrap" aria-labelledby="demo-title">
+      <header className="demo-header">
+        <div>
+          <h2 id="demo-title">Da ideia à publicação</h2>
+          <p>Veja como um primeiro portfólio vira um post.</p>
+        </div>
+        {!reduced && <button type="button" className="quiet motion-control" onClick={toggleMotion}>
+          {paused ? <Play aria-hidden="true" /> : <CirclePause aria-hidden="true" />}
+          <span>{paused ? 'Ativar animações' : 'Pausar animações'}</span>
+        </button>}
+      </header>
+      <BlurFade initial={animated ? undefined : false} duration={animated ? .4 : 0} offset={8} blur="3px">
+        <div className="home-showcase">
+          <ToggleGroup.Root type="single" className="format-switch step-tabs" value={step} aria-label="Etapas de uma publicação"
+            onValueChange={next => { if (next) setStep(next); }}>
+            {steps.map(({ id, label, note }, index) => <ToggleGroup.Item key={id} value={id}
+              aria-label={label} aria-controls="demo-stage">
+              <span className="step-index" aria-hidden="true">0{index + 1}</span>
+              <span>{label}<small>{note}</small></span>
+            </ToggleGroup.Item>)}
+          </ToggleGroup.Root>
+          <div id="demo-stage" className="demo-stage">
+            {step === 'ideia' && <div className="demo-idea">
+              <div className="demo-chat">
+                <p>Acabei de montar meu primeiro portfólio. Sobre o que eu poderia postar?</p>
+                <article>
+                  <Bot aria-hidden="true" />
+                  <div>
+                    <h3>Conte o que mudou no seu jeito de apresentar o trabalho.</h3>
+                    <p>Mostre como você escolheu os projetos e o que aprendeu com a primeira pessoa que viu a página.</p>
+                  </div>
+                </article>
+              </div>
+              <div className="gallery-next">
+                <h3>Peça ideias à sua IA</h3>
+                <p>Copie o roteiro para receber ideias sobre o seu trabalho.</p>
+                <CopyButton className="primary" label="Copiar roteiro" onCopy={copyPrompt} />
+              </div>
+            </div>}
+            {step === 'rascunho' && <div className="gallery-body">
+              <ToggleGroup.Root type="single" className="format-switch gallery-tabs" value={preview} aria-label="Formato de exemplo"
+                onValueChange={next => { if (next) setPreview(next); }}>
+                {formats.map(({ id, label, icon: Icon }) => <ToggleGroup.Item key={id} value={id} aria-controls="home-preview">
+                  <Icon aria-hidden="true" />{label}
+                </ToggleGroup.Item>)}
+              </ToggleGroup.Root>
+              <div id="home-preview" className="gallery-preview" data-preview={preview}>
+                <GalleryPreview preview={preview} animated={animated} />
+              </div>
+              <div className="gallery-next">
+                <h3>{current.title}</h3>
+                <p>{current.detail}</p>
+                <a className="secondary" href={'?formato=' + preview} onClick={event => chooseFormat(event, preview)}>
+                  Abrir editor<ArrowRight aria-hidden="true" />
+                </a>
+              </div>
+            </div>}
+            {step === 'publicar' && <div className="demo-publish">
+              <ul className="export-guide">
+                {exportGuide.map(({ label, detail, icon: Icon }) => <li key={label}>
+                  <Icon aria-hidden="true" />
+                  <div><strong>{label}</strong><p>{detail}</p></div>
+                </li>)}
+              </ul>
+              <div className="gallery-next">
+                <Send aria-hidden="true" />
+                <h3>Publique pela sua conta</h3>
+                <p>Confira a legenda e o arquivo antes de publicar.</p>
+                <a className="secondary" href="#publicar">Ver instruções<ArrowDown aria-hidden="true" /></a>
+              </div>
+            </div>}
+          </div>
+        </div>
+      </BlurFade>
     </section>
 
     <section id="trilhas" className="trail-section" tabIndex={-1} aria-labelledby="trails-title">
@@ -206,6 +258,16 @@ export default function Trails({ chooseFormat, copy, paused, toggleMotion }) {
           <li><strong>Adicione seu conteúdo</strong><span>Cole o texto, anexe a imagem ou use <b>Documento</b> para o PDF do carrossel.</span></li>
           <li><strong>Revise e publique</strong><span>Confira a prévia antes de clicar em <b>Publicar</b>.</span></li>
         </ol>
+      </div>
+    </section>
+
+    <section id="duvidas" className="wrap faq-section" aria-labelledby="faq-title">
+      <h2 id="faq-title">Dúvidas antes de começar</h2>
+      <div className="faq-list">
+        {questions.map(([question, answer]) => <details key={question}>
+          <summary>{question}<ChevronDown aria-hidden="true" /></summary>
+          <p>{answer}</p>
+        </details>)}
       </div>
     </section>
   </>;

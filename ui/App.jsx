@@ -303,6 +303,7 @@ export default function App() {
                   </CloseButton>)}
               </PopoverPanel>
             </Popover>
+            <a className="nav-demo" href="#demonstracao">Ver o fluxo</a>
             <a className="nav-publish" href="#publicar">Como publicar</a>
           </> : <PromptLibrary format={format} copy={copy} />}
         </nav>

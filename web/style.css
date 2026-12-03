@@ -55,8 +55,11 @@ button:disabled svg { color: inherit; }
 .nav { min-height: 3.85rem; justify-content: space-between; gap: .8rem; }
 .masthead:has(.tool-menu) .nav, .footer { max-width: 76rem; }
 .nav nav { gap: clamp(.85rem, 2vw, 1.7rem); }
-.nav :is(.nav-publish,.tool-menu-trigger) { display: inline-flex; align-items: center; min-height: 44px; color: var(--studio-muted); text-decoration: none; white-space: nowrap; font-size: .92rem; }
-.nav :is(.nav-publish,.tool-menu-trigger):hover { color: var(--studio-text); }
+.nav :is(.nav-publish,.nav-demo,.tool-menu-trigger) { display: inline-flex; align-items: center; min-height: 44px; color: var(--studio-muted); text-decoration: none; white-space: nowrap; font-size: .92rem; }
+.nav :is(.nav-publish,.nav-demo,.tool-menu-trigger):hover { color: var(--studio-text); }
+@media (max-width: 36rem) {
+  .nav a.nav-demo { display: none; }
+}
 .tool-menu { position: relative; }
 .tool-menu-panel {
   position: absolute; z-index: 4; inset: 100% 0 auto auto; min-width: 11rem; margin-top: .25rem;

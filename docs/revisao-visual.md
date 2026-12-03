@@ -1,5 +1,11 @@
 # Revisão visual do estúdio
 
+## Exemplo em três etapas
+
+A demonstração pública da Hyze orientou a sequência que acompanha um mesmo trabalho. No Pauta, a etapa Ideia mostra uma conversa de exemplo e copia o roteiro real. Rascunho alterna entre texto, imagem e carrossel e abre o editor escolhido. Publicação mostra como anexar os arquivos e leva ao guia. O fundo azul-violeta e a fotografia original de folhas dão à abertura uma composição própria. [Hyze](https://hyzecloud.com/pt-br#como) · [Sistema visual](../DESIGN.md)
+
+As etapas e a entrada para IA foram verificadas entre 320 e 1440 px. Impeccable sinalizou o uso da fonte Instrument Sans. A verificação de layout do Taste sinalizou a altura das seções e o alinhamento dos elementos internos em colunas. As seções foram dimensionadas pelo conteúdo. [Testes de navegador](../test/browser/trails.spec.js)
+
 ## Redesign da interface
 
 A captura com REA incluiu a página inicial, o menu Recursos aberto, a demonstração de deploy e a página de IA da Hyze. A demonstração ampla com navegação em etapas orientou o painel de formatos do Pauta. Os fluxos de criação e de agentes têm saídas próprias e o guia de publicação usa uma sequência de três passos. [Hyze Cloud](https://hyzecloud.com/pt-br) · [REA](https://github.com/morluto/rea)

@@ -14,7 +14,7 @@ function supportsWebGL() {
   }
 }
 
-export default function PaperSurface({ speed = 0, cover = false, warm = false }) {
+export default function PaperSurface({ speed = 0, cover = false }) {
   const layer = useRef(null);
   const [Dithering, setDithering] = useState(null);
 
@@ -58,9 +58,9 @@ export default function PaperSurface({ speed = 0, cover = false, warm = false })
     };
   }, [cover]);
 
-  return <div ref={layer} className={warm ? 'pauta-paper-surface paper-warm' : 'pauta-paper-surface'} aria-hidden="true">
+  return <div ref={layer} className="pauta-paper-surface" aria-hidden="true">
     {Dithering && <Dithering width="100%" height="100%" shape="swirl" type="4x4"
-      colorBack={warm ? '#291a17' : '#24201e'} colorFront={warm ? '#da8567' : '#a97964'} size={2.5} scale={.78}
+      colorBack={cover ? '#1a132c' : '#24201e'} colorFront={cover ? '#9a84c4' : '#a97964'} size={2.5} scale={.78}
       rotation={-23} speed={speed} minPixelRatio={1} maxPixelCount={450000} />}
   </div>;
 }
