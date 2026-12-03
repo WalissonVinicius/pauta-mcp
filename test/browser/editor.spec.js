@@ -4,6 +4,32 @@ function reviewLink(text) {
   return './#p=' + Buffer.from(JSON.stringify({ text })).toString('base64url');
 }
 
+test('colar um rascunho preserva parágrafos e leva o foco para a escrita', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('./');
+  const draft = 'Aprendi uma coisa no plantão.\n\nAnotar o pedido ajudou a equipe.';
+  await page.evaluate(value => navigator.clipboard.writeText(value), draft);
+  await page.locator('#paste-draft').click();
+  await expect(page.locator('#post-text')).toHaveValue(draft);
+  await expect(page.locator('#post-text')).toBeFocused();
+  await expect(page.locator('#paste-draft')).toHaveCount(0);
+});
+
+test('a prévia de celular permite ler um rascunho longo e voltar ao computador', async ({ page }) => {
+  const text = ('Uma linha sobre o projeto.\n\n').repeat(75) + 'Última linha.';
+  await page.goto(reviewLink(text));
+  await page.locator('[data-view="mobile"]').click();
+  const screen = page.getByRole('region', { name: 'Texto da prévia de celular' });
+  await expect(screen.locator('#preview-text')).toHaveText(text);
+  expect(await screen.evaluate(element => element.scrollHeight > element.clientHeight)).toBe(true);
+  await screen.focus();
+  await page.keyboard.press('End');
+  await expect.poll(() => screen.evaluate(element => element.scrollTop)).toBeGreaterThan(0);
+  await page.locator('[data-view="desktop"]').click();
+  await expect(screen).toHaveCount(0);
+  await expect(page.locator('#post-text')).toHaveValue(text);
+});
+
 test('o roteiro funciona em um chat comum e pode ser copiado', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('./');

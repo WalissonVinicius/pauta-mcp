@@ -12,7 +12,11 @@ Copie esta mensagem para a IA que você usa. O roteiro também funciona se ela n
 
 Por exemplo, se você começar com *“montei uma planilha para a equipe”*, a IA pode perguntar *“o que acontecia antes de vocês usarem a planilha?”*. Esse detalhe ajuda mais a contar a história do que um número que ninguém mediu.
 
-O editor oferece roteiros para **projeto**, **aprendizado** e **oportunidade**. Escolha um e use **Copiar instruções para minha IA**. Quando tiver um rascunho, cole no editor, faça os ajustes e use **Copiar texto**. **Abrir LinkedIn** leva à sua conta para você publicar.
+O editor oferece roteiros para **projeto**, **aprendizado** e **oportunidade**.
+
+1. Escolha um tema e abra **Montar meu roteiro**. Responda às três perguntas no seu ritmo e copie as anotações para a sua IA. Se preferir responder na conversa, use **Copiar para minha IA**.
+2. Cole o rascunho na **Mesa de edição**. Confira a prévia em computador ou celular. Em **Revisar com minha IA**, você pode copiar um pedido para encurtar o texto, ajustar o tom ou checar os fatos.
+3. Use **Copiar texto**, abra o LinkedIn e publique quando estiver satisfeito.
 
 ![Editor do Pauta com os três roteiros, um rascunho fictício e a prévia do post](docs/editor.png)
 
@@ -68,6 +72,7 @@ No Windows, use um caminho como `C:/projetos/pauta-mcp/bin/pauta-mcp.js`. O serv
 A conversa e o uso do modelo acontecem no serviço de IA escolhido pela pessoa, de acordo com o plano e as regras desse serviço. O Pauta é gratuito. O código próprio usa a licença MIT. Os componentes de terceiros conservam as licenças de seus autores.
 
 - **Editor.** O rascunho é salvo no navegador e no endereço em que você escreveu. **Descartar** apaga a cópia local. Um link com outro rascunho pede confirmação antes de substituir o texto existente. Para recuperar um rascunho criado no endereço anterior, abra o [editor no GitHub Pages](https://walissonvinicius.github.io/pauta-mcp/).
+- **Oficina e revisão.** Cada tema mantém suas respostas na aba atual. **Limpar respostas** remove as anotações daquele tema. O pedido de revisão inclui o rascunho que está no editor. Você escolhe em qual conversa colá-lo.
 - **Link de revisão.** O texto viaja no fragmento, depois de `#p=`. Quem receber o link completo consegue ler o conteúdo. A página retira o fragmento da barra de endereço depois de processá-lo.
 - **MCP remoto.** Ao chamar `prepare_review`, o agente envia aquele texto à função no Supabase para montar o link. O código processa a requisição em memória. Pelo conector local, essa operação acontece no seu computador. Nenhuma das duas opções precisa de banco de dados ou conta do LinkedIn.
 
@@ -81,17 +86,17 @@ O editor usa React e Vite. A [interface](ui/App.jsx) importa as mesmas perguntas
 
 | Onde aparece | Origem |
 | --- | --- |
-| Entrada do título, iluminação do cartão e borda do botão de instruções | [React Bits](https://reactbits.dev/) |
+| Entrada do título, iluminação do roteiro, borda do botão de instruções e navegação entre perguntas | [React Bits](https://reactbits.dev/) · [adaptação do Stepper](ui/features/workshop/NOTICE.md) |
 | Textura do papel atrás das perguntas | [Paper Shaders](https://shaders.paper.design/) |
-| Grade atrás da prévia do post | [Magic UI](https://github.com/magicuidesign/magicui) |
-| Confirmação no botão de copiar o texto | [Componentry](https://github.com/harshjdhv/componentry/blob/12026e250aad985eeaaea01d0710b0e3a13dbd04/apps/web/components/copy-button.tsx) |
+| Grade da prévia, moldura do celular e medidor circular de caracteres | [Magic UI](https://github.com/magicuidesign/magicui) · [origem das peças](ui/components/NOTICE.md) |
+| Confirmação de cópia e seletor de objetivos de revisão | [Componentry](https://github.com/harshjdhv/componentry/blob/12026e250aad985eeaaea01d0710b0e3a13dbd04/apps/web/components/copy-button.tsx) · [seletor com Headless UI](ui/features/revision/NOTICE.md) |
 | Dicas nos controles da prévia | [Rare UI](https://rareui.com) · [código da dica](https://github.com/swamimalode07/rare-ui/blob/93fd24e62ac8392786075a16772cf770d3b64478/components/Tooltip.tsx) |
 | Silhueta do post na prévia vazia | [Skullet](https://github.com/lochie/skullet) |
 | Livro que acompanha as perguntas | [Open Bot Avatar](https://github.com/DominikScholz/open-bot-avatar) |
 | Destaque do endereço MCP ao abrir o guia | [Border Beam, de Libraries.dev](https://github.com/Jakubantalik/Libraries.dev/tree/a1b5bde2fb00fcecc4143f0f1d516f3bb5e5759a/packages/border-beam) |
 | Marca-texto no guia para usar sua IA | [Hero Highlight, da Aceternity UI](https://ui.aceternity.com/components/hero-highlight) |
 
-O desenho e a revisão de usabilidade seguiram as referências [Taste Skill](https://github.com/Leonxlnx/taste-skill) e [Impeccable](https://github.com/pbakaus/impeccable). Os avisos de licença acompanham a distribuição estática em `dist/licenses/`.
+Os resultados de Impeccable e Taste, incluindo verificações em telas de 320 a 1440 px, estão na [revisão visual](docs/revisao-visual.md). Os avisos de licença acompanham a distribuição estática em `dist/licenses/`.
 
 No primeiro build, o Pauta obtém o Hero Highlight diretamente do registro gratuito da Aceternity e confere o hash do componente. O site publicado serve os arquivos no próprio domínio. [Origem e condições da Aceternity](ui/components/aceternity/NOTICE.md)
 
@@ -105,9 +110,9 @@ npm run check
 | --- | --- |
 | `npm test` | Contratos de entrada, Unicode, JSON-RPC, transporte e integração com o SDK de referência MCP |
 | `npm run test:bruno` | Sobe uma API local em porta temporária, executa a [coleção Bruno](bruno/) e encerra a API |
-| `npm run test:browser` | Uso do editor em Chromium desktop e celular, cópia, importação e persistência do rascunho |
+| `npm run test:browser` | Oficina, revisão, prévias, cópia, importação e persistência em Chromium desktop e celular. Inclui verificações de acessibilidade com axe nas telas de escrita. |
 
-Para usar no desenvolvimento, rode `npm run web` (editor em `http://127.0.0.1:4320/`) e, em outro terminal, `npm run api` (MCP em `http://127.0.0.1:4319/mcp`). Para abrir a coleção no aplicativo Bruno, selecione a pasta `bruno/` e o ambiente `Local`.
+Para usar no desenvolvimento, rode `npm run web` (editor em `http://127.0.0.1:4320/`) e, em outro terminal, `npm run api` (MCP em `http://127.0.0.1:4319/mcp`). No aplicativo Bruno, abra a pasta `bruno/` e selecione o ambiente `Local` ou `Publico`. Para testar o conector hospedado pela linha de comando, execute `npx bru run --env Publico` na pasta `bruno/` após instalar as dependências do projeto.
 
 ### Hospedar sua cópia
 

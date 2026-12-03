@@ -4,8 +4,8 @@ import * as Dialog from '@radix-ui/react-dialog';
 import * as ToggleGroup from '@radix-ui/react-toggle-group';
 import { useReducedMotion } from 'motion/react';
 import {
-  ArrowDown, ArrowUpRight, BookOpen, BriefcaseBusiness, Check, CircleHelp,
-  Code2, Copy, FileText, FolderOpen, Lightbulb, LockKeyhole, Monitor, PencilLine,
+  ArrowUpRight, BookOpen, BriefcaseBusiness, Check, CircleHelp, ClipboardPaste,
+  Code2, Copy, FileText, FolderOpen, Lightbulb, LockKeyhole, Monitor,
   Smartphone, Trash2, UserRound, X,
 } from 'lucide-react';
 import SpotlightCard from './components/SpotlightCard.jsx';
@@ -16,6 +16,10 @@ import PaperSurface from './components/PaperSurface.jsx';
 import { CopyButton } from './components/CopyButton.jsx';
 import Tooltip from './components/Tooltip.jsx';
 import PautaHighlight from './components/aceternity/PautaHighlight.jsx';
+import DraftBudget from './components/DraftBudget.jsx';
+import DevicePreview from './components/DevicePreview.jsx';
+import Workshop from './features/Workshop.jsx';
+import RevisionTools from './features/RevisionTools.jsx';
 import { guides } from '../supabase/functions/pauta-api/mcp.js';
 import { MCP_URL } from '../web/config.js';
 import brand from '../web/assets/mark.svg';
@@ -60,10 +64,11 @@ function instructions(kind) {
 
 function Brief({ kind, setKind, copy }) {
   const topic = topics[kind];
-  return <section className="brief layout" aria-labelledby="brief-heading">
+  return <section id="roteiro" className="brief-zone" aria-labelledby="brief-heading">
+    <div className="brief layout">
     <div className="brief-copy">
-      <h1 id="brief-heading">O que você<br /><em><BlurText text="quer contar?" /></em></h1>
-      <p>Escolha um roteiro e copie as perguntas para a IA que você já usa.</p>
+      <h1 id="brief-heading">Da sua experiência<br /><em><BlurText text="ao próximo post." /></em></h1>
+      <p>Escolha um roteiro para seu post no LinkedIn. Responda aqui ou leve as três perguntas para sua IA.</p>
       <ToggleGroup.Root type="single" value={kind} onValueChange={value => value && setKind(value)}
         aria-label="Escolha um roteiro" className="topics">
         {Object.entries(topics).map(([key, item]) => <ToggleGroup.Item key={key} value={key} data-kind={key}>
@@ -71,11 +76,11 @@ function Brief({ kind, setKind, copy }) {
         </ToggleGroup.Item>)}
       </ToggleGroup.Root>
       <div className="brief-actions">
-        <StarBorder id="copy-instructions" type="button" color="#bdcdff"
+        <Workshop kind={kind} copy={copy} />
+        <StarBorder id="copy-instructions" type="button" color="#ced9ff"
           onClick={() => copy(instructions(kind), 'Roteiro copiado. Cole na conversa com a sua IA.')}>
-          <Copy aria-hidden="true" /> Copiar instruções para minha IA
+          <Copy aria-hidden="true" /> Copiar para minha IA
         </StarBorder>
-        <a href="#editor" className="draft-shortcut">Ir ao rascunho <ArrowDown aria-hidden="true" /></a>
       </div>
     </div>
     <SpotlightCard className="brief-stage" spotlightColor="rgba(167, 191, 255, 0.18)">
@@ -83,13 +88,14 @@ function Brief({ kind, setKind, copy }) {
       <div className="sheet-stack">
         <div className="prompt-sheet" key={kind}>
           <div className="sheet-heading">
-            <div><span className="sheet-label">Roteiro para sua IA</span><h2>{topic.title}</h2></div>
+            <h2>{topic.title}</h2>
             <img className="book-mascot" src={notebook} alt="" width="58" height="58" />
           </div>
-          <ol className="questions">{guides[kind].questions.map(question => <li key={question}>{question}</li>)}</ol>
+          <ol className="questions">{guides[kind].questions.map(question => <li key={question}><span>{question}</span></li>)}</ol>
         </div>
       </div>
     </SpotlightCard>
+    </div>
   </section>;
 }
 
@@ -106,6 +112,7 @@ function PostPreview({ text }) {
     </header>
     <div className="proof-stage">
       <GridPattern width={13} height={13} className="preview-grid" />
+      <DevicePreview mode={view}>
       <article className={'post ' + view} id="preview">
         <header className="post-head">
           <span className="avatar" aria-hidden="true"><UserRound /></span>
@@ -114,10 +121,11 @@ function PostPreview({ text }) {
         </header>
         {text.trim() ? <p id="preview-text" dir="auto">{text}</p> :
           <div id="empty-preview" className="preview-empty">
-            <Suspense fallback={null}><EmptyPostSkeleton /></Suspense>
-            <p>Seu texto aparece aqui enquanto você escreve.</p>
+            <div className="skeleton-space"><Suspense fallback={null}><EmptyPostSkeleton /></Suspense></div>
+            <p>Seu texto aparece aqui.</p>
           </div>}
       </article>
+      </DevicePreview>
     </div>
   </section>;
 }
@@ -158,10 +166,12 @@ export default function App() {
   const [modal, setModal] = useState(null);
   const [pending, setPending] = useState('');
   const [manual, setManual] = useState('');
+  const [received, setReceived] = useState(false);
   const editor = useRef(null);
   const previousFocus = useRef(null);
   const currentText = useRef(text);
   const count = [...text].length;
+  const words = text.match(/\S+/g)?.length ?? 0;
   const tooLong = count > limit;
 
   function updateText(value) {
@@ -181,8 +191,12 @@ export default function App() {
 
   function acceptDraft(value) {
     updateText(value);
-    setMessage('Rascunho recebido. Você pode editar o texto abaixo.');
-    requestAnimationFrame(() => document.getElementById('editor')?.scrollIntoView({ block: 'start' }));
+    setReceived(true);
+    setMessage('');
+    requestAnimationFrame(() => {
+      document.getElementById('editor')?.scrollIntoView({ block: 'start' });
+      editor.current?.focus({ preventScroll: true });
+    });
   }
 
   useEffect(() => {
@@ -214,12 +228,27 @@ export default function App() {
     }
   }
 
+  async function pasteDraft() {
+    try {
+      const value = await navigator.clipboard.readText();
+      if (currentText.current) return;
+      if (value.trim()) updateText(value);
+      setMessage(value.trim() ? 'Rascunho colado no editor.' : 'A área de transferência está vazia.');
+    } catch {
+      setMessage('Cole diretamente no campo de texto pelo menu do dispositivo ou com o atalho de colar.');
+    }
+    editor.current?.focus();
+  }
+
   function close() { setModal(null); setPending(''); }
   return <>
     <a className="skip-link" href="#editor">Ir ao editor</a>
     <header className="masthead">
       <div className="nav layout">
-        <a className="brand" href="./" aria-label="Pauta, início"><img src={brand} alt="" width="32" height="32" />Pauta</a>
+        <div className="brand-nav">
+          <a className="brand" href="./" aria-label="Pauta, início"><img src={brand} alt="" width="32" height="32" />Pauta</a>
+          <nav className="section-nav" aria-label="Seções do estúdio"><a href="#roteiro">Roteiro</a><a href="#editor">Editor</a></nav>
+        </div>
         <nav aria-label="Navegação principal">
           <Button className="nav-link" id="agent-open" onClick={() => showModal('agent')}><Code2 aria-hidden="true" />Guia do agente</Button>
           <a className="github" href={repo} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight aria-hidden="true" /></a>
@@ -232,22 +261,24 @@ export default function App() {
         <div id="editor" className="workspace layout" tabIndex="-1">
           <section className="editor-area" aria-labelledby="draft-title">
             <header className="section-head">
-              <h2 id="draft-title">Seu rascunho</h2>
+              <h2 id="draft-title"><label htmlFor="post-text">Mesa de edição</label></h2>
               <span className="save-state" id="save-state">{writable && text ? <Check aria-hidden="true" /> : <FileText aria-hidden="true" />}
                 {!writable ? 'Somente nesta tela' : text ? 'Salvo neste navegador' : 'Neste navegador'}
               </span>
             </header>
+            {received && <p className="received-note" role="status"><Check aria-hidden="true" />Rascunho recebido da sua IA. Revise à vontade.</p>}
             <div className={'editor-paper' + (tooLong ? ' over-limit' : '')}>
-              <label className="sr-only" htmlFor="post-text">Texto da publicação</label>
               <Textarea ref={editor} id="post-text" spellCheck value={text} aria-invalid={tooLong}
-                aria-describedby="text-count text-error" placeholder="Cole aqui o rascunho da sua IA ou comece a escrever…"
+                aria-describedby="text-count text-error" placeholder="Escreva a primeira linha ou cole o que preparou com sua IA…"
                 onChange={event => { updateText(event.target.value); setMessage(''); }} />
               <div className="editor-meta">
-                <PencilLine aria-hidden="true" />
-                <span id="text-count">{count.toLocaleString('pt-BR')} / 3.000 caracteres</span>
+                {text ? <span className="words">{words.toLocaleString('pt-BR')} {words === 1 ? 'palavra' : 'palavras'}</span> :
+                  <Button id="paste-draft" className="paste-draft" onClick={pasteDraft}><ClipboardPaste aria-hidden="true" />Colar rascunho</Button>}
+                <DraftBudget count={count} limit={limit} />
               </div>
             </div>
             <p id="text-error" className="field-error" hidden={!tooLong}>Encurte o texto para até 3.000 caracteres.</p>
+            <RevisionTools text={text} copy={copy} />
             <div className="editor-actions">
               <CopyButton id="copy" className="primary" disabled={!text.trim() || tooLong} onCopy={() => copy(text, 'Texto copiado. Cole o rascunho no LinkedIn para publicar.')} />
               <a id="linkedin-open" className="secondary" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener noreferrer">Abrir LinkedIn<ArrowUpRight aria-hidden="true" /></a>
@@ -299,7 +330,7 @@ export default function App() {
           {(modal === 'discard' || modal === 'import') && <div className="modal-actions">
             <Dialog.Close asChild><Button className="secondary">{modal === 'discard' ? 'Continuar editando' : 'Manter o meu'}</Button></Dialog.Close>
             {modal === 'discard' ? <Button className="primary" id="confirm-discard" onClick={() => {
-              updateText(''); close(); setMessage('Rascunho descartado.');
+              updateText(''); setReceived(false); close(); setMessage('Rascunho descartado.');
             }}>Descartar rascunho</Button> : <Button className="primary" id="confirm-import" onClick={() => {
               acceptDraft(pending); close();
             }}>Usar texto do link</Button>}

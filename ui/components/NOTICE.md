@@ -1,10 +1,13 @@
 # Créditos dos componentes do editor
 
+O medidor de caracteres do rascunho ([DraftBudget.jsx](DraftBudget.jsx)) adapta o [Animated Circular Progress Bar da Magic UI](https://github.com/magicuidesign/magicui/blob/2ef6969696aa8ddea19dbaf9a77536285e318694/apps/www/registry/magicui/animated-circular-progress-bar.tsx) sob a [licença MIT](licenses/magic-ui.txt). A contagem legível acompanha o arco e o anel para no limite visual quando o texto ultrapassa 3.000 caracteres.
+
 O editor Pauta inclui adaptações dos seguintes componentes. Os arquivos indicados conservam as licenças de seus autores. Os arquivos CSS de mesmo nome fazem parte de cada adaptação.
 
 | Componente no Pauta | Origem e versão | Adaptação |
 | --- | --- | --- |
 | [BlurText](BlurText.jsx) | [React Bits · BlurText](https://github.com/DavidHDev/react-bits/tree/1eeb6f105c68b964289d85dabbe84a1d551f3797/src/content/TextAnimations/BlurText) | Entrada por palavra dentro do título, texto contínuo para leitores de tela e movimento reduzido. |
+| [DevicePreview](DevicePreview.jsx) | [Magic UI · iPhone](https://github.com/magicuidesign/magicui/blob/2ef6969696aa8ddea19dbaf9a77536285e318694/apps/www/registry/magicui/iphone.tsx) | A moldura oficial envolve o texto real, com rolagem da prévia e foco pelo teclado. |
 | [SpotlightCard](SpotlightCard.jsx) | [React Bits · SpotlightCard](https://github.com/DavidHDev/react-bits/tree/1eeb6f105c68b964289d85dabbe84a1d551f3797/src/content/Components/SpotlightCard) | Destaque por ponteiro na superfície do roteiro, com dimensões definidas pelo editor. |
 | [StarBorder](StarBorder.jsx) | [React Bits · StarBorder](https://github.com/DavidHDev/react-bits/tree/1eeb6f105c68b964289d85dabbe84a1d551f3797/src/content/Animations/StarBorder) | Borda do botão de cópia, movimento por foco ou ponteiro e suporte a movimento reduzido. |
 | [GridPattern](GridPattern.jsx) | [Magic UI · GridPattern](https://github.com/magicuidesign/magicui/blob/2ef6969696aa8ddea19dbaf9a77536285e318694/apps/www/registry/magicui/grid-pattern.tsx) | O padrão SVG usa as cores do editor e estilos locais. |

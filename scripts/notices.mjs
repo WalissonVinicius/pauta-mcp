@@ -15,4 +15,6 @@ for (const source of [
 await copyFile('node_modules/@paper-design/shaders-react/NOTICE', target + 'paper-shaders-NOTICE.txt');
 await copyFile('node_modules/@paper-design/shaders-react/LICENSE', target + 'paper-shaders-LICENSE.txt');
 await copyFile('ui/components/aceternity/NOTICE.md', target + 'aceternity.md');
+await copyFile('ui/features/workshop/NOTICE.md', target + 'workshop.md');
+await copyFile('ui/features/revision/NOTICE.md', target + 'revision.md');
 await copyFile('ui/components/skullet/LICENSE.txt', target + 'skullet.txt');

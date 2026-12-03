@@ -24,6 +24,7 @@
     "preweb": "node ui/components/aceternity/install.mjs"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@modelcontextprotocol/sdk": "1.32.2",
     "@playwright/test": "1.65.2",
     "@usebruno/cli": "4.4.0",

@@ -1,0 +1,37 @@
+.revision-tools {
+  margin: 1rem 0;
+  border-block: 1px solid var(--line, #d7d9d6);
+}
+
+.revision-heading {
+  display: flex; align-items: center; gap: .5rem; width: 100%; min-height: 2.8rem;
+  padding: .5rem 0; text-align: left; color: inherit; background: transparent; border: 0; font-weight: 650;
+}
+.revision-chevron { margin-left: auto; transition: transform .18s ease; }
+.revision-heading[aria-expanded="true"] .revision-chevron { transform: rotate(180deg); }
+.revision-panel { padding: .15rem 0 .95rem; }
+
+/* Componentry Segmented Control layout and checked treatment, fitted to the editor's type scale. */
+.revision-goals {
+  display: inline-flex; align-items: stretch; flex-wrap: wrap; gap: .15rem; max-width: 100%;
+  padding: .2rem; background: #ebece8; border-radius: .55rem;
+}
+.revision-goal {
+  display: inline-flex; align-items: center; justify-content: center; gap: .2rem; min-height: 2.25rem;
+  padding: .3rem .52rem; border: 1px solid transparent; border-radius: .4rem;
+  color: var(--muted, #59606a); background: transparent; font: inherit; font-size: .86rem; font-weight: 550;
+}
+.revision-goal[aria-checked="true"] { color: var(--ink, #172028); background: white; border-color: #d4d7d2; box-shadow: 0 1px 2px #20272814; }
+.revision-goal > svg { width: .85rem; }
+.revision-hint, .revision-info { color: var(--muted, #59606a); line-height: 1.45; }
+.revision-hint { margin: .55rem 0 .85rem; font-size: .9rem; }
+.revision-info { margin: .4rem 0 0; font-size: .82rem; }
+.revision-copy {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 2.65rem; padding: .45rem .8rem;
+  font: inherit; font-size: .9rem; font-weight: 600; border: 1px solid #a8afa9; border-radius: .4rem;
+  background: transparent; color: inherit;
+}
+.revision-copy:enabled:hover { background: #eceeea; }
+.revision-copy:disabled { opacity: .5; cursor: not-allowed; }
+.revision-tools button:focus-visible { outline: 2px solid var(--blue, #293ec3); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .revision-chevron { transition: none; } }

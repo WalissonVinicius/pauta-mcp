@@ -8,6 +8,12 @@
   user-select: none;
 }
 .pauta-blur-piece { display: inline-block; }
-@media (prefers-reduced-motion: reduce) {
-  .pauta-blur-piece { transform: none !important; filter: none !important; opacity: 1 !important; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-blur-entered="false"] .pauta-blur-piece { opacity: 0; }
+  [data-blur-entered="true"] .pauta-blur-piece { animation: pauta-blur-entrance .45s ease-out backwards; }
+}
+@keyframes pauta-blur-entrance {
+  from { transform: translateY(10px); filter: blur(6px); opacity: 0; }
+  55% { transform: translateY(-1px); filter: blur(2px); opacity: .78; }
+  to { transform: none; filter: blur(0); opacity: 1; }
 }

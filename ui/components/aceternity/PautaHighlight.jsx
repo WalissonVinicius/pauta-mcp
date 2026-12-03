@@ -1,8 +1,11 @@
+import { lazy, Suspense } from 'react';
 import { useReducedMotion } from 'motion/react';
-import { Highlight } from './upstream.tsx';
 import './highlight.css';
 
+const Highlight = lazy(() => import('./upstream.tsx').then(module => ({ default: module.Highlight })));
+
 export default function PautaHighlight({ children }) {
-  if (useReducedMotion()) return <span className="pauta-highlight">{children}</span>;
-  return <Highlight className="pauta-highlight">{children}</Highlight>;
+  const fallback = <span className="pauta-highlight">{children}</span>;
+  if (useReducedMotion()) return fallback;
+  return <Suspense fallback={fallback}><Highlight className="pauta-highlight">{children}</Highlight></Suspense>;
 }

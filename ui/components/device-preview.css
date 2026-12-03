@@ -1,0 +1,31 @@
+.phone-proof {
+  position: relative;
+  width: min(100%, 19.5rem);
+  aspect-ratio: 433 / 882;
+  margin-inline: auto;
+}
+.phone-proof-frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.phone-proof-screen {
+  position: absolute;
+  inset: 2.18% 5.1% 2.18% 4.9%;
+  overflow: auto;
+  background: #fff;
+  border-radius: 14.31% / 6.61%;
+  padding-block: 16% 8%;
+  scrollbar-width: thin;
+}
+.phone-proof-screen:focus-visible { outline: 3px solid #455de0; outline-offset: -4px; }
+.phone-proof-screen .post.mobile {
+  width: 100%;
+  max-width: none;
+  border-radius: 0;
+  box-shadow: none;
+  border: 0;
+}
