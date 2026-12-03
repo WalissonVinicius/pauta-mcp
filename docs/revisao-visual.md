@@ -1,5 +1,13 @@
 # Revisão visual do estúdio
 
+## Redesign da interface
+
+A captura com REA incluiu a página inicial, o menu Recursos aberto, a demonstração de deploy e a página de IA da Hyze. A demonstração ampla com navegação em etapas orientou o painel de formatos do Pauta. Os fluxos de criação e de agentes têm saídas próprias e o guia de publicação usa uma sequência de três passos. [Hyze Cloud](https://hyzecloud.com/pt-br) · [REA](https://github.com/morluto/rea)
+
+Instrument Sans, tinta escura, papel claro e coral formam a identidade em toda a interface. O JSX e a folha de estilos antigos da página inicial deram lugar a uma nova composição. Os mesmos rascunhos são abertos pelo editor com as rotas de antes. [Sistema visual](../DESIGN.md) · [Testes no navegador](../test/browser)
+
+As quatro prévias e a área de prompts foram verificadas em telas de 320, 360, 390, 768 e 1440 px. Impeccable sinalizou a tipografia e o brilho radial do painel. Taste sinalizou as colunas e as alturas das seções. A revisão no navegador manteve o efeito animado com controle de pausa e dimensionou as seções pelo conteúdo.
+
 ## Demonstração na abertura
 
 O REA capturou a abertura, o menu Produto e a seção pública de demonstração da Hyze Cloud. O painel do Pauta mostra o produto em uso com quatro prévias. Cada uma dá acesso ao roteiro para IA ou ao editor correspondente. [REA](https://github.com/morluto/rea) · [Hyze Cloud](https://hyzecloud.com/pt-br#como)

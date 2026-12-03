@@ -4,7 +4,7 @@ test('a demonstração da abertura troca a prévia e abre a ferramenta escolhida
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('./');
   const preview = page.locator('.home-showcase');
-  await expect(preview.getByRole('img', { name: /Lâminas de acrílico/ })).toBeVisible();
+  await expect(preview.getByRole('img', { name: /Câmera analógica/ })).toBeVisible();
   await preview.getByRole('radio', { name: 'Prompt' }).click();
   await expect(preview.getByText('Quero escrever meu primeiro post.')).toBeVisible();
   await preview.getByRole('button', { name: 'Copiar roteiro' }).click();
@@ -26,17 +26,18 @@ test('os formatos abrem editores separados e a cópia do prompt mantém as cores
   await expect(tracks.getByRole('link')).toHaveCount(3);
   await expect(page.getByRole('heading', { name: 'Editar imagem' })).toHaveCount(0);
   await expect(page.locator('.home-beams svg')).toBeVisible();
-  await tracks.getByRole('button', { name: 'Pausar animações' }).click();
+  await page.getByRole('button', { name: 'Pausar animações' }).click();
   await expect(page.locator('.home-beams')).toHaveCount(0);
   await page.getByRole('link', { name: 'Usar na minha IA' }).click();
+  await expect(tracks).toBeFocused();
   const copy = page.locator('#copy-agent-prompt');
   if (!isMobile) {
     await copy.hover();
-    await expect(copy).toHaveCSS('background-color', 'rgb(210, 250, 156)');
+    await expect(copy).toHaveCSS('background-color', 'rgb(255, 184, 158)');
   }
   await copy.click();
   await expect(copy).toHaveText('Copiado');
-  if (!isMobile) await expect(copy).toHaveCSS('background-color', 'rgb(210, 250, 156)');
+  if (!isMobile) await expect(copy).toHaveCSS('background-color', 'rgb(255, 184, 158)');
   const prompt = await page.evaluate(() => navigator.clipboard.readText());
   expect(prompt).toContain('https://pauta.walisson.dev/llms.txt');
   expect(prompt).toContain('fonte primária');
@@ -52,11 +53,26 @@ test('os formatos abrem editores separados e a cópia do prompt mantém as cores
   await expect(page).toHaveURL(/formato=carrossel/);
   await page.getByRole('link', { name: 'Voltar aos formatos' }).click();
   await expect(tracks).toBeVisible();
-  await expect(tracks.getByRole('button', { name: 'Ativar animações' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Ativar animações' })).toBeVisible();
   await page.getByRole('link', { name: 'Como publicar' }).click();
   await expect(page.getByRole('link', { name: 'Abrir LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/feed/');
   await expect(page.locator('#publicar')).toContainText('Documento');
   await expect(page.locator('#publicar').getByRole('link')).toHaveCount(1);
   const privacy = await page.request.get('./privacidade.html');
   expect(privacy.ok()).toBeTruthy();
+});
+
+test('o menu de editores leva ao formato e fecha com Escape', async ({ page }) => {
+  await page.goto('./');
+  const nav = page.getByRole('navigation', { name: 'Navegação principal' });
+  const menu = nav.getByRole('button', { name: 'Editores' });
+  await menu.click();
+  await expect(nav.getByRole('link', { name: 'Imagem' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(nav.getByRole('link', { name: 'Imagem' })).toHaveCount(0);
+  await expect(menu).toBeFocused();
+  await menu.click();
+  await nav.getByRole('link', { name: 'Imagem' }).click();
+  await expect(page.getByRole('heading', { name: 'Editar imagem' })).toBeVisible();
+  await expect(page).toHaveURL(/formato=imagem/);
 });

@@ -2,25 +2,26 @@
   --vs-line: var(--studio-line, #3b3d37);
   --vs-text: var(--studio-text, #f4f3ec);
   --vs-muted: var(--studio-muted, #b8bab0);
-  --vs-accent: var(--studio-accent, #b9f36e);
+  --vs-accent: var(--studio-accent, #ff9b78);
   display: grid;
   grid-template-columns: minmax(0, 1.72fr) minmax(19rem, 1fr);
   align-items: start;
   background: var(--studio-panel, #20211e);
   border: 1px solid var(--vs-line);
+  border-radius: .85rem;
   color: var(--vs-text);
   font-family: var(--studio-font, Arial, sans-serif);
   color-scheme: dark;
 }
 .visual-studio, .visual-studio * { box-sizing: border-box; }
 .visual-studio :is(button, input, select, textarea, summary):focus-visible {
-  outline: 3px solid #dcfbb6; outline-offset: 2px;
+  outline: 3px solid #ffd1bd; outline-offset: 2px;
 }
 .visual-studio button, .visual-studio summary { cursor: pointer; }
 .visual-studio button:disabled { opacity: .48; cursor: default; }
 .visual-studio :is(button, input, select, textarea) { font: inherit; color: inherit; }
 .visual-studio svg.lucide { width: 18px; height: 18px; stroke-width: 1.7; flex-shrink: 0; }
-.vs-stage { min-width: 0; position: sticky; top: .5rem; }
+.vs-stage { min-width: 0; position: sticky; top: .5rem; border-radius: .8rem 0 0 .8rem; background: #171312; }
 .vs-stage-bar, .vs-pager, .vs-row, .vs-page-tools, .vs-export, .vs-remove { display: flex; align-items: center; gap: .5rem; }
 .vs-stage-bar, .vs-pager { min-height: 3rem; padding: .35rem clamp(1rem, 2vw, 2rem); color: var(--vs-muted); font-size: .875rem; }
 .vs-stage-bar { justify-content: space-between; gap: .6rem; }
@@ -53,14 +54,14 @@
 .vs-filmstrip button[aria-current="page"] { border-color: var(--vs-accent); }
 .vs-filmstrip img { width: 100%; height: 100%; object-fit: cover; }
 .vs-filmstrip button > span { position: absolute; bottom: 0; right: 0; min-width: 1rem; padding: .05rem .18rem;
-  background: #0b1220; color: #fff; font-size: .72rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
-.vs-inspector { min-width: 0; border-left: 1px solid var(--vs-line); padding: clamp(1rem, 2.05vw, 1.75rem); background: var(--studio-bg, #0b1220); }
+  background: #161313; color: #fff; font-size: .72rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.vs-inspector { min-width: 0; border-left: 1px solid var(--vs-line); padding: clamp(1rem, 2.05vw, 1.75rem); background: var(--studio-bg, #161313); }
 .vs-heading h2 { font-family: inherit; font-weight: 650; font-size: 1.35rem; line-height: 1.2; letter-spacing: -.035em; margin: 0 0 1.2rem; }
 .vs-controls { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 1rem; }
 .vs-label, .vs-field > span { font-size: .875rem; font-weight: 600; color: var(--vs-text); }
 .vs-field, .vs-sources, .vs-details > div { min-width: 0; display: grid; gap: .42rem; margin: 0; }
 .vs-field :is(input, select, textarea) { min-width: 0; width: 100%; min-height: 44px; border: 1px solid #56594f; border-radius: 4px;
-  padding: .62rem .7rem; line-height: 1.35; color: var(--vs-text); background: #19283d; }
+  padding: .62rem .7rem; line-height: 1.35; color: var(--vs-text); background: #2d2321; }
 .vs-field textarea { resize: vertical; }
 .vs-field :is(input,textarea)::placeholder { color: #a5a79d; opacity: 1; }
 .vs-sources { gap: .55rem; }

@@ -1,9 +1,26 @@
 # Pauta
 
-O Pauta abre com duas escolhas. **Usar na minha IA** mostra o prompt, as ideias e os modelos no mesmo painel. **Criar no site** mostra os três formatos. Ao lado, a demonstração alterna entre Prompt, Texto, Imagem e Carrossel. Dela, a pessoa pode copiar o roteiro ou abrir o editor. A seção de publicação mostra como levar o texto ou o arquivo para a própria conta.
+## Identidade
 
-O tema segue as cores azul profundo e lima. `--studio-bg` é o fundo, `--studio-panel` é a superfície, `--studio-text` é o texto principal, `--studio-muted` é a informação secundária, `--studio-line` é a borda e `--studio-accent` é a ação. A interface usa DM Sans local, com uma escala próxima de 1,25 e espaçamento em múltiplos de 8 px.
+A interface usa o contraste de uma mesa de edição. O fundo é tinta escura, as amostras de texto são papel claro e o coral marca as ações. O fundo animado da abertura usa Paper Shaders. A fotografia da câmera pertence à galeria do projeto.
 
-A moldura repete cabeçalho, margens e rodapé. Os cartões de texto, imagem e carrossel mostram o que cada editor entrega. Em Imagem, uma prancheta grande recebe a arte. Em Carrossel, a tira de páginas dirige a composição. Em Texto, a escrita e a prévia ocupam a primeira tela, com a oficina abaixo.
+Use Instrument Sans local. O corpo começa em 16 px e a escala de títulos cresce na proporção aproximada de 1,25. Use múltiplos de 8 px para separar blocos e reserve intervalos menores para os controles.
 
-Monte as superfícies com os componentes dos catálogos indicados no projeto. O [registro de componentes](ui/components/NOTICE.md) liga cada peça à fonte. O fundo, os feixes, o terminal e a pilha respeitam a pausa da abertura e a preferência de movimento reduzido do dispositivo.
+## Tokens
+
+| Papel | Token |
+| --- | --- |
+| Fundo, painel e relevo | `--studio-bg`, `--studio-panel`, `--studio-raised` |
+| Texto, texto auxiliar e divisórias | `--studio-text`, `--studio-muted`, `--studio-line` |
+| Ação, hover e texto da ação | `--studio-accent`, `--studio-accent-hover`, `--studio-on-accent` |
+| Papel, tinta e limites das prévias | `--paper`, `--ink`, `--line` |
+
+## Telas
+
+- **Abertura.** O painel de demonstração ocupa a largura da página. Em telas largas, use 2/7/3 colunas para o seletor, a prévia e a ação. No celular, o seletor fica sobre a prévia.
+- **Criar no site.** A grade usa 5/7 colunas. A imagem ocupa as duas linhas de um lado. Texto e carrossel se sucedem do outro.
+- **Usar na minha IA.** O roteiro completo fica ao lado da biblioteca de ideias e modelos. No celular, a cópia do roteiro vem primeiro.
+- **Publicar.** Três passos em ordem mostram como levar texto, PNG ou PDF à própria conta do LinkedIn.
+- **Editores.** Texto apresenta o rascunho ao lado de uma prévia em papel. Imagem e Carrossel apresentam a prancheta e os controles de edição.
+
+O cabeçalho e o rodapé enquadram o produto. Use os componentes descritos no [registro de origem](ui/components/NOTICE.md). A pausa na demonstração e a preferência de movimento reduzido governam os efeitos da abertura.

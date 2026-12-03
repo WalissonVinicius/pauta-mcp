@@ -25,7 +25,7 @@ A aba **Modelos de post** traz 27 modelos em cinco categorias. Busque por notíc
 
 As imagens de exemplo foram geradas para este projeto. A pessoa escolhe os fatos, revisa a peça e publica na própria conta. O roteiro semanal pode ser reutilizado na sua IA. [Guia de criação visual](skills/pauta/references/guia-visual.md)
 
-![Abertura do Pauta com os dois caminhos e a demonstração aberta em Imagem](docs/editor.png)
+![Nova abertura do Pauta com as ferramentas ao lado da prévia de uma publicação](docs/editor.png)
 
 ## Publicar no LinkedIn
 

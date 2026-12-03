@@ -2,6 +2,6 @@
 .rare-tooltip-label {
   position: absolute; top: calc(100% + .55rem); z-index: 5; pointer-events: none;
   left: 50%; transform: translateX(-50%); white-space: nowrap; border-radius: .4rem;
-  padding: .4rem .65rem; color: white; background: #222832; font: 500 .8rem/1.4 'DM Sans', sans-serif;
+  padding: .4rem .65rem; color: var(--studio-text); background: var(--studio-panel); font: 500 .8rem/1.4 var(--studio-font);
 }
 .rare-tooltip-label.end { right: 0; left: auto; transform: none; }

@@ -1,10 +1,10 @@
 import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { Button, Input, Textarea } from '@headlessui/react';
+import { Button, CloseButton, Input, Popover, PopoverButton, PopoverPanel, Textarea } from '@headlessui/react';
 import * as Dialog from '@radix-ui/react-dialog';
 import * as ToggleGroup from '@radix-ui/react-toggle-group';
 import { useReducedMotion } from 'motion/react';
 import {
-  ArrowLeft, ArrowUpRight, BookOpen, BriefcaseBusiness, Check, CircleHelp, ClipboardPaste,
+  ArrowLeft, ArrowUpRight, BookOpen, BriefcaseBusiness, Check, ChevronDown, CircleHelp, ClipboardPaste,
   Copy, FileText, FolderOpen, GalleryHorizontalEnd, Image as ImageIcon, Lightbulb, LockKeyhole, Monitor,
   Smartphone, Trash2, Type, UserRound, X,
 } from 'lucide-react';
@@ -293,7 +293,18 @@ export default function App() {
       <div className="nav wrap">
         <a className="brand" href="./" onClick={event => followTrail(event, 'inicio')} aria-label="Pauta, início"><img src={brand} alt="" width="32" height="32" />Pauta</a>
         <nav aria-label="Navegação principal">
-          {format === 'inicio' ? <a className="home-format-link" href="#publicar">Como publicar</a> : <PromptLibrary format={format} copy={copy} />}
+          {format === 'inicio' ? <>
+            <Popover className="tool-menu">
+              <PopoverButton className="quiet tool-menu-trigger">Editores<ChevronDown aria-hidden="true" /></PopoverButton>
+              <PopoverPanel className="tool-menu-panel">
+                {formats.map(({ key, label, icon: Icon }) =>
+                  <CloseButton as="a" href={'?formato=' + key} key={key} onClick={event => followTrail(event, key)}>
+                    <Icon aria-hidden="true" />{label}
+                  </CloseButton>)}
+              </PopoverPanel>
+            </Popover>
+            <a className="nav-publish" href="#publicar">Como publicar</a>
+          </> : <PromptLibrary format={format} copy={copy} />}
         </nav>
       </div>
     </header>
@@ -354,11 +365,16 @@ export default function App() {
       </div>}
       </section>
     </main>
-    <footer className="footer wrap">
-      <Button id="privacy-open" className="quiet" onClick={() => showModal('privacy')}><LockKeyhole aria-hidden="true" />Privacidade dos arquivos</Button>
-      {format !== 'inicio' && <a href="./#publicar">Como publicar</a>}
-      <GuideButton id="agent-open" onClick={() => showModal('agent')}>Guia do agente</GuideButton>
-      <a href={repo} target="_blank" rel="noopener noreferrer"><BookOpen aria-hidden="true" />Projeto no GitHub</a>
+    <footer className="site-footer">
+      <div className="footer wrap">
+        <div className="footer-brand"><img src={brand} width="28" height="28" alt="" /><strong>Pauta</strong></div>
+        <div className="footer-links">
+          <Button id="privacy-open" className="quiet" onClick={() => showModal('privacy')}><LockKeyhole aria-hidden="true" />Privacidade dos arquivos</Button>
+          {format !== 'inicio' && <a href="./#publicar">Como publicar</a>}
+          <GuideButton id="agent-open" onClick={() => showModal('agent')}>Guia do agente</GuideButton>
+          <a href={repo} target="_blank" rel="noopener noreferrer"><BookOpen aria-hidden="true" />Projeto no GitHub</a>
+        </div>
+      </div>
     </footer>
     <div id="message" className={'notice' + (message ? ' visible' : '')} role="status" aria-live="polite">
       {message && <><CircleHelp aria-hidden="true" />{message}<Button aria-label="Dispensar aviso" onClick={() => setMessage('')}><X /></Button></>}

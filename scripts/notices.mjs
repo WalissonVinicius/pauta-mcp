@@ -7,7 +7,7 @@ for (const source of [
   'ui/components/licenses/magic-ui.txt',
   'ui/components/licenses/rare-ui.txt',
   'ui/components/licenses/componentry.txt',
-  'web/assets/fonts/dm-sans-OFL.txt'
+  'web/assets/fonts/instrument-sans-OFL.txt'
 ]) {
   await copyFile(source, target + source.split('/').at(-1));
 }

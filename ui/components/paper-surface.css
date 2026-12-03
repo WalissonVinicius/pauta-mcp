@@ -5,9 +5,10 @@
   overflow: hidden;
   pointer-events: none;
   border-radius: inherit;
-  background-color: #152643;
+  background-color: #27201e;
   background-image: radial-gradient(circle, #be78568c 0 .78px, transparent .98px);
   background-size: 5px 5px;
   mask-image: linear-gradient(115deg, rgb(0 0 0 / .58), rgb(0 0 0 / .4) 38%, #000 82%);
 }
+.pauta-paper-surface.paper-warm { background-color: transparent; }
 .pauta-paper-surface > div { position: absolute; inset: 0; }
