@@ -4,7 +4,7 @@ O Pauta é um estúdio gratuito para quem quer começar a publicar no LinkedIn. 
 
 **[Abrir as trilhas](https://pauta.walisson.dev/)** · [Estou sem ideias](https://pauta.walisson.dev/?prompts=1) · [llms.txt para sua IA](https://pauta.walisson.dev/llms.txt) · [Coleção Bruno](bruno/)
 
-Na abertura, **Usar na minha IA** reúne o prompt completo, o pedido de ideias e os 27 modelos. **Criar no site** abre a escolha entre texto, imagem e carrossel. Cada formato tem seu editor.
+Na abertura, experimente **Prompt**, **Texto**, **Imagem** e **Carrossel** para copiar o roteiro ou abrir o editor. **Usar na minha IA** reúne o prompt completo, o pedido de ideias e os 27 modelos. **Criar no site** mostra os três editores.
 
 ## Meu LinkedIn está vazio. Sobre o que posso postar?
 
@@ -25,7 +25,7 @@ A aba **Modelos de post** traz 27 modelos em cinco categorias. Busque por notíc
 
 As imagens de exemplo foram geradas para este projeto. A pessoa escolhe os fatos, revisa a peça e publica na própria conta. O roteiro semanal pode ser reutilizado na sua IA. [Guia de criação visual](skills/pauta/references/guia-visual.md)
 
-![Página inicial do Pauta com os caminhos Usar na minha IA e Criar no site](docs/editor.png)
+![Abertura do Pauta com os dois caminhos e a demonstração aberta em Imagem](docs/editor.png)
 
 ## Publicar no LinkedIn
 

@@ -31,20 +31,30 @@ const formats = [
   { id: 'carrossel', title: 'Criar um carrossel', description: 'Organize as páginas e baixe o PDF.', icon: Images },
 ];
 
+const previewTabs = [
+  { id: 'ia', label: 'Prompt', icon: Bot },
+  { id: 'texto', label: 'Texto', icon: FileText },
+  { id: 'imagem', label: 'Imagem', icon: ImageIcon },
+  { id: 'carrossel', label: 'Carrossel', icon: Images },
+];
+
+const previewDetails = {
+  ia: 'Cole no chat da sua IA para receber ideias e preparar seu primeiro post.',
+  texto: 'Escreva e revise a legenda antes de copiar.',
+  imagem: 'Troque a foto, escreva na arte e baixe em PNG.',
+  carrossel: 'Edite as páginas e baixe um PDF para publicar.',
+};
+
 export default function Trails({ chooseFormat, copy, paused, toggleMotion }) {
   const reduced = useReducedMotion();
   const animated = !reduced && !paused;
   const [mode, setMode] = useState(() => new URLSearchParams(location.search).get('prompts') === '1' ? 'ia' : 'site');
+  const [preview, setPreview] = useState('imagem');
   useEffect(() => {
     if (new URLSearchParams(location.search).get('prompts') === '1') {
       document.getElementById('trilhas')?.focus();
     }
   }, []);
-  const post = <div className="home-showcase">
-    <img src={art} width="1000" height="750" alt="Escultura de lâminas transparentes em azul e verde sobre vidro, um exemplo de arte para o post" fetchPriority="high" />
-    <div className="home-showcase-caption"><ImageIcon aria-hidden="true" /><span><strong>Uma imagem para o seu post</strong><small>Edite, baixe e leve para o LinkedIn</small></span></div>
-  </div>;
-
   function select(next) {
     setMode(next);
     const url = new URL(location.href);
@@ -62,21 +72,60 @@ export default function Trails({ chooseFormat, copy, paused, toggleMotion }) {
     requestAnimationFrame(() => document.getElementById('trilhas')?.focus());
   }
 
+  const demo = <div className="home-showcase">
+    <Tabs.Root className="format-switch home-preview-tabs" type="single" value={preview} aria-label="Experimentar formatos"
+      onValueChange={next => { if (next) setPreview(next); }}>
+      {previewTabs.map(({ id, label, icon: Icon }) => <Tabs.Item key={id} value={id} aria-controls="home-preview">
+        <Icon aria-hidden="true" />{label}
+      </Tabs.Item>)}
+    </Tabs.Root>
+    <div id="home-preview" className={'home-preview-stage ' + preview}>
+      {preview === 'imagem' && <GlareHover className="home-photo-glare" width="100%" height="100%" borderRadius="0"
+        borderColor="transparent" glareColor="#e1f2ff" glareOpacity={animated ? .28 : 0}>
+        <img src={art} width="1000" height="750" alt="Lâminas de acrílico azul e verde refletidas no vidro" fetchPriority="high" />
+        <strong className="home-preview-art-title">Luz e vidro</strong>
+      </GlareHover>}
+      {preview === 'carrossel' && <figure className="home-preview-pages">
+        <div className="home-stack" aria-hidden="true"><Stack cards={pages} disableDrag reducedMotion={!animated} /></div>
+        <figcaption><strong>Três olhares sobre a forma</strong><small>Exemplo de carrossel</small></figcaption>
+      </figure>}
+      {preview === 'texto' && <article className="home-preview-draft">
+        <h2>O que aprendi ao começar</h2>
+        <p>Por uma semana, anotei as perguntas que apareceram mais de uma vez no trabalho. Uma delas virou o guia que eu queria ter lido no meu primeiro dia.</p>
+        <p>Que pergunta você ouve toda semana?</p>
+      </article>}
+      {preview === 'ia' && <blockquote className="home-preview-draft">
+        <strong>Quero escrever meu primeiro post.</strong>
+        <p>Me pergunte sobre meu trabalho e quem vai ler. Depois, sugira três ideias com um gancho e o melhor formato para cada uma.</p>
+      </blockquote>}
+    </div>
+    <div className="home-preview-actions">
+      <p>{previewDetails[preview]}</p>
+      {preview === 'ia' ? <CopyButton className="primary" label="Copiar roteiro"
+        onCopy={() => copy(fullPrompt, 'Prompt copiado. Cole na conversa com a sua IA.')} /> :
+        <a className="secondary" href={'?formato=' + preview} onClick={event => chooseFormat(event, preview)}>
+          Abrir editor<ArrowRight aria-hidden="true" />
+        </a>}
+    </div>
+  </div>;
+
   return <>
     <section className="home-opening" aria-labelledby="studio-title">
       <PaperSurface cover speed={animated ? .26 : 0} />
       {animated && <Suspense fallback={null}><div className="home-beams" aria-hidden="true"><BackgroundBeams /></div></Suspense>}
       <div className="home-intro wrap">
-        <h1 id="studio-title">Do primeiro rascunho<br /> ao post no LinkedIn</h1>
-        <p>Use os prompts na IA que você já conhece ou crie texto, imagem e carrossel aqui.</p>
-        <div className="home-choices">
-          <a className="primary" href="?prompts=1#trilhas" onClick={event => follow(event, 'ia')}><Bot aria-hidden="true" />Usar na minha IA</a>
-          <a className="secondary" href="#trilhas" onClick={event => follow(event, 'site')}>Criar no site<ArrowRight aria-hidden="true" /></a>
+        <div className="home-intro-copy">
+          <h1 id="studio-title">Seu próximo post começa aqui.</h1>
+          <p>Encontre ideias para o LinkedIn. Use os roteiros com sua IA ou prepare o texto, a imagem ou o carrossel no Pauta.</p>
+          <div className="home-choices">
+            <a className="primary" href="?prompts=1#trilhas" onClick={event => follow(event, 'ia')}><Bot aria-hidden="true" />Usar na minha IA</a>
+            <a className="secondary" href="#trilhas" onClick={event => follow(event, 'site')}>Criar no site<ArrowRight aria-hidden="true" /></a>
+          </div>
         </div>
-        {animated ? <BlurFade duration={.44} offset={13} blur="4px">
+        <BlurFade duration={animated ? .44 : 0} offset={animated ? 13 : 0} blur={animated ? '4px' : '0px'}>
           <MagicCard className="home-showcase-magic" gradientFrom="#b9f36e" gradientTo="#78baff"
-            gradientOpacity={.3} gradientColor="rgba(223,243,255,.12)">{post}</MagicCard>
-        </BlurFade> : post}
+            gradientOpacity={animated ? .3 : 0} gradientColor="rgba(223,243,255,.12)">{demo}</MagicCard>
+        </BlurFade>
       </div>
     </section>
     <section id="trilhas" className="home-work wrap" data-moving={animated} tabIndex={-1} aria-labelledby="trails-title">

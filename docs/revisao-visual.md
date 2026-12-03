@@ -1,5 +1,11 @@
 # Revisão visual do estúdio
 
+## Demonstração na abertura
+
+O REA capturou a abertura, o menu Produto e a seção pública de demonstração da Hyze Cloud. O painel do Pauta mostra o produto em uso com quatro prévias. Cada uma dá acesso ao roteiro para IA ou ao editor correspondente. [REA](https://github.com/morluto/rea) · [Hyze Cloud](https://hyzecloud.com/pt-br#como)
+
+Os quatro estados foram verificados em 320, 390, 768, 1024 e 1440 px sem rolagem horizontal. O teste de navegador confirma a cópia do roteiro completo e a abertura do editor selecionado. Impeccable guiou a revisão das capturas. A verificação de layout do Taste sinalizou desvios nas colunas e nas alturas. As seções têm altura determinada pelo conteúdo, e a próxima seção pode aparecer na primeira tela. [Teste do fluxo](../test/browser/trails.spec.js)
+
 ## Dois caminhos e publicação
 
 A entrada azul e lima apresenta **Usar na minha IA** e **Criar no site**. Um painel recebe a escolha, com o prompt completo, ideias e modelos de um lado e os editores do outro. A seção **Publique no LinkedIn** orienta a pessoa a colar ou anexar o conteúdo na própria conta. A imagem **Luz e vidro** está disponível na galeria e na abertura.

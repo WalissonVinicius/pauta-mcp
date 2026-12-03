@@ -1,5 +1,24 @@
 import { expect, test } from '@playwright/test';
 
+test('a demonstração da abertura troca a prévia e abre a ferramenta escolhida', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('./');
+  const preview = page.locator('.home-showcase');
+  await expect(preview.getByRole('img', { name: /Lâminas de acrílico/ })).toBeVisible();
+  await preview.getByRole('radio', { name: 'Prompt' }).click();
+  await expect(preview.getByText('Quero escrever meu primeiro post.')).toBeVisible();
+  await preview.getByRole('button', { name: 'Copiar roteiro' }).click();
+  await expect(preview.getByRole('button', { name: 'Copiado' })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('Eu mesmo vou publicar.');
+  await preview.getByRole('radio', { name: 'Texto' }).click();
+  await expect(preview.getByRole('heading', { name: 'O que aprendi ao começar' })).toBeVisible();
+  await preview.getByRole('radio', { name: 'Carrossel' }).click();
+  await expect(preview.getByText('Três olhares sobre a forma')).toBeVisible();
+  await preview.getByRole('link', { name: 'Abrir editor' }).click();
+  await expect(page.getByRole('heading', { name: 'Editar carrossel' })).toBeVisible();
+  await expect(page).toHaveURL(/formato=carrossel/);
+});
+
 test('os formatos abrem editores separados e a cópia do prompt mantém as cores do site', async ({ page, context, isMobile }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('./');
