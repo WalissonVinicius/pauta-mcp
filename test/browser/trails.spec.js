@@ -21,6 +21,8 @@ test('os formatos abrem editores separados e a cópia do prompt mantém as cores
   const prompt = await page.evaluate(() => navigator.clipboard.readText());
   expect(prompt).toContain('https://pauta.walisson.dev/llms.txt');
   expect(prompt).toContain('fonte primária');
+  expect(prompt).toContain('Eu mesmo vou publicar.');
+  expect(prompt).toContain('colar ou anexar');
   const guide = await page.request.get('./llms.txt');
   expect(guide.ok()).toBeTruthy();
   expect(guide.headers()['content-type']).toMatch(/^text\/plain/);
@@ -34,9 +36,8 @@ test('os formatos abrem editores separados e a cópia do prompt mantém as cores
   await expect(tracks.getByRole('button', { name: 'Ativar animações' })).toBeVisible();
   await page.getByRole('link', { name: 'Como publicar' }).click();
   await expect(page.getByRole('link', { name: 'Abrir LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/feed/');
-  await page.getByText('Como conectar pela API do LinkedIn').click();
-  await expect(page.getByRole('link', { name: 'Crie um app no LinkedIn Developers' })).toBeVisible();
-  await expect(page.locator('.home-api code')).toHaveText('w_member_social');
+  await expect(page.locator('#publicar')).toContainText('Documento');
+  await expect(page.locator('#publicar').getByRole('link')).toHaveCount(1);
   const privacy = await page.request.get('./privacidade.html');
   expect(privacy.ok()).toBeTruthy();
 });

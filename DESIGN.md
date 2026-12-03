@@ -1,6 +1,6 @@
 # Pauta
 
-O Pauta abre com duas escolhas. **Usar na minha IA** mostra o prompt, as ideias e os modelos no mesmo painel. **Criar no site** mostra os três formatos. A imagem na abertura também está na galeria do editor. A seção de publicação reúne o passo a passo para o LinkedIn e o guia da API.
+O Pauta abre com duas escolhas. **Usar na minha IA** mostra o prompt, as ideias e os modelos no mesmo painel. **Criar no site** mostra os três formatos. A imagem na abertura também está na galeria do editor. A seção de publicação mostra como a pessoa leva o texto ou o arquivo para sua conta.
 
 O tema segue as cores azul profundo e lima. `--studio-bg` é o fundo, `--studio-panel` é a superfície, `--studio-text` é o texto principal, `--studio-muted` é a informação secundária, `--studio-line` é a borda e `--studio-accent` é a ação. A interface usa DM Sans local, com uma escala próxima de 1,25 e espaçamento em múltiplos de 8 px.
 

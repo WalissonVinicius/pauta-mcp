@@ -2,7 +2,7 @@
 
 ## Dois caminhos e publicação
 
-A entrada azul e lima apresenta **Usar na minha IA** e **Criar no site**. Um painel recebe a escolha, com o prompt completo, ideias e modelos de um lado e os editores do outro. A seção **Publique no LinkedIn** orienta o envio manual e aponta para o guia OAuth da API. A imagem **Luz e vidro** está disponível na galeria e na abertura.
+A entrada azul e lima apresenta **Usar na minha IA** e **Criar no site**. Um painel recebe a escolha, com o prompt completo, ideias e modelos de um lado e os editores do outro. A seção **Publique no LinkedIn** orienta a pessoa a colar ou anexar o conteúdo na própria conta. A imagem **Luz e vidro** está disponível na galeria e na abertura.
 
 O REA registrou a tela pública e a árvore de acessibilidade da Hyze. Essa inspeção serviu de referência para a abertura com ação principal, visual amplo e instruções próximas. Os componentes e imagens usados no Pauta constam no registro do projeto. [Hyze Cloud](https://hyzecloud.com/pt-br) · [REA](https://github.com/morluto/rea) · [Componentes do Pauta](../ui/components/NOTICE.md)
 

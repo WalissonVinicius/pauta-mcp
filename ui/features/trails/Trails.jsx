@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import * as Tabs from '@radix-ui/react-toggle-group';
 import { useReducedMotion } from 'motion/react';
-import { ArrowRight, Bot, CirclePause, Code, FileText, Images, Image as ImageIcon, Play } from 'lucide-react';
+import { ArrowRight, Bot, CirclePause, FileText, Images, Image as ImageIcon, Play } from 'lucide-react';
 import { BentoGrid, BentoGridItem } from '../../components/aceternity/bento-grid.tsx';
 import { BlurFade } from '../../components/BlurFade.tsx';
 import { MagicCard } from '../../components/MagicCard.tsx';
@@ -22,6 +22,7 @@ const fullPrompt = [
   'Quero criar uma publicação para o LinkedIn em português do Brasil. Leia https://pauta.walisson.dev/llms.txt para usar o método e os modelos do Pauta.',
   'Se não conseguir abrir o endereço, comece perguntando sobre meus interesses e quem vai ler. Se eu estiver sem ideias, sugira três pautas com um gancho, um formato e uma pergunta de apuração. Para notícias, use fonte primária com link e data, ou peça um link.',
   'Depois que eu escolher, escreva no meu tom. Se for imagem, dê a direção de arte. Se for carrossel, entregue capa, páginas e fechamento. Use fatos confirmados e mostre o material para eu revisar.',
+  'Entregue a versão final separada, pronta para copiar. Para imagem ou carrossel, entregue a legenda e a arte ou PDF se puder gerar o arquivo. Se não puder, dê as instruções da imagem ou o conteúdo página por página. Ao final, indique o que devo colar ou anexar em “Começar publicação” no LinkedIn. Eu mesmo vou publicar.',
 ].join('\n\n');
 
 const formats = [
@@ -105,7 +106,7 @@ export default function Trails({ chooseFormat, copy, paused, toggleMotion }) {
             <Icon aria-hidden="true" />{title}<ArrowRight aria-hidden="true" /></a>} description={description} />)}
       </BentoGrid> : <div className="home-prompt-panel prompts-dialog home-embedded">
         <div className="home-prompt-intro">
-          <div><h3>Quer que a IA te guie?</h3><p>Copie o passo a passo ou escolha um modelo abaixo.</p></div>
+          <div><h3>Prepare o post na sua IA</h3><p>Copie o passo a passo para o seu chat ou escolha um modelo abaixo.</p></div>
           <CopyButton id="copy-agent-prompt" className="primary" label="Copiar prompt"
             onCopy={() => copy(fullPrompt, 'Prompt copiado. Cole na conversa com a sua IA.')} />
         </div>
@@ -118,15 +119,6 @@ export default function Trails({ chooseFormat, copy, paused, toggleMotion }) {
       <h2 id="publish-title">Publique no LinkedIn</h2>
       <p>Abra <strong>Começar publicação</strong> no LinkedIn. Cole o texto, anexe sua imagem ou use <strong>Documento</strong> para o PDF do carrossel. Confira a prévia antes de publicar.</p>
       <a className="primary" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener noreferrer">Abrir LinkedIn</a>
-      <details className="home-api">
-        <summary><Code aria-hidden="true" />Como conectar pela API do LinkedIn</summary>
-        <ol>
-          <li><a href="https://www.linkedin.com/developers/apps">Crie um app no LinkedIn Developers</a>, associe a Página solicitada e confira <strong>Share on LinkedIn</strong> em Produtos. Se o cadastro pedir a política do Pauta, use a <a href="./privacidade.html">página de privacidade</a>.</li>
-          <li>Configure a URL de retorno. Peça que a pessoa autorize o aplicativo com a permissão <code>w_member_social</code>.</li>
-          <li>Troque o código pelo token no servidor. Use o token para enviar o post que a pessoa revisou.</li>
-        </ol>
-        <a href="https://github.com/WalissonVinicius/pauta-mcp/blob/main/docs/linkedin.md">Ver guia técnico e exemplos no GitHub</a>
-      </details>
     </section>
   </>;
 }

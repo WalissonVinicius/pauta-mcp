@@ -50,11 +50,6 @@
 .home-publish { border-top: 1px solid var(--studio-line); }
 .home-publish > p { max-width: 53ch; color: var(--studio-muted); margin: .8rem 0 1.2rem; }
 .home-publish > a { display: inline-flex; }
-.home-api { max-width: 42rem; margin-top: 1.3rem; }
-.home-api summary { min-height: 44px; cursor: pointer; padding-block: .64rem; font-weight: 600; }
-.home-api summary svg { display: inline-block; vertical-align: -.1em; margin-inline: .3rem; }
-.home-api ol { padding-left: 1.4rem; margin-bottom: .75rem; color: var(--studio-muted); }
-.home-api li + li { margin-top: .5rem; }
 .studio-trail-title > a { display: flex; align-items: center; gap: .42rem; width: fit-content; min-height: 44px; color: var(--studio-muted); font-size: .94rem; }
 .studio-trail-title > a:hover { color: var(--studio-text); }
 .visual-loading { padding-block: 2rem; color: var(--studio-muted); }

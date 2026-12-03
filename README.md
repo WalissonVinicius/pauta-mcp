@@ -27,9 +27,9 @@ As imagens de exemplo foram geradas para este projeto. A pessoa escolhe os fatos
 
 ![Página inicial do Pauta com os caminhos Usar na minha IA e Criar no site](docs/editor.png)
 
-## Publicar e integrar com o LinkedIn
+## Publicar no LinkedIn
 
-Em [Como publicar](https://pauta.walisson.dev/#publicar) você encontra o caminho para levar o texto, a imagem ou o carrossel ao LinkedIn. O [guia de integração](docs/linkedin.md) explica como criar o aplicativo, solicitar a permissão de publicação e seguir o OAuth oficial. Inclui referências do cliente JavaScript do LinkedIn e do n8n.
+Em [Como publicar](https://pauta.walisson.dev/#publicar) você encontra o caminho para colar o texto, anexar uma imagem ou publicar um PDF pela própria conta. O prompt também inclui esses passos para quem prefere preparar o post inteiro na conversa com sua IA. [Guia de publicação](docs/linkedin.md)
 
 ## Para agentes
 

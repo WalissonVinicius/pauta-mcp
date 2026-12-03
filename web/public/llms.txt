@@ -9,7 +9,8 @@
 - Para texto, escreva em português brasileiro no tom da pessoa. Use informações confirmadas, exemplos concretos e parágrafos curtos. Limite o post a 3.000 caracteres.
 - Para imagem, especifique assunto, referência, composição, luz, proporção vertical 4:5 e área para texto. Gere a arte se tiver ferramenta de imagem. Caso contrário, entregue um briefing copiável. Após escolher a imagem, descreva no texto alternativo o que ela mostra.
 - Para carrossel, entregue capa, uma ideia por página e fechamento. Inclua título curto, texto e sugestão de imagem por página. Adicione uma legenda com os pontos essenciais.
-- Mostre o material para a pessoa revisar. Ela decide quando publicar.
+- Entregue o texto e a legenda separados, prontos para copiar. Quando puder gerar arquivos, ofereça a imagem ou o PDF para baixar. Se não puder, entregue instruções para a imagem ou o conteúdo página por página. A pessoa pode concluir na IA ou usar o editor de sua escolha.
+- Oriente a pessoa a abrir Começar publicação no LinkedIn. Ela pode colar o texto, anexar a imagem ou selecionar Documento para o PDF do carrossel. A pessoa confere a prévia, escolhe o público e publica na própria conta.
 
 ## Leituras e ferramentas
 
@@ -19,6 +20,7 @@
 - [Editar imagem](https://pauta.walisson.dev/?formato=imagem)
 - [Editar carrossel](https://pauta.walisson.dev/?formato=carrossel)
 - [Editar texto](https://pauta.walisson.dev/?formato=texto)
+- [Como publicar manualmente](https://pauta.walisson.dev/#publicar)
 - [Descrição do MCP](https://github.com/WalissonVinicius/pauta-mcp#para-agentes)
 
 Se você já tiver o MCP Pauta configurado, descubra os modelos com find_post_prompts, use start_post para a entrevista, prepare_image_brief para a direção de arte, plan_carousel para organizar as páginas e prepare_review para devolver um link de rascunho textual. Os mesmos passos funcionam na conversa com os recursos que estiverem disponíveis.
