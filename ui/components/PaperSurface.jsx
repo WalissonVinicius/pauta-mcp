@@ -14,13 +14,13 @@ function supportsWebGL() {
   }
 }
 
-export default function PaperSurface() {
+export default function PaperSurface({ speed = 0, cover = false }) {
   const layer = useRef(null);
   const [Dithering, setDithering] = useState(null);
 
   useEffect(() => {
     const node = layer.current;
-    const desktop = matchMedia('(min-width: 48rem) and (prefers-reduced-motion: no-preference)');
+    const desktop = matchMedia(cover ? '(prefers-reduced-motion: no-preference)' : '(min-width: 48rem) and (prefers-reduced-motion: no-preference)');
     let visible = false;
     let active = true;
     let loaded;
@@ -56,11 +56,11 @@ export default function PaperSurface() {
       desktop.removeEventListener('change', update);
       node.removeEventListener('webglcontextlost', onContextLost, true);
     };
-  }, []);
+  }, [cover]);
 
   return <div ref={layer} className="pauta-paper-surface" aria-hidden="true">
     {Dithering && <Dithering width="100%" height="100%" shape="swirl" type="4x4"
-      colorBack="#272820" colorFront="#be7856" size={2.5} scale={.78}
-      rotation={-23} frame={0} speed={0} minPixelRatio={1} maxPixelCount={700000} />}
+      colorBack={cover ? '#241916' : '#272820'} colorFront={cover ? '#ff945a' : '#be7856'} size={2.5} scale={.78}
+      rotation={-23} speed={speed} minPixelRatio={1} maxPixelCount={450000} />}
   </div>;
 }

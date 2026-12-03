@@ -10,6 +10,9 @@ test('os controles de escrita e os diálogos atendem às verificações de acess
     const issues = violations.map(issue => [issue.id, issue.nodes.map(node => node.target)]);
     expect(issues, screen).toEqual([]);
   }
+  await check('Trilhas');
+  await page.locator('[data-format="imagem"]').click();
+  await expect(page.getByRole('heading', { name: 'Editar imagem' })).toBeVisible();
   await check('Estúdio de imagens');
   await page.locator('[data-format="carrossel"]').click();
   await check('Estúdio de carrosséis');

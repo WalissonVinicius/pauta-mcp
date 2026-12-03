@@ -1,5 +1,13 @@
 # Revisão visual do estúdio
 
+## Entrada com trilhas e animação
+
+A página inicial traz quatro trilhas no Bento Grid da Aceternity. Cada cartão abre uma tela própria, com as ferramentas no formato escolhido. A área **Tudo na sua IA** copia um prompt que aponta para `/llms.txt`.
+
+Em Chromium, o fundo Dithering do Paper Shaders avançou quadros, parou e voltou a avançar com o controle de pausa. A grade Magic UI foi desmontada ao pausar e a pilha React Bits alternou as fotos. A inspeção cobriu as trilhas em 320, 390, 768 e 1440 px. [Componentes e fontes](../ui/components/NOTICE.md) · [Teste de navegação e pausa](../test/browser/trails.spec.js)
+
+## Versão anterior do estúdio
+
 A versão de 3 de dezembro de 2026 abre com uma imagem editável. No cabeçalho, **Ideias e prompts** ajuda quem chega sem rascunho. Os três formatos usam DM Sans na interface. A fonte serifada da versão anterior foi removida.
 
 ## Verificações no produto

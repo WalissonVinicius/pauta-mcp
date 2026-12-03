@@ -2,7 +2,9 @@
 
 O Pauta é um estúdio gratuito para quem quer começar a publicar no LinkedIn. Encontre ideias com a IA que você já usa, monte uma imagem ou um carrossel e revise o texto antes de publicar.
 
-**[Estou sem ideias](https://pauta.walisson.dev/?prompts=1)** · [Abrir o estúdio](https://pauta.walisson.dev/) · [Instruções para a IA](skills/pauta/SKILL.md) · [Coleção Bruno](bruno/) · [Testes](https://github.com/WalissonVinicius/pauta-mcp/actions/workflows/check.yml)
+**[Abrir as trilhas](https://pauta.walisson.dev/)** · [Estou sem ideias](https://pauta.walisson.dev/?prompts=1) · [llms.txt para sua IA](https://pauta.walisson.dev/llms.txt) · [Coleção Bruno](bruno/)
+
+Na abertura, escolha **Ideias**, **Imagem**, **Carrossel** ou **Texto**. Os editores abrem em telas próprias. Para fazer tudo na conversa, use **Copiar prompt** no cartão **Tudo na sua IA**. O pedido já inclui o endereço do guia e o fluxo básico para a conversa.
 
 ## Meu LinkedIn está vazio. Sobre o que posso postar?
 
@@ -23,7 +25,7 @@ A aba **Modelos de post** traz 27 modelos em cinco categorias. Busque por notíc
 
 As três fotografias de exemplo foram geradas para este projeto. A pessoa escolhe os fatos, revisa a peça e publica na própria conta. O roteiro semanal pode ser reutilizado na sua IA. [Guia de criação visual](skills/pauta/references/guia-visual.md)
 
-![Estúdio do Pauta com arte de uma câmera sobre fundo laranja, seleção de fotografias e controles de edição](docs/editor.png)
+![Página escura do Pauta com quatro trilhas visuais e botão para copiar o prompt para sua IA](docs/editor.png)
 
 ## Para agentes
 
@@ -95,15 +97,15 @@ O editor usa React e Vite. A [interface](ui/App.jsx) importa as mesmas perguntas
 
 | Onde aparece | Origem |
 | --- | --- |
-| Entrada do título, iluminação do roteiro, borda do botão de instruções e navegação entre perguntas | [React Bits](https://reactbits.dev/) · [adaptação do Stepper](ui/features/workshop/NOTICE.md) |
-| Criação de fundos de duas tintas e textura atrás das perguntas | [Waves](https://shaders.paper.design/waves) · [Dot Grid](https://shaders.paper.design/dot-grid) · [Paper Shaders](https://shaders.paper.design/) |
-| Botão do guia, grade da prévia, moldura do celular e medidor de caracteres | [Magic UI](https://github.com/magicuidesign/magicui) · [origem das peças](ui/components/NOTICE.md) |
+| Título, reflexo da fotografia, pilha de imagens, iluminação dos cartões, borda do botão de instruções e navegação entre perguntas | [React Bits](https://reactbits.dev/) · [adaptação do Stepper](ui/features/workshop/NOTICE.md) |
+| Fundo animado da entrada e criação de fundos exportáveis | [Dithering](https://shaders.paper.design/dithering) · [Waves](https://shaders.paper.design/waves) · [Dot Grid](https://shaders.paper.design/dot-grid) |
+| Grade animada de Ideias, Terminal de Texto, borda do cartão da IA, botão do guia, moldura do celular e contador | [Magic UI](https://github.com/magicuidesign/magicui) · [origem das peças](ui/components/NOTICE.md) |
 | Confirmação de cópia e seletor de objetivos de revisão | [Componentry](https://github.com/harshjdhv/componentry/blob/12026e250aad985eeaaea01d0710b0e3a13dbd04/apps/web/components/copy-button.tsx) · [seletor com Headless UI](ui/features/revision/NOTICE.md) |
-| Dicas nos controles da prévia | [Rare UI](https://rareui.com) · [código da dica](https://github.com/swamimalode07/rare-ui/blob/93fd24e62ac8392786075a16772cf770d3b64478/components/Tooltip.tsx) |
-| Silhueta do post na prévia vazia | [Skullet](https://github.com/lochie/skullet) |
-| Livro que acompanha as perguntas | [Open Bot Avatar](https://github.com/DominikScholz/open-bot-avatar) |
+| Dicas do link llms.txt e dos controles da prévia | [Rare UI](https://rareui.com) · [código da dica](https://github.com/swamimalode07/rare-ui/blob/93fd24e62ac8392786075a16772cf770d3b64478/components/Tooltip.tsx) |
+| Silhueta de texto na trilha e na prévia do post | [Skullet](https://github.com/lochie/skullet) |
+| Mascote de livro no cartão da IA e no roteiro | [Open Bot Avatar](https://github.com/DominikScholz/open-bot-avatar) |
 | Destaque do endereço MCP ao abrir o guia | [Border Beam, de Libraries.dev](https://github.com/Jakubantalik/Libraries.dev/tree/a1b5bde2fb00fcecc4143f0f1d516f3bb5e5759a/packages/border-beam) |
-| Galeria de originais e marca-texto no guia | [Focus Cards](https://ui.aceternity.com/components/focus-cards) · [Hero Highlight da Aceternity UI](https://ui.aceternity.com/components/hero-highlight) |
+| Grade das trilhas, galeria de originais e marca-texto | [Bento Grid](https://ui.aceternity.com/components/bento-grid) · [Focus Cards](https://ui.aceternity.com/components/focus-cards) · [Hero Highlight](https://ui.aceternity.com/components/hero-highlight) |
 | Navegação do carrossel, PDF, armazenamento de imagens e pacote para sites | [Embla Carousel](https://github.com/davidjerleke/embla-carousel) · [pdf-lib](https://github.com/Hopding/pdf-lib) · [idb-keyval](https://github.com/jakearchibald/idb-keyval) · [fflate](https://github.com/101arrowz/fflate) |
 
 Os resultados de Impeccable e Taste, incluindo verificações em telas de 320 a 1440 px, estão na [revisão visual](docs/revisao-visual.md). Os avisos de licença acompanham a distribuição estática em `dist/licenses/`.

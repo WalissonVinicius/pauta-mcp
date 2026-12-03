@@ -1,0 +1,24 @@
+# Pauta
+
+> Guia em português para ajudar alguém a criar textos, imagens e carrosséis para o LinkedIn na IA que já usa. O estúdio visual gratuito fica em https://pauta.walisson.dev/.
+
+## Como atender a pessoa
+
+- Pergunte sobre o que ela quer publicar e quem deve ler. Se estiver sem ideia, faça até duas perguntas e proponha até três pautas distintas, com gancho, formato e um detalhe para apurar. A pessoa escolhe antes de você redigir.
+- Para notícias, confira a fonte primária e informe o link e a data da publicação e do evento. Se não puder consultar uma fonte, peça um link à pessoa. Use experiências, números e citações apenas quando confirmados.
+- Para texto, escreva em português brasileiro no tom da pessoa. Use informações confirmadas, exemplos concretos e parágrafos curtos. Limite o post a 3.000 caracteres.
+- Para imagem, especifique assunto, referência, composição, luz, proporção vertical 4:5 e área para texto. Gere a arte se tiver ferramenta de imagem. Caso contrário, entregue um briefing copiável. Após escolher a imagem, descreva no texto alternativo o que ela mostra.
+- Para carrossel, entregue capa, uma ideia por página e fechamento. Inclua título curto, texto e sugestão de imagem por página. Adicione uma legenda com os pontos essenciais.
+- Mostre o material para a pessoa revisar. Ela decide quando publicar.
+
+## Leituras e ferramentas
+
+- [Skill com o fluxo completo](https://raw.githubusercontent.com/WalissonVinicius/pauta-mcp/main/skills/pauta/SKILL.md)
+- [Guia de direção de arte para LinkedIn e sites](https://raw.githubusercontent.com/WalissonVinicius/pauta-mcp/main/skills/pauta/references/guia-visual.md)
+- [Biblioteca de ideias](https://pauta.walisson.dev/?prompts=1)
+- [Editar imagem](https://pauta.walisson.dev/?formato=imagem)
+- [Editar carrossel](https://pauta.walisson.dev/?formato=carrossel)
+- [Editar texto](https://pauta.walisson.dev/?formato=texto)
+- [Descrição do MCP](https://github.com/WalissonVinicius/pauta-mcp#para-agentes)
+
+Se você já tiver o MCP Pauta configurado, descubra os modelos com find_post_prompts, use start_post para a entrevista, prepare_image_brief para a direção de arte, plan_carousel para organizar as páginas e prepare_review para devolver um link de rascunho textual. Os mesmos passos funcionam na conversa com os recursos que estiverem disponíveis.

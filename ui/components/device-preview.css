@@ -16,7 +16,7 @@
   position: absolute;
   inset: 2.18% 5.1% 2.18% 4.9%;
   overflow: auto;
-  background: #fff;
+  background: var(--studio-panel);
   border-radius: 14.31% / 6.61%;
   padding-block: 16% 8%;
   scrollbar-width: thin;

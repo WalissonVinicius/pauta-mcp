@@ -4,7 +4,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import * as ToggleGroup from '@radix-ui/react-toggle-group';
 import { useReducedMotion } from 'motion/react';
 import {
-  ArrowUpRight, BookOpen, BriefcaseBusiness, Check, CircleHelp, ClipboardPaste,
+  ArrowLeft, ArrowUpRight, BookOpen, BriefcaseBusiness, Check, CircleHelp, ClipboardPaste,
   Copy, FileText, FolderOpen, GalleryHorizontalEnd, Image as ImageIcon, Lightbulb, LockKeyhole, Monitor,
   Smartphone, Trash2, Type, UserRound, X,
 } from 'lucide-react';
@@ -20,7 +20,7 @@ import DraftBudget from './components/DraftBudget.jsx';
 import DevicePreview from './components/DevicePreview.jsx';
 import Workshop from './features/Workshop.jsx';
 import RevisionTools from './features/RevisionTools.jsx';
-import VisualStudio from './features/visual/VisualStudio.jsx';
+import Trails from './features/trails/Trails.jsx';
 import GuideButton from './components/GuideButton.jsx';
 import { PromptLibrary } from './features/prompts/PromptLibrary.jsx';
 import { guides } from '../supabase/functions/pauta-api/mcp.js';
@@ -31,6 +31,7 @@ import notebook from '../web/assets/pauta-book.svg';
 const repo = 'https://github.com/WalissonVinicius/pauta-mcp';
 const BorderBeam = lazy(() => import('border-beam').then(module => ({ default: module.BorderBeam })));
 const EmptyPostSkeleton = lazy(() => import('./components/skullet/EmptyPostSkeleton.jsx'));
+const VisualStudio = lazy(() => import('./features/visual/VisualStudio.jsx'));
 const draftKey = 'pauta.draft.v1';
 const limit = 3000;
 const formats = [
@@ -43,7 +44,7 @@ function initialFormat() {
   if (/^#(?:p=|editor$|roteiro$)/.test(location.hash)) return 'texto';
   const requested = new URLSearchParams(location.search).get('formato');
   if (formats.some(item => item.key === requested)) return requested;
-  return 'imagem';
+  return 'inicio';
 }
 const topics = {
   projeto: { name: 'Projeto', title: 'Conte um projeto', icon: FolderOpen },
@@ -174,7 +175,8 @@ function AgentEndpoint() {
 
 export default function App() {
   const [format, setFormat] = useState(initialFormat);
-  const [visualFormat, setVisualFormat] = useState(() => format === 'texto' ? null : format);
+  const [animationsPaused, setAnimationsPaused] = useState(false);
+  const [visualFormat, setVisualFormat] = useState(() => ['imagem', 'carrossel'].includes(format) ? format : null);
   const [saved] = useState(readSavedDraft);
   const [text, setText] = useState(saved.text);
   const [writable, setWritable] = useState(saved.writable);
@@ -194,12 +196,23 @@ export default function App() {
   function chooseFormat(next) {
     if (!next) return;
     setFormat(next);
-    if (next !== 'texto') setVisualFormat(next);
+    if (['imagem', 'carrossel'].includes(next)) setVisualFormat(next);
     setMessage('');
     const url = new URL(location.href);
-    url.searchParams.set('formato', next);
+    if (next === 'inicio') url.searchParams.delete('formato');
+    else url.searchParams.set('formato', next);
     url.hash = '';
     history.replaceState(history.state, '', url);
+  }
+
+  function followTrail(event, next) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    chooseFormat(next);
+    requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+      document.getElementById(next === 'inicio' ? 'trilhas' : 'studio-title')?.focus({ preventScroll: true });
+    });
   }
 
   function updateText(value) {
@@ -274,10 +287,10 @@ export default function App() {
 
   function close() { setModal(null); setPending(''); }
   return <>
-    <a className="skip-link" href={format === 'texto' ? '#editor' : '#editor-visual'}>Ir ao editor</a>
+    <a className="skip-link" href={format === 'inicio' ? '#trilhas' : format === 'texto' ? '#editor' : '#editor-visual'}>{format === 'inicio' ? 'Ir às trilhas' : 'Ir ao editor'}</a>
     <header className="masthead">
       <div className="nav wrap">
-        <a className="brand" href="./" aria-label="Pauta, início"><img src={brand} alt="" width="32" height="32" />Pauta</a>
+        <a className="brand" href="./" onClick={event => followTrail(event, 'inicio')} aria-label="Pauta, início"><img src={brand} alt="" width="32" height="32" />Pauta</a>
         <nav aria-label="Navegação principal">
           <div className="nav-library"><PromptLibrary format={format} copy={copy} /></div>
           <GuideButton id="agent-open" onClick={() => showModal('agent')}>Guia do agente</GuideButton>
@@ -285,21 +298,27 @@ export default function App() {
       </div>
     </header>
     <main className="studio-shell">
-      <section className="studio-shell-body" aria-labelledby="studio-title">
-      <header className="studio-toolbar wrap">
-        <h1 id="studio-title">Estúdio de publicações</h1>
+      {format === 'inicio' && <Trails chooseFormat={followTrail} copy={copy} paused={animationsPaused}
+        toggleMotion={() => setAnimationsPaused(value => !value)} />}
+      <section className="studio-shell-body" aria-labelledby="studio-title" hidden={format === 'inicio'}>
+      {format !== 'inicio' && <header className="studio-toolbar wrap">
+        <div className="studio-trail-title">
+          <a href="./" onClick={event => followTrail(event, 'inicio')}><ArrowLeft aria-hidden="true" />Todas as trilhas</a>
+          <h1 id="studio-title" tabIndex={-1}>{formats.find(item => item.key === format)?.label}</h1>
+        </div>
         <ToggleGroup.Root className="format-switch" type="single" value={format} onValueChange={chooseFormat} aria-label="Formato da publicação">
           {formats.map(({ key, label, icon: Icon }) =>
             <ToggleGroup.Item key={key} value={key} data-format={key}>
               <Icon aria-hidden="true" />{label}
             </ToggleGroup.Item>)}
         </ToggleGroup.Root>
-      </header>
-      <div id="editor-visual" className="visual-workspace wrap" hidden={format === 'texto'} tabIndex="-1">
-        {visualFormat && <VisualStudio format={visualFormat} copy={copy} />}
+      </header>}
+      <div id="editor-visual" className="visual-workspace wrap" hidden={format === 'texto' || format === 'inicio'} tabIndex="-1">
+        {visualFormat && <Suspense fallback={<p className="visual-loading" role="status">Abrindo editor…</p>}>
+          <VisualStudio format={visualFormat} copy={copy} />
+        </Suspense>}
       </div>
       {format === 'texto' && <div className="text-workspace">
-      <Brief kind={kind} setKind={setKind} copy={copy} />
       <div className="workspace-wrap">
         <div id="editor" className="workspace wrap" tabIndex="-1">
           <section className="editor-area" aria-labelledby="draft-title">
@@ -331,6 +350,7 @@ export default function App() {
           <PostPreview text={text} />
         </div>
       </div>
+      <Brief kind={kind} setKind={setKind} copy={copy} />
       </div>}
       </section>
     </main>

@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 
-export function CopyButton({ onCopy, ...props }) {
+export function CopyButton({ onCopy, label = 'Copiar texto', ...props }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef(null);
   const mounted = useRef(true);
@@ -22,6 +22,6 @@ export function CopyButton({ onCopy, ...props }) {
 
   return <button type="button" {...props} onClick={handleCopy}>
     {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
-    {copied ? 'Copiado' : 'Copiar texto'}
+    {copied ? 'Copiado' : label}
   </button>;
 }
