@@ -6,6 +6,8 @@ A página inicial traz quatro trilhas no Bento Grid da Aceternity. Cada cartão 
 
 Em Chromium, o fundo Dithering do Paper Shaders avançou quadros, parou e voltou a avançar com o controle de pausa. A grade Magic UI foi desmontada ao pausar e a pilha React Bits alternou as fotos. A inspeção cobriu as trilhas em 320, 390, 768 e 1440 px. [Componentes e fontes](../ui/components/NOTICE.md) · [Teste de navegação e pausa](../test/browser/trails.spec.js)
 
+O Impeccable retornou zero ocorrências nas quatro larguras. A execução do Taste sobre o build terminou em `GATE: OPEN 32`, com 9 avisos. Os apontamentos abertos são de altura e dobra das seções (13), alinhamento e bordas (15), ação principal e informação do título (2), inclinação da pilha de carrossel (1) e ausência de uma seção demonstrativa separada (1). As trilhas permanecem juntas para facilitar a escolha. A inspeção em navegador confirmou que a grade cabe na viewport. [Impeccable](https://github.com/pbakaus/impeccable) · [Taste](https://github.com/Leonxlnx/taste-skill)
+
 ## Versão anterior do estúdio
 
 A versão de 3 de dezembro de 2026 abre com uma imagem editável. No cabeçalho, **Ideias e prompts** ajuda quem chega sem rascunho. Os três formatos usam DM Sans na interface. A fonte serifada da versão anterior foi removida.
