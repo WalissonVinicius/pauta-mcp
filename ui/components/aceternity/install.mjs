@@ -1,26 +1,36 @@
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 
-const registry = 'https://ui.aceternity.com/registry/hero-highlight.json';
-const expected = '22ba0ea6a206dfef79d266c296eac3d542df6cbfa1378a977d4986b00f575616';
-const upstream = new URL('./upstream.tsx', import.meta.url);
+const components = [
+  ['hero-highlight', 'upstream.tsx', '22ba0ea6a206dfef79d266c296eac3d542df6cbfa1378a977d4986b00f575616'],
+  ['focus-cards', 'focus-cards.tsx', '545e481dfd448b33508770ab661878382f45636cb1e0fe77e623d408bc35ebec'],
+];
 const upstreamHelper = 'import { cn } from "@/lib/utils";';
 const localHelper = 'const cn = (...values: (string | undefined)[]) => values.filter(Boolean).join(" ");';
+const upstreamCaption = 'text-xl md:text-2xl font-medium bg-clip-text text-transparent bg-gradient-to-b from-neutral-50 to-neutral-200';
+const localCaption = 'pauta-reference-active-title';
+const upstreamImage = 'src={card.src}';
+const localImage = 'src={card.src} width={180} height={224} loading="lazy"';
 const hash = value => createHash('sha256').update(value).digest('hex');
 
-const cached = await readFile(upstream, 'utf8').catch(error => {
-  if (error.code !== 'ENOENT') throw error;
-  return '';
-});
-
 // The license permits distributing the finished application; each checkout obtains the component from its publisher.
-if (hash(cached.replace(localHelper, upstreamHelper)) !== expected) {
-  const response = await fetch(registry, { signal: AbortSignal.timeout(20000) });
-  if (!response.ok) throw new Error('Registro Aceternity indisponível: ' + response.status);
-  const { files } = await response.json();
-  const source = files.find(file => file.path === 'components/ui/hero-highlight.tsx')?.content;
-  if (typeof source !== 'string' || hash(source) !== expected) {
-    throw new Error('A versão de Hero Highlight mudou no registro. Confira a fonte antes de atualizar o digest.');
+for (const [name, filename, expected] of components) {
+  const registry = 'https://ui.aceternity.com/registry/' + name + '.json';
+  const upstream = new URL(filename, import.meta.url);
+  const cached = await readFile(upstream, 'utf8').catch(error => {
+    if (error.code !== 'ENOENT') throw error;
+    return '';
+  });
+  let source = cached.replace(localHelper, upstreamHelper).replace(localCaption, upstreamCaption).replace(localImage, upstreamImage);
+  if (hash(source) !== expected) {
+    const response = await fetch(registry, { signal: AbortSignal.timeout(20000) });
+    if (!response.ok) throw new Error('Registro Aceternity indisponível: ' + response.status);
+    const { files } = await response.json();
+    source = files.find(file => file.path === 'components/ui/' + name + '.tsx')?.content;
+    if (typeof source !== 'string' || hash(source) !== expected) {
+      throw new Error('A fonte de ' + name + ' mudou no registro. Confira antes de atualizar o digest.');
+    }
   }
-  await writeFile(upstream, source.replace(upstreamHelper, localHelper));
+  const local = source.replace(upstreamHelper, localHelper).replace(upstreamCaption, localCaption).replace(upstreamImage, localImage);
+  if (local !== cached) await writeFile(upstream, local);
 }

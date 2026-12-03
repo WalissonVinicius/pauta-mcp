@@ -1,0 +1,42 @@
+meta {
+  name: Gerar uma ideia de notícia sem rascunho prévio
+  type: http
+  seq: 28
+}
+
+post {
+  url: {{baseUrl}}/mcp
+  body: text
+  auth: none
+}
+
+headers {
+  Accept: application/json, text/event-stream
+  Content-Type: application/json
+}
+
+body:text {
+  {
+    "jsonrpc": "2.0",
+    "id": 28,
+    "method": "tools/call",
+    "params": {
+      "name": "find_post_prompts",
+      "arguments": {
+        "id": "noticias-tech",
+        "format": "carrossel"
+      }
+    }
+  }
+}
+
+tests {
+  test("Gerar uma ideia de notícia sem rascunho prévio", function () {
+    expect(res.getStatus()).to.equal(200);
+    const data = res.body.result.structuredContent;
+    expect(data.template.id).to.equal('noticias-tech');
+    expect(data.prompt).to.include('fonte primária');
+    expect(data.prompt).to.include('data do acontecimento');
+    expect(data.prompt).to.include('peça links');
+  });
+}

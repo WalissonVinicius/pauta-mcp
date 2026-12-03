@@ -12,7 +12,7 @@ async function runEditorialFlow(transport) {
   try {
     await client.connect(transport);
     const { tools } = await client.listTools();
-    assert.deepEqual(tools.map(tool => tool.name).sort(), ['prepare_review', 'start_post']);
+    assert.deepEqual(tools.map(tool => tool.name).sort(), ['find_post_prompts', 'plan_carousel', 'prepare_image_brief', 'prepare_review', 'start_post']);
     const guide = await client.callTool({ name: 'start_post', arguments: { kind: 'projeto' } });
     assert.equal(guide.structuredContent.kind, 'projeto');
     assert.ok(guide.structuredContent.questions.length);
@@ -20,6 +20,15 @@ async function runEditorialFlow(transport) {
     const review = await client.callTool({ name: 'prepare_review', arguments: { text } });
     const link = new URL(review.content[0].text);
     assert.deepEqual(JSON.parse(Buffer.from(link.hash.slice(3), 'base64url').toString()), { text });
+    const image = await client.callTool({ name: 'prepare_image_brief', arguments: { topic: 'Estúdio de gravura', placement: 'site' } });
+    assert.equal(image.structuredContent.aspectRatio, '16:9');
+    const carousel = await client.callTool({ name: 'plan_carousel', arguments: {
+      topic: 'Como surgiu a gravura', points: [{ title: 'O primeiro corte', body: 'Desenhamos a matriz no papel.' }]
+    } });
+    assert.equal(carousel.structuredContent.slides.length, 3);
+    assert.equal(carousel.structuredContent.slides[1].body, 'Desenhamos a matriz no papel.');
+    const news = await client.callTool({ name: 'find_post_prompts', arguments: { id: 'noticias-tech', format: 'carrossel' } });
+    assert.match(news.structuredContent.prompt, /fonte primária/);
   } finally {
     await client.close();
   }

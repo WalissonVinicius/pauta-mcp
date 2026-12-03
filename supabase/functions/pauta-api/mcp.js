@@ -1,3 +1,6 @@
+import { buildCarouselPlan, buildImageBrief } from "./visual.js";
+import { buildPostPrompt, postTemplates } from "./templates.js";
+
 const versions = ["2025-11-25", "2025-06-18", "2025-03-26"];
 const maxBodyBytes = 32768;
 export const guides = {
@@ -38,8 +41,90 @@ const reviewTool = {
   annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
 };
 
+const shortText = maxLength => ({ type: "string", minLength: 1, maxLength, pattern: "\\S" });
+const imageTool = {
+  name: "prepare_image_brief",
+  description: "Monte um pedido de geração de imagem para usar no gerador da pessoa. Escolha post para 4:5 ou site para 16:9. O resultado inclui o prompt e critérios de revisão.",
+  inputSchema: {
+    type: "object", additionalProperties: false, required: ["topic", "placement"],
+    properties: { topic: shortText(300), placement: { type: "string", enum: ["post", "site"] }, direction: shortText(1200) }
+  },
+  annotations: startTool.annotations
+};
+const slidePoint = {
+  type: "object", additionalProperties: false, required: ["title", "body"],
+  properties: { title: shortText(80), body: shortText(240) }
+};
+const carouselTool = {
+  name: "plan_carousel",
+  description: "Organize os pontos aprovados pela pessoa em um roteiro de carrossel de 3 a 12 páginas. O plano inclui capa, uma página por ponto, fechamento e orientação visual.",
+  inputSchema: {
+    type: "object", additionalProperties: false, required: ["topic", "points"],
+    properties: { topic: shortText(100), points: { type: "array", minItems: 1, maxItems: 10, items: slidePoint }, closing: shortText(100) }
+  },
+  annotations: startTool.annotations
+};
+const templateGroups = [...new Set(postTemplates.map(item => item.group))];
+const postFormats = ["texto", "imagem", "carrossel"];
+const promptTool = {
+  name: "find_post_prompts",
+  description: "Descubra modelos por grupo ou formato recomendado. Envie id e, se quiser, format e notes para obter um prompt completo. Sem rascunho, comece com pauta-semanal ou noticias-tech.",
+  inputSchema: {
+    type: "object", additionalProperties: false,
+    properties: {
+      group: { type: "string", enum: templateGroups }, format: { type: "string", enum: postFormats },
+      id: { type: "string", enum: postTemplates.map(item => item.id) }, notes: shortText(3000)
+    }
+  },
+  annotations: startTool.annotations
+};
+
 const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
 const rpcError = (id, code, message) => ({ jsonrpc: "2.0", id, error: { code, message } });
+const toolError = text => ({ isError: true, content: [{ type: "text", text }] });
+const dataResult = data => ({ content: [{ type: "text", text: JSON.stringify(data) }], structuredContent: data });
+const hasKnownFields = (value, schema) => isRecord(value) && Object.keys(value).every(key => Object.hasOwn(schema.properties, key));
+const fitsText = (value, schema) => typeof value === "string" && value.trim() !== "" && [...value].length <= schema.maxLength;
+
+function imageBrief(args) {
+  const schema = imageTool.inputSchema;
+  if (!hasKnownFields(args, schema) || !fitsText(args.topic, schema.properties.topic)
+    || !schema.properties.placement.enum.includes(args.placement)
+    || (Object.hasOwn(args, "direction") && !fitsText(args.direction, schema.properties.direction))) {
+    return toolError("Envie topic com até 300 caracteres e placement igual a post ou site. O campo opcional direction aceita até 1.200 caracteres.");
+  }
+  return dataResult(buildImageBrief(args));
+}
+
+function carouselPlan(args) {
+  const schema = carouselTool.inputSchema;
+  const points = schema.properties.points;
+  if (!hasKnownFields(args, schema) || !fitsText(args.topic, schema.properties.topic)
+    || !Array.isArray(args.points) || args.points.length < points.minItems || args.points.length > points.maxItems
+    || !args.points.every(point => hasKnownFields(point, slidePoint) && fitsText(point.title, slidePoint.properties.title) && fitsText(point.body, slidePoint.properties.body))
+    || (Object.hasOwn(args, "closing") && !fitsText(args.closing, schema.properties.closing))) {
+    return toolError("Envie topic com até 100 caracteres e de 1 a 10 pontos com title (até 80) e body (até 240). O texto opcional closing aceita até 100 caracteres.");
+  }
+  return dataResult(buildCarouselPlan(args));
+}
+
+function findPostPrompts(args = {}) {
+  const schema = promptTool.inputSchema;
+  if (!hasKnownFields(args, schema) || ("format" in args && !postFormats.includes(args.format))
+    || ("group" in args && !templateGroups.includes(args.group))
+    || ("notes" in args && (!("id" in args) || !fitsText(args.notes, schema.properties.notes)))) {
+    return toolError("Para buscar, use group ou format (texto, imagem ou carrossel). Para personalizar um modelo, envie id e, se desejar, notes com até 3.000 caracteres.");
+  }
+  if ("id" in args) {
+    const model = postTemplates.find(item => item.id === args.id);
+    if (!model || "group" in args) return toolError("Escolha um id existente e use group apenas na busca de modelos.");
+    const format = args.format || "texto";
+    return dataResult({ template: model, format, prompt: buildPostPrompt(model.id, format, args.notes) });
+  }
+  const templates = postTemplates.filter(item => (!args.group || item.group === args.group) && (!args.format || item.formats.includes(args.format)))
+    .map(({ id, group, title, description, formats }) => ({ id, group, title, description, formats }));
+  return dataResult({ total: templates.length, groups: templateGroups, templates });
+}
 
 function prepareReview(args, reviewUrl) {
   if (!isRecord(args) || Object.keys(args).length !== 1
@@ -74,20 +159,22 @@ export function dispatch(message, reviewUrl) {
         protocolVersion: versions.includes(params.protocolVersion) ? params.protocolVersion : versions[0],
         capabilities: { tools: {} },
         serverInfo: { name: "pauta-mcp", version: "1.0.0" },
-        instructions: "Use start_post para orientar a conversa. Pergunte só o que faltar, preserve a voz da pessoa e devolva o rascunho. Quando ela quiser revisar no editor, ofereça o link de prepare_review."
+        instructions: "Se a pessoa estiver sem ideias, comece com find_post_prompts. Use pauta-semanal para três ideias a investigar ou noticias-tech para uma novidade com fonte primária. Use start_post para escrever, prepare_review para abrir o rascunho, prepare_image_brief para a imagem e plan_carousel para organizar páginas."
       };
       break;
     case "ping": result = {}; break;
-    case "tools/list": result = { tools: [startTool, reviewTool] }; break;
+    case "tools/list": result = { tools: [startTool, reviewTool, imageTool, carouselTool, promptTool] }; break;
     case "tools/call": {
       const args = params.arguments;
       if (params.name === reviewTool.name) result = prepareReview(args, reviewUrl);
+      else if (params.name === imageTool.name) result = imageBrief(args);
+      else if (params.name === carouselTool.name) result = carouselPlan(args);
+      else if (params.name === promptTool.name) result = findPostPrompts(args);
       else if (params.name === startTool.name) {
         if (!isRecord(args) || Object.keys(args).length !== 1 || typeof args.kind !== "string" || !Object.hasOwn(guides, args.kind)) {
           result = { isError: true, content: [{ type: "text", text: "Escolha um roteiro com kind: projeto, aprendizado ou oportunidade." }] };
         } else {
-          const guide = { kind: args.kind, ...guides[args.kind] };
-          result = { content: [{ type: "text", text: JSON.stringify(guide) }], structuredContent: guide };
+          result = dataResult({ kind: args.kind, ...guides[args.kind] });
         }
       } else return rpcError(id, -32602, "Unknown tool");
       break;

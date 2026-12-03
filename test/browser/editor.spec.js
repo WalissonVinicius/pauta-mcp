@@ -7,6 +7,7 @@ function reviewLink(text) {
 test('colar um rascunho preserva parágrafos e leva o foco para a escrita', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('./');
+  await page.locator('[data-format="texto"]').click();
   const draft = 'Aprendi uma coisa no plantão.\n\nAnotar o pedido ajudou a equipe.';
   await page.evaluate(value => navigator.clipboard.writeText(value), draft);
   await page.locator('#paste-draft').click();
@@ -33,6 +34,7 @@ test('a prévia de celular permite ler um rascunho longo e voltar ao computador'
 test('o roteiro funciona em um chat comum e pode ser copiado', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('./');
+  await page.locator('[data-format="texto"]').click();
   await page.locator('[data-kind="aprendizado"]').click();
   await page.locator('#copy-instructions').click();
   const instructions = await page.evaluate(() => navigator.clipboard.readText());
@@ -63,6 +65,7 @@ test('o texto exato vem do agente, pode ser revisado e fica guardado neste naveg
 
 test('um link inválido preserva o texto existente e um novo rascunho pede confirmação', async ({ page }) => {
   await page.goto('./');
+  await page.locator('[data-format="texto"]').click();
   await page.locator('#post-text').fill('Minha versão original.');
   await page.goto('./#p=!!');
   await expect(page.locator('#message')).toContainText('inválido');
@@ -74,6 +77,7 @@ test('um link inválido preserva o texto existente e um novo rascunho pede confi
 
 test('o limite de caracteres conta emojis e o texto permanece editável', async ({ page }) => {
   await page.goto('./');
+  await page.locator('[data-format="texto"]').click();
   await page.locator('#post-text').fill('🪴'.repeat(3000));
   await expect(page.locator('#copy')).toBeEnabled();
   await page.locator('#post-text').fill('🪴'.repeat(3001));
@@ -84,6 +88,7 @@ test('o limite de caracteres conta emojis e o texto permanece editável', async 
 test('o roteiro usa as perguntas do agente e o guia devolve o foco ao fechar', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./');
+  await page.locator('[data-format="texto"]').click();
   await page.locator('[data-kind="oportunidade"]').click();
   await expect(page.getByRole('heading', { name: 'Apresente uma oportunidade' })).toBeVisible();
   await expect(page.locator('.questions li')).toHaveCount(3);
@@ -102,6 +107,7 @@ test('o editor funciona com movimento reduzido e oferece cópia manual quando ne
     configurable: true, value: { writeText: async () => { throw new Error('Clipboard unavailable'); } }
   }));
   await page.goto('./');
+  await page.locator('[data-format="texto"]').click();
   await expect(page.locator('#empty-preview')).toBeVisible();
   await expect(page.locator('.pauta-paper-surface canvas')).toHaveCount(0);
   const text = 'Um detalhe que aprendi enquanto escrevia.';

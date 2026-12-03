@@ -60,7 +60,7 @@ export default function PaperSurface() {
 
   return <div ref={layer} className="pauta-paper-surface" aria-hidden="true">
     {Dithering && <Dithering width="100%" height="100%" shape="swirl" type="4x4"
-      colorBack="#283eb5" colorFront="#829fff" size={2.5} scale={.78}
+      colorBack="#272820" colorFront="#be7856" size={2.5} scale={.78}
       rotation={-23} frame={0} speed={0} minPixelRatio={1} maxPixelCount={700000} />}
   </div>;
 }

@@ -1,30 +1,28 @@
-# Revisão visual do Pauta
+# Revisão visual do estúdio
 
-Em 3 de dezembro de 2026, revisamos o fluxo de quem chega com uma ideia e o de quem já recebe um rascunho da IA. O primeiro começa em **Montar meu roteiro**. O segundo abre o texto diretamente na **Mesa de edição**.
+A versão de 3 de dezembro de 2026 abre com uma imagem editável. No cabeçalho, **Ideias e prompts** ajuda quem chega sem rascunho. Os três formatos usam DM Sans na interface. A fonte serifada da versão anterior foi removida.
 
-## Leitura e interação
+## Verificações no produto
 
-| O que foi avaliado | Resultado |
+| Fluxo | Resultado |
 | --- | --- |
-| Hierarquia, espaçamento e quebra de linha | O detector do Impeccable apontou quatro ocorrências na versão anterior a 390 px. Na versão final, retornou zero ocorrências a 320, 390, 768 e 1440 px. [Impeccable](https://github.com/pbakaus/impeccable) |
-| Uso por toque | A 320 px, os seletores de roteiro, objetivo da revisão e dispositivo da prévia têm ao menos 44 px de altura. A página cabe na largura da tela. |
-| Uso por teclado | O atalho leva à mesa de edição. O rascunho e os controles de revisão têm foco visível. Escape fecha a oficina e o guia. [Testes de acessibilidade](../test/browser/a11y.spec.js) |
-| Escrita e cópia | O fluxo passou no Chromium desktop e móvel. Também foi exercitado com tela de 320 px no Firefox e no WebKit, incluindo a cópia pelo navegador. [Testes da oficina](../test/browser/workshop.spec.js) · [Testes de revisão](../test/browser/revision.spec.js) |
+| Primeira tela | Impeccable retornou zero ocorrências em 320, 390, 768 e 1440 px. A imagem, o carrossel, o texto e a biblioteca cabem nessas larguras. |
+| Quem começa do zero | O teste usa **Notícias de tecnologia**, define um público e confere que o pedido copiado inclui as três pautas e exige fontes. Também testa busca, personalização e mudança de formato. [Testes do fluxo](../test/browser/studio-extras.spec.js) |
+| Fotos, carrossel e sites | A importação local, o PNG, a ordem das páginas do PDF e o ZIP com três WebPs e HTML foram verificados nos arquivos exportados. [Testes da prancheta](../test/browser/visual.spec.js) |
+| Teclado e acessibilidade | Axe foi executado no editor, na oficina, no guia, nas duas abas da biblioteca e no gerador de fundos. Nas nove combinações de 320, 390 e 1440 px da biblioteca e do gerador, retornou zero violações nos critérios automatizados. |
+| Dispositivos e rede | O fluxo de ideias e fundos também passou em Firefox e WebKit a 390 px. A captura de rede durante importação, edição, cópia e download não registrou uploads. Os testes usaram navegadores reais com telas emuladas. |
+| Desempenho | No Taste, a carga de laboratório transferiu cerca de 600 KiB em cada tamanho. CLS de 0,000 e zero requisições quebradas. O aviso móvel de tamanho de imagem inclui a foto em resolução para exportação. |
 
-## Carregamento
+## Resultado do Taste
 
-Na medição de laboratório do Taste, o carregamento transferiu 209,4 KiB no desktop e 199,7 KiB no celular. O deslocamento cumulativo de layout (CLS) medido foi 0,000 nos dois tamanhos. O shader tem uma alternativa em CSS para telas pequenas e movimento reduzido. O desempenho em aparelhos físicos depende da rede e do dispositivo. [Taste Skill](https://github.com/Leonxlnx/taste-skill)
+`GATE: OPEN 11 (rounds used up)`. A execução anterior à troca registrava 28 divergências no mesmo processo sem exceções iniciais. O gate mede também convenções de páginas de apresentação. [Taste](https://github.com/Leonxlnx/taste-skill) · [Impeccable](https://github.com/pbakaus/impeccable)
 
-## Critérios visuais do Taste
-
-O gate visual identificou 33 ocorrências na primeira rodada. Corrigimos os cinco apontamentos de foco e rótulo do editor. A rodada seguinte registrou 23 divergências e cinco exceções.
-
-| Divergências abertas | Ocorrências | Decisão de interface |
+| Divergências no fechamento | Ocorrências | Decisão e verificação |
 | --- | ---: | --- |
-| Altura da abertura e das seções, títulos e número de seções visíveis | 10 | O editor fica ao alcance na primeira tela do computador. Os títulos identificam as perguntas, a escrita e a prévia. |
-| Contêiner, alinhamento das bordas e proporção das colunas | 9 | A textura ocupa a largura da abertura e o editor tem mais espaço que a prévia. |
-| Estilos dos botões | 2 | As ações de iniciar, copiar e abrir o LinkedIn têm hierarquia visual. |
-| Inclinação da folha de perguntas | 1 | A folha tem inclinação de dois graus. O campo em que se escreve e a prévia permanecem retos. |
-| Seção adicional de demonstração sugerida pelo kit | 1 | A própria oficina permite experimentar a ferramenta na página inicial. |
+| Altura da abertura e posição da dobra | 3 | O tamanho depende da arte e da viewport. A primeira tela dá acesso à prévia e ao download. |
+| Seções e rodapé visíveis | 2 | O painel de edição e a prévia podem ser usados juntos. O rodapé contém atalhos utilitários. |
+| Grade e estrutura dos contêineres | 4 | A composição e os controles têm colunas próprias, com cabeçalho e rodapé alinhados ao estúdio. |
+| Posição do seletor de formato | 1 | Imagem, Carrossel e Texto ficam juntos na barra da ferramenta. |
+| Altura do link da marca a 320 px | 1 | Após o fechamento do gate, o link passou a medir 44 px de altura. A medida foi confirmada em 320 e 390 px com ponteiro e simulação de toque. |
 
-Registramos cinco exceções individuais. O editor pode começar na primeira tela. O gradiente do botão e a textura do fundo se estendem além de suas camadas decorativas, mas a página cabe no viewport. A introdução já menciona o LinkedIn e as três perguntas. O espaço da prévia vazia contém as linhas de exemplo do Skullet e recebe o texto assim que a pessoa escreve.
+Foram registradas cinco exceções. O canvas sobre a foto é usado para compor o PNG. O carrossel já demonstra o produto na própria página. O rodapé contém dois links e ocupa apenas a altura necessária. O painel de edição tem título para navegação por leitor de tela. A prévia recebe mais largura que os controles para permitir a leitura da arte.

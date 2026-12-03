@@ -7,8 +7,7 @@ for (const source of [
   'ui/components/licenses/magic-ui.txt',
   'ui/components/licenses/rare-ui.txt',
   'ui/components/licenses/componentry.txt',
-  'web/assets/fonts/dm-sans-OFL.txt',
-  'web/assets/fonts/instrument-serif-OFL.txt'
+  'web/assets/fonts/dm-sans-OFL.txt'
 ]) {
   await copyFile(source, target + source.split('/').at(-1));
 }
@@ -17,4 +16,5 @@ await copyFile('node_modules/@paper-design/shaders-react/LICENSE', target + 'pap
 await copyFile('ui/components/aceternity/NOTICE.md', target + 'aceternity.md');
 await copyFile('ui/features/workshop/NOTICE.md', target + 'workshop.md');
 await copyFile('ui/features/revision/NOTICE.md', target + 'revision.md');
+await copyFile('ui/features/visual/NOTICE.md', target + 'estudio-visual.md');
 await copyFile('ui/components/skullet/LICENSE.txt', target + 'skullet.txt');

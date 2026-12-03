@@ -1,24 +1,29 @@
 # Pauta
 
-Escreva um post para o LinkedIn com a IA que você já usa. O Pauta ajuda a encontrar uma história em um projeto, um aprendizado ou uma oportunidade. Você conversa com a IA, ajusta o texto no seu tom e leva a versão final para o LinkedIn.
+O Pauta é um estúdio gratuito para quem quer começar a publicar no LinkedIn. Encontre ideias com a IA que você já usa, monte uma imagem ou um carrossel e revise o texto antes de publicar.
 
-**[Abrir o editor](https://pauta.walisson.dev/)** · [Instruções para a IA](skills/pauta/SKILL.md) · [Coleção Bruno](bruno/) · [Testes no GitHub](https://github.com/WalissonVinicius/pauta-mcp/actions/workflows/check.yml)
+**[Estou sem ideias](https://pauta.walisson.dev/?prompts=1)** · [Abrir o estúdio](https://pauta.walisson.dev/) · [Instruções para a IA](skills/pauta/SKILL.md) · [Coleção Bruno](bruno/) · [Testes](https://github.com/WalissonVinicius/pauta-mcp/actions/workflows/check.yml)
 
-## Comece na sua conversa
+## Meu LinkedIn está vazio. Sobre o que posso postar?
 
-Copie esta mensagem para a IA que você usa. O roteiro também funciona se ela não conseguir abrir links.
+Abra **Ideias e prompts → Estou sem ideias**. Escolha um assunto ou deixe o campo em branco para a sua IA entrevistar você. Peça uma pauta para hoje ou três para a semana. **Copiar pedido de ideias** prepara a mensagem para colar na conversa.
 
-> Quero transformar uma experiência minha em um post para o LinkedIn. Use o guia do Pauta em https://raw.githubusercontent.com/WalissonVinicius/pauta-mcp/main/skills/pauta/SKILL.md se você puder abrir o link. Comece perguntando sobre o que quero contar. Faça uma pergunta de cada vez, aproveite os fatos que eu trouxer e escreva um rascunho no meu jeito de falar. Mostre o texto para eu revisar.
+> Meu LinkedIn está vazio. Gosto de notícias de tecnologia e quero conversar com pessoas que estão começando a programar. Sugira três posts para a semana. Para o primeiro, procure uma novidade, cite a fonte original e a data e explique o que mudou. Para o segundo, sugira um teste que eu possa fazer antes de escrever. Para o terceiro, proponha uma pergunta que abra uma conversa. Espere eu escolher antes de escrever. Se você não puder pesquisar a notícia, peça que eu traga o link.
 
-Por exemplo, se você começar com *“montei uma planilha para a equipe”*, a IA pode perguntar *“o que acontecia antes de vocês usarem a planilha?”*. Esse detalhe ajuda mais a contar a história do que um número que ninguém mediu.
+A aba **Modelos de post** traz 27 modelos em cinco categorias. Busque por notícia, apresentação, tutorial, projeto, evento, opinião ou vaga. Cada modelo traz uma pergunta e um exemplo. Você pode incluir suas anotações e escolher texto, imagem ou carrossel para o mesmo assunto. [Ver a tela com um exemplo de pauta semanal](docs/ideias.webp)
 
-O editor oferece roteiros para **projeto**, **aprendizado** e **oportunidade**.
+## O que dá para produzir
 
-1. Escolha um tema e abra **Montar meu roteiro**. Responda às três perguntas no seu ritmo e copie as anotações para a sua IA. Se preferir responder na conversa, use **Copiar para minha IA**.
-2. Cole o rascunho na **Mesa de edição**. Confira a prévia em computador ou celular. Em **Revisar com minha IA**, você pode copiar um pedido para encurtar o texto, ajustar o tom ou checar os fatos.
-3. Use **Copiar texto**, abra o LinkedIn e publique quando estiver satisfeito.
+| Formato | Fluxo |
+| --- | --- |
+| [Imagem](https://pauta.walisson.dev/?formato=imagem) | Escolha uma fotografia do estúdio, importe um JPG, PNG ou WebP ou crie um fundo de duas cores. Edite o título e o texto de apoio. Baixe o PNG vertical de 1080 × 1350 px. Você também pode copiar um briefing para gerar a foto na sua IA e trazer o resultado. |
+| [Carrossel](https://pauta.walisson.dev/?formato=carrossel) | Edite a capa, o conteúdo e o fechamento. Acrescente e reordene as páginas, confira a sequência e baixe o PDF para anexar como documento no LinkedIn. Cada página também pode ser exportada em PNG. |
+| Capa de site | Em **Imagem**, escolha **Capa de site · 16:9**. Exporte o PNG de 1600 × 900 px ou o pacote com HTML, texto alternativo e três WebPs responsivos. O título e o apoio são texto HTML no pacote. |
+| [Texto](https://pauta.walisson.dev/?formato=texto) | Monte um roteiro com três perguntas, cole seu rascunho e confira a prévia em computador ou celular. Você pode pedir à sua IA para encurtar, ajustar o tom ou checar fatos. |
 
-![Editor do Pauta com os três roteiros, um rascunho fictício e a prévia do post](docs/editor.png)
+As três fotografias de exemplo foram geradas para este projeto. A pessoa escolhe os fatos, revisa a peça e publica na própria conta. O roteiro semanal pode ser reutilizado na sua IA. [Guia de criação visual](skills/pauta/references/guia-visual.md)
+
+![Estúdio do Pauta com arte de uma câmera sobre fundo laranja, seleção de fotografias e controles de edição](docs/editor.png)
 
 ## Para agentes
 
@@ -28,6 +33,9 @@ Leia a [skill Pauta](skills/pauta/SKILL.md) para conduzir a conversa. Um agente 
 | --- | --- | --- |
 | `start_post` | `{"kind":"projeto"}`, `aprendizado` ou `oportunidade` como valor de `kind` | Perguntas e uma estrutura para o rascunho |
 | `prepare_review` | `{"text":"Texto que a pessoa quer revisar."}` | Um link de revisão com o conteúdo preenchido |
+| `prepare_image_brief` | `{"topic":"Uma oficina de serigrafia","placement":"site"}` | Briefing que pode ser levado ao gerador de imagens da pessoa, com enquadramento e critérios de revisão |
+| `plan_carousel` | `{"topic":"Como escolhi a tinta","points":[{"title":"O teste","body":"Comparei duas amostras na mesma luz."}]}` | Capa, sequência de páginas com direção visual e fechamento |
+| `find_post_prompts` | `{}` para descobrir os modelos, ou `{"id":"noticias-tech","format":"carrossel"}` | Biblioteca de tipos de publicação ou um prompt específico pronto para personalizar |
 
 ### Conectar por URL
 
@@ -67,12 +75,13 @@ cd pauta-mcp
 
 No Windows, use um caminho como `C:/projetos/pauta-mcp/bin/pauta-mcp.js`. O servidor usa a entrada e a saída padrão (`stdio`). Para apontar os links para outro editor, defina `PAUTA_REVIEW_URL` no ambiente do processo.
 
-## Onde o texto fica
+## Onde os arquivos e o texto ficam
 
 A conversa e o uso do modelo acontecem no serviço de IA escolhido pela pessoa, de acordo com o plano e as regras desse serviço. O Pauta é gratuito. O código próprio usa a licença MIT. Os componentes de terceiros conservam as licenças de seus autores.
 
 - **Editor.** O rascunho é salvo no navegador e no endereço em que você escreveu. **Descartar** apaga a cópia local. Um link com outro rascunho pede confirmação antes de substituir o texto existente. Para recuperar um rascunho criado no endereço anterior, abra o [editor no GitHub Pages](https://walissonvinicius.github.io/pauta-mcp/).
 - **Oficina e revisão.** Cada tema mantém suas respostas na aba atual. **Limpar respostas** remove as anotações daquele tema. O pedido de revisão inclui o rascunho que está no editor. Você escolhe em qual conversa colá-lo.
+- **Estúdio visual.** O navegador guarda os projetos de imagem e carrossel separadamente em IndexedDB. As fotografias importadas e os arquivos exportados são processados no dispositivo. Limpar os dados do site também remove esses projetos. O HTML exportado pode ser aberto localmente junto aos três WebPs do ZIP.
 - **Link de revisão.** O texto viaja no fragmento, depois de `#p=`. Quem receber o link completo consegue ler o conteúdo. A página retira o fragmento da barra de endereço depois de processá-lo.
 - **MCP remoto.** Ao chamar `prepare_review`, o agente envia aquele texto à função no Supabase para montar o link. O código processa a requisição em memória. Pelo conector local, essa operação acontece no seu computador. Nenhuma das duas opções precisa de banco de dados ou conta do LinkedIn.
 
@@ -87,18 +96,19 @@ O editor usa React e Vite. A [interface](ui/App.jsx) importa as mesmas perguntas
 | Onde aparece | Origem |
 | --- | --- |
 | Entrada do título, iluminação do roteiro, borda do botão de instruções e navegação entre perguntas | [React Bits](https://reactbits.dev/) · [adaptação do Stepper](ui/features/workshop/NOTICE.md) |
-| Textura do papel atrás das perguntas | [Paper Shaders](https://shaders.paper.design/) |
-| Grade da prévia, moldura do celular e medidor circular de caracteres | [Magic UI](https://github.com/magicuidesign/magicui) · [origem das peças](ui/components/NOTICE.md) |
+| Criação de fundos de duas tintas e textura atrás das perguntas | [Waves](https://shaders.paper.design/waves) · [Dot Grid](https://shaders.paper.design/dot-grid) · [Paper Shaders](https://shaders.paper.design/) |
+| Botão do guia, grade da prévia, moldura do celular e medidor de caracteres | [Magic UI](https://github.com/magicuidesign/magicui) · [origem das peças](ui/components/NOTICE.md) |
 | Confirmação de cópia e seletor de objetivos de revisão | [Componentry](https://github.com/harshjdhv/componentry/blob/12026e250aad985eeaaea01d0710b0e3a13dbd04/apps/web/components/copy-button.tsx) · [seletor com Headless UI](ui/features/revision/NOTICE.md) |
 | Dicas nos controles da prévia | [Rare UI](https://rareui.com) · [código da dica](https://github.com/swamimalode07/rare-ui/blob/93fd24e62ac8392786075a16772cf770d3b64478/components/Tooltip.tsx) |
 | Silhueta do post na prévia vazia | [Skullet](https://github.com/lochie/skullet) |
 | Livro que acompanha as perguntas | [Open Bot Avatar](https://github.com/DominikScholz/open-bot-avatar) |
 | Destaque do endereço MCP ao abrir o guia | [Border Beam, de Libraries.dev](https://github.com/Jakubantalik/Libraries.dev/tree/a1b5bde2fb00fcecc4143f0f1d516f3bb5e5759a/packages/border-beam) |
-| Marca-texto no guia para usar sua IA | [Hero Highlight, da Aceternity UI](https://ui.aceternity.com/components/hero-highlight) |
+| Galeria de originais e marca-texto no guia | [Focus Cards](https://ui.aceternity.com/components/focus-cards) · [Hero Highlight da Aceternity UI](https://ui.aceternity.com/components/hero-highlight) |
+| Navegação do carrossel, PDF, armazenamento de imagens e pacote para sites | [Embla Carousel](https://github.com/davidjerleke/embla-carousel) · [pdf-lib](https://github.com/Hopding/pdf-lib) · [idb-keyval](https://github.com/jakearchibald/idb-keyval) · [fflate](https://github.com/101arrowz/fflate) |
 
 Os resultados de Impeccable e Taste, incluindo verificações em telas de 320 a 1440 px, estão na [revisão visual](docs/revisao-visual.md). Os avisos de licença acompanham a distribuição estática em `dist/licenses/`.
 
-No primeiro build, o Pauta obtém o Hero Highlight diretamente do registro gratuito da Aceternity e confere o hash do componente. O site publicado serve os arquivos no próprio domínio. [Origem e condições da Aceternity](ui/components/aceternity/NOTICE.md)
+No primeiro build, o Pauta obtém os componentes gratuitos da Aceternity diretamente do seu registro e confere os respectivos hashes. O site publicado serve os arquivos no próprio domínio. [Origem e condições da Aceternity](ui/components/aceternity/NOTICE.md)
 
 ~~~sh
 npm ci
@@ -110,7 +120,7 @@ npm run check
 | --- | --- |
 | `npm test` | Contratos de entrada, Unicode, JSON-RPC, transporte e integração com o SDK de referência MCP |
 | `npm run test:bruno` | Sobe uma API local em porta temporária, executa a [coleção Bruno](bruno/) e encerra a API |
-| `npm run test:browser` | Oficina, revisão, prévias, cópia, importação e persistência em Chromium desktop e celular. Inclui verificações de acessibilidade com axe nas telas de escrita. |
+| `npm run test:browser` | Ideias, modelos, edição, importação, armazenamento, acessibilidade com axe e exportações PNG, PDF e pacote de site em Chromium desktop e móvel. |
 
 Para usar no desenvolvimento, rode `npm run web` (editor em `http://127.0.0.1:4320/`) e, em outro terminal, `npm run api` (MCP em `http://127.0.0.1:4319/mcp`). No aplicativo Bruno, abra a pasta `bruno/` e selecione o ambiente `Local` ou `Publico`. Para testar o conector hospedado pela linha de comando, execute `npx bru run --env Publico` na pasta `bruno/` após instalar as dependências do projeto.
 
@@ -118,6 +128,6 @@ Para usar no desenvolvimento, rode `npm run web` (editor em `http://127.0.0.1:43
 
 Rode `npm run build` e sirva `dist/` por HTTPS. Na Vercel, importe o repositório com a [configuração incluída](vercel.json). Também é possível usar GitHub Pages com a origem **GitHub Actions**. O [workflow](.github/workflows/check.yml) testa e publica a mesma saída estática.
 
-Para ter um conector próprio, publique a função `pauta-api` em um projeto Supabase e configure `PAUTA_REVIEW_URL` com a URL do seu editor. O endereço do conector exibido no frontend fica em [web/config.js](web/config.js). A função processa as duas ferramentas editoriais em memória.
+Para ter um conector próprio, publique a função `pauta-api` em um projeto Supabase e configure `PAUTA_REVIEW_URL` com a URL do seu editor. A função processa as ferramentas em memória. O endereço do conector exibido no frontend fica em [web/config.js](web/config.js).
 
 Contribuições com exemplos de uso, melhorias nos roteiros e correções são bem-vindas. Use histórias fictícias ou exemplos que você tenha permissão para compartilhar. [Licença do projeto](LICENSE)

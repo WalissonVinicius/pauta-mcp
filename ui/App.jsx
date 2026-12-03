@@ -5,8 +5,8 @@ import * as ToggleGroup from '@radix-ui/react-toggle-group';
 import { useReducedMotion } from 'motion/react';
 import {
   ArrowUpRight, BookOpen, BriefcaseBusiness, Check, CircleHelp, ClipboardPaste,
-  Code2, Copy, FileText, FolderOpen, Lightbulb, LockKeyhole, Monitor,
-  Smartphone, Trash2, UserRound, X,
+  Copy, FileText, FolderOpen, GalleryHorizontalEnd, Image as ImageIcon, Lightbulb, LockKeyhole, Monitor,
+  Smartphone, Trash2, Type, UserRound, X,
 } from 'lucide-react';
 import SpotlightCard from './components/SpotlightCard.jsx';
 import StarBorder from './components/StarBorder.jsx';
@@ -20,6 +20,9 @@ import DraftBudget from './components/DraftBudget.jsx';
 import DevicePreview from './components/DevicePreview.jsx';
 import Workshop from './features/Workshop.jsx';
 import RevisionTools from './features/RevisionTools.jsx';
+import VisualStudio from './features/visual/VisualStudio.jsx';
+import GuideButton from './components/GuideButton.jsx';
+import { PromptLibrary } from './features/prompts/PromptLibrary.jsx';
 import { guides } from '../supabase/functions/pauta-api/mcp.js';
 import { MCP_URL } from '../web/config.js';
 import brand from '../web/assets/mark.svg';
@@ -30,6 +33,18 @@ const BorderBeam = lazy(() => import('border-beam').then(module => ({ default: m
 const EmptyPostSkeleton = lazy(() => import('./components/skullet/EmptyPostSkeleton.jsx'));
 const draftKey = 'pauta.draft.v1';
 const limit = 3000;
+const formats = [
+  { key: 'imagem', label: 'Imagem', icon: ImageIcon },
+  { key: 'carrossel', label: 'Carrossel', icon: GalleryHorizontalEnd },
+  { key: 'texto', label: 'Texto', icon: Type },
+];
+
+function initialFormat() {
+  if (/^#(?:p=|editor$|roteiro$)/.test(location.hash)) return 'texto';
+  const requested = new URLSearchParams(location.search).get('formato');
+  if (formats.some(item => item.key === requested)) return requested;
+  return 'imagem';
+}
 const topics = {
   projeto: { name: 'Projeto', title: 'Conte um projeto', icon: FolderOpen },
   aprendizado: { name: 'Aprendizado', title: 'Conte um aprendizado', icon: Lightbulb },
@@ -65,10 +80,10 @@ function instructions(kind) {
 function Brief({ kind, setKind, copy }) {
   const topic = topics[kind];
   return <section id="roteiro" className="brief-zone" aria-labelledby="brief-heading">
-    <div className="brief layout">
+    <div className="brief wrap">
     <div className="brief-copy">
-      <h1 id="brief-heading">Da sua experiência<br /><em><BlurText text="ao próximo post." /></em></h1>
-      <p>Escolha um roteiro para seu post no LinkedIn. Responda aqui ou leve as três perguntas para sua IA.</p>
+      <h2 id="brief-heading"><BlurText text="Roteiro de escrita" /></h2>
+      <p>Responda às três perguntas aqui ou leve o roteiro para a sua IA.</p>
       <ToggleGroup.Root type="single" value={kind} onValueChange={value => value && setKind(value)}
         aria-label="Escolha um roteiro" className="topics">
         {Object.entries(topics).map(([key, item]) => <ToggleGroup.Item key={key} value={key} data-kind={key}>
@@ -77,18 +92,18 @@ function Brief({ kind, setKind, copy }) {
       </ToggleGroup.Root>
       <div className="brief-actions">
         <Workshop kind={kind} copy={copy} />
-        <StarBorder id="copy-instructions" type="button" color="#ced9ff"
+        <StarBorder id="copy-instructions" type="button" color="#ffbc93"
           onClick={() => copy(instructions(kind), 'Roteiro copiado. Cole na conversa com a sua IA.')}>
           <Copy aria-hidden="true" /> Copiar para minha IA
         </StarBorder>
       </div>
     </div>
-    <SpotlightCard className="brief-stage" spotlightColor="rgba(167, 191, 255, 0.18)">
+    <SpotlightCard className="brief-stage" spotlightColor="rgba(255, 168, 120, 0.15)">
       <PaperSurface />
       <div className="sheet-stack">
         <div className="prompt-sheet" key={kind}>
           <div className="sheet-heading">
-            <h2>{topic.title}</h2>
+            <h3>{topic.title}</h3>
             <img className="book-mascot" src={notebook} alt="" width="58" height="58" />
           </div>
           <ol className="questions">{guides[kind].questions.map(question => <li key={question}><span>{question}</span></li>)}</ol>
@@ -131,8 +146,8 @@ function PostPreview({ text }) {
 }
 
 const dialogContent = {
-  agent: ['Guia do agente', <>Envie o roteiro do Pauta à <PautaHighlight>sua IA</PautaHighlight>. Ela usa suas respostas para preparar um texto que você pode trazer para o editor.</>],
-  privacy: ['Seu rascunho', 'O editor guarda o texto neste navegador. Use Descartar para apagar a cópia local.'],
+  agent: ['Guia do agente', <>Use o Pauta com <PautaHighlight>sua IA</PautaHighlight> para preparar o material que você vai editar.</>],
+  privacy: ['Arquivos e rascunhos', 'As imagens, as páginas do carrossel e o rascunho de texto são editados no seu navegador.'],
   discard: ['Descartar o rascunho?', 'O texto salvo neste navegador será apagado.'],
   import: ['Abrir outro rascunho?', 'Você já tem um texto salvo. Copie o atual antes de substituí-lo se quiser guardar os dois.'],
   manual: ['Copiar manualmente', 'Seu navegador bloqueou a cópia. Selecione o conteúdo e use a opção Copiar do seu dispositivo.'],
@@ -158,6 +173,8 @@ function AgentEndpoint() {
 }
 
 export default function App() {
+  const [format, setFormat] = useState(initialFormat);
+  const [visualFormat, setVisualFormat] = useState(() => format === 'texto' ? null : format);
   const [saved] = useState(readSavedDraft);
   const [text, setText] = useState(saved.text);
   const [writable, setWritable] = useState(saved.writable);
@@ -173,6 +190,17 @@ export default function App() {
   const count = [...text].length;
   const words = text.match(/\S+/g)?.length ?? 0;
   const tooLong = count > limit;
+
+  function chooseFormat(next) {
+    if (!next) return;
+    setFormat(next);
+    if (next !== 'texto') setVisualFormat(next);
+    setMessage('');
+    const url = new URL(location.href);
+    url.searchParams.set('formato', next);
+    url.hash = '';
+    history.replaceState(history.state, '', url);
+  }
 
   function updateText(value) {
     currentText.current = value;
@@ -202,6 +230,10 @@ export default function App() {
   useEffect(() => {
     function importFromURL() {
       if (!location.hash.startsWith('#p=')) return;
+      setFormat('texto');
+      const url = new URL(location.href);
+      url.searchParams.set('formato', 'texto');
+      url.hash = '';
       try {
         const draft = decodeReview(location.hash.slice(3));
         if (currentText.current && currentText.current !== draft) {
@@ -209,7 +241,7 @@ export default function App() {
           showModal('import');
         } else acceptDraft(draft);
       } catch { setMessage('Este link de revisão é inválido. Peça um novo link à sua IA ou cole o texto no editor.'); }
-      history.replaceState(history.state, '', location.pathname + location.search);
+      history.replaceState(history.state, '', url);
     }
     importFromURL();
     window.addEventListener('hashchange', importFromURL);
@@ -242,23 +274,34 @@ export default function App() {
 
   function close() { setModal(null); setPending(''); }
   return <>
-    <a className="skip-link" href="#editor">Ir ao editor</a>
+    <a className="skip-link" href={format === 'texto' ? '#editor' : '#editor-visual'}>Ir ao editor</a>
     <header className="masthead">
-      <div className="nav layout">
-        <div className="brand-nav">
-          <a className="brand" href="./" aria-label="Pauta, início"><img src={brand} alt="" width="32" height="32" />Pauta</a>
-          <nav className="section-nav" aria-label="Seções do estúdio"><a href="#roteiro">Roteiro</a><a href="#editor">Editor</a></nav>
-        </div>
+      <div className="nav wrap">
+        <a className="brand" href="./" aria-label="Pauta, início"><img src={brand} alt="" width="32" height="32" />Pauta</a>
         <nav aria-label="Navegação principal">
-          <Button className="nav-link" id="agent-open" onClick={() => showModal('agent')}><Code2 aria-hidden="true" />Guia do agente</Button>
-          <a className="github" href={repo} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight aria-hidden="true" /></a>
+          <div className="nav-library"><PromptLibrary format={format} copy={copy} /></div>
+          <GuideButton id="agent-open" onClick={() => showModal('agent')}>Guia do agente</GuideButton>
         </nav>
       </div>
     </header>
-    <main>
+    <main className="studio-shell">
+      <section className="studio-shell-body" aria-labelledby="studio-title">
+      <header className="studio-toolbar wrap">
+        <h1 id="studio-title">Estúdio de publicações</h1>
+        <ToggleGroup.Root className="format-switch" type="single" value={format} onValueChange={chooseFormat} aria-label="Formato da publicação">
+          {formats.map(({ key, label, icon: Icon }) =>
+            <ToggleGroup.Item key={key} value={key} data-format={key}>
+              <Icon aria-hidden="true" />{label}
+            </ToggleGroup.Item>)}
+        </ToggleGroup.Root>
+      </header>
+      <div id="editor-visual" className="visual-workspace wrap" hidden={format === 'texto'} tabIndex="-1">
+        {visualFormat && <VisualStudio format={visualFormat} copy={copy} />}
+      </div>
+      {format === 'texto' && <div className="text-workspace">
       <Brief kind={kind} setKind={setKind} copy={copy} />
       <div className="workspace-wrap">
-        <div id="editor" className="workspace layout" tabIndex="-1">
+        <div id="editor" className="workspace wrap" tabIndex="-1">
           <section className="editor-area" aria-labelledby="draft-title">
             <header className="section-head">
               <h2 id="draft-title"><label htmlFor="post-text">Mesa de edição</label></h2>
@@ -288,10 +331,12 @@ export default function App() {
           <PostPreview text={text} />
         </div>
       </div>
+      </div>}
+      </section>
     </main>
-    <footer className="footer layout">
-      <Button id="privacy-open" className="quiet" onClick={() => showModal('privacy')}><LockKeyhole aria-hidden="true" />Privacidade do rascunho</Button>
-      <a href={repo + '/blob/main/skills/pauta/SKILL.md'} target="_blank" rel="noopener noreferrer"><BookOpen aria-hidden="true" />Roteiro no GitHub</a>
+    <footer className="footer wrap">
+      <Button id="privacy-open" className="quiet" onClick={() => showModal('privacy')}><LockKeyhole aria-hidden="true" />Privacidade dos arquivos</Button>
+      <a href={repo} target="_blank" rel="noopener noreferrer"><BookOpen aria-hidden="true" />Projeto no GitHub</a>
     </footer>
     <div id="message" className={'notice' + (message ? ' visible' : '')} role="status" aria-live="polite">
       {message && <><CircleHelp aria-hidden="true" />{message}<Button aria-label="Dispensar aviso" onClick={() => setMessage('')}><X /></Button></>}
@@ -310,20 +355,26 @@ export default function App() {
           onCloseAutoFocus={event => {
             event.preventDefault();
             const target = previousFocus.current;
-            if (target && target !== document.body && target.isConnected && !target.disabled) target.focus();
+            if (target && target !== document.body && target.isConnected && !target.disabled && target.getClientRects().length) target.focus();
             else editor.current?.focus({ preventScroll: true });
           }}>
           <Dialog.Close asChild><Button className="dialog-x" aria-label="Fechar"><X /></Button></Dialog.Close>
           <Dialog.Title>{dialogContent[modal][0]}</Dialog.Title>
           <Dialog.Description>{dialogContent[modal][1]}</Dialog.Description>
           {modal === 'agent' && <>
+            <p>Sem tema? Peça à sua IA para usar <code>find_post_prompts</code> e sugerir ideias para hoje ou uma pauta semanal. Os modelos também ficam em <strong>Ideias e prompts</strong>.</p>
+            <ul className="agent-formats">
+              <li><strong>Imagem.</strong> Peça um briefing, gere a imagem na sua IA e carregue o arquivo no estúdio.</li>
+              <li><strong>Carrossel.</strong> Peça o roteiro por páginas e monte a sequência para exportar em PDF.</li>
+              <li><strong>Texto.</strong> Peça um rascunho e abra o link de revisão para editar o post.</li>
+            </ul>
             {MCP_URL && <AgentEndpoint />}
-            <p>Com MCP, o agente pode devolver um link que já abre seu texto no editor.</p>
             <a className="primary" href={repo + '#para-agentes'} target="_blank" rel="noopener noreferrer">Ver guia no GitHub<ArrowUpRight /></a>
           </>}
           {modal === 'privacy' && <>
-            <p>Quem recebe um link de revisão completo consegue ler o texto no trecho após o sinal #. O MCP remoto recebe o rascunho para montar o link. Com o conector local, essa etapa acontece no seu computador.</p>
-            <p>A publicação acontece quando você cola e confirma o texto no próprio LinkedIn.</p>
+            <p>Fotos importadas e páginas ficam salvas nos dados deste site no navegador. Copiar um briefing leva o texto à sua área de transferência. Você escolhe quando colá-lo na sua IA.</p>
+            <p>Quando seu agente usa o MCP remoto, o Supabase recebe o conteúdo daquela chamada, como o tema, os pontos do carrossel ou o rascunho. O conector local processa esses dados no seu computador.</p>
+            <p>Quem recebe um link de revisão de texto pode ler o rascunho no trecho depois de #p=. Para publicar, leve o texto, o PNG ou o PDF para o LinkedIn.</p>
             <p>Começou no endereço antigo? Seu rascunho continua no <a href="https://walissonvinicius.github.io/pauta-mcp/" target="_blank" rel="noopener noreferrer">editor do GitHub Pages</a>. Abra lá e copie o texto para cá.</p>
           </>}
           {modal === 'manual' && <Textarea id="manual-copy-text" aria-label="Conteúdo para copiar" readOnly value={manual} />}

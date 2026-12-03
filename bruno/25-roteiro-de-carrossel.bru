@@ -1,0 +1,47 @@
+meta {
+  name: Roteiro de carrossel preserva os pontos fornecidos
+  type: http
+  seq: 25
+}
+
+post {
+  url: {{baseUrl}}/mcp
+  body: text
+  auth: none
+}
+
+headers {
+  Accept: application/json, text/event-stream
+  Content-Type: application/json
+}
+
+body:text {
+  {
+    "jsonrpc": "2.0",
+    "id": 25,
+    "method": "tools/call",
+    "params": {
+      "name": "plan_carousel",
+      "arguments": {
+        "topic": "Minha primeira tiragem",
+        "points": [
+          {
+            "title": "Ajuste da pressão",
+            "body": "Comparei duas provas sobre o mesmo papel."
+          }
+        ],
+        "closing": "Qual papel você usaria?"
+      }
+    }
+  }
+}
+
+tests {
+  test("Roteiro de carrossel preserva os pontos fornecidos", function () {
+    expect(res.getStatus()).to.equal(200);
+    const data = res.body.result.structuredContent;
+    expect(data.slides.map(slide => slide.role)).to.deep.equal(['capa', 'conteúdo', 'fechamento']);
+    expect(data.slides[1].body).to.equal('Comparei duas provas sobre o mesmo papel.');
+    expect(data.slides[2].title).to.equal('Qual papel você usaria?');
+  });
+}

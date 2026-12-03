@@ -44,7 +44,7 @@
 }
 .ws-kind, .ws-index { color: var(--muted); font-size: .85rem; font-weight: 600; }
 .ws-kind { display: inline-flex; align-items: center; gap: .45rem; color: var(--blue); }
-.ws-top h2 { margin: .18rem 0 0; font: 400 clamp(2.1rem, 6vw, 3rem)/1.1 var(--serif); }
+.ws-top h2 { margin: .18rem 0 0; font: 650 clamp(1.45rem, 4vw, 1.85rem)/1.15 var(--sans); }
 .ws-close { align-self: start; width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid var(--line); background: transparent; }
 .ws-intro { margin: .75rem 0 1.15rem; color: var(--muted); }
 .ws-steps { display: flex; align-items: center; margin-bottom: 1.35rem; }
@@ -59,7 +59,7 @@
 .ws-connector { position: relative; flex: 1; height: 2px; margin-inline: .35rem; background: var(--line); }
 .ws-connector > span { position: absolute; inset: 0 auto 0 0; background: var(--blue); }
 .ws-field { display: grid; gap: .55rem; }
-.ws-field label { font: 400 clamp(1.6rem, 4.5vw, 2rem)/1.12 var(--serif); }
+.ws-field label { font: 600 clamp(1.16rem, 3vw, 1.45rem)/1.25 var(--sans); }
 .ws-field textarea { width: 100%; resize: vertical; min-height: 6rem; padding: .8rem .9rem; border: 1px solid #979dab; border-radius: .45rem; background: white; color: var(--ink); font: 1rem/1.5 var(--sans); }
 .ws-navigation { margin: 1rem 0; }
 .ws-back, .ws-next { min-height: 2.75rem; border: 0; border-radius: .45rem; padding: .55rem .85rem; }

@@ -10,6 +10,10 @@ test('os controles de escrita e os diálogos atendem às verificações de acess
     const issues = violations.map(issue => [issue.id, issue.nodes.map(node => node.target)]);
     expect(issues, screen).toEqual([]);
   }
+  await check('Estúdio de imagens');
+  await page.locator('[data-format="carrossel"]').click();
+  await check('Estúdio de carrosséis');
+  await page.locator('[data-format="texto"]').click();
   await expect(page.locator('#workshop-open')).toBeVisible();
   await check('Oficina e editor');
   await page.keyboard.press('Tab');

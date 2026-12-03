@@ -1,0 +1,41 @@
+meta {
+  name: Briefing para a abertura de um site
+  type: http
+  seq: 24
+}
+
+post {
+  url: {{baseUrl}}/mcp
+  body: text
+  auth: none
+}
+
+headers {
+  Accept: application/json, text/event-stream
+  Content-Type: application/json
+}
+
+body:text {
+  {
+    "jsonrpc": "2.0",
+    "id": 24,
+    "method": "tools/call",
+    "params": {
+      "name": "prepare_image_brief",
+      "arguments": {
+        "topic": "Catálogo de gravura",
+        "placement": "site"
+      }
+    }
+  }
+}
+
+tests {
+  test("Briefing para a abertura de um site", function () {
+    expect(res.getStatus()).to.equal(200);
+    const data = res.body.result.structuredContent;
+    expect(data.aspectRatio).to.equal('16:9');
+    expect(data.prompt).to.include('celular');
+    expect(data.checks).to.have.lengthOf(3);
+  });
+}

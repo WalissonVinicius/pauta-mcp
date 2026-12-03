@@ -7,6 +7,7 @@ const answer = page => dialog(page).getByRole('textbox');
 test('a oficina preserva as anotações por roteiro e copia os fatos revisados para a IA', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('./');
+  await page.locator('[data-format="texto"]').click();
   await page.locator('#post-text').fill('Meu rascunho independente.');
   await launch(page);
   await expect(answer(page)).toHaveAccessibleName('O que você queria resolver e para quem?');
@@ -60,6 +61,7 @@ test('a pessoa pode pular perguntas e copiar manualmente quando o navegador bloq
     configurable: true, value: { writeText: async () => { throw new Error('Clipboard unavailable'); } }
   }));
   await page.goto('./');
+  await page.locator('[data-format="texto"]').click();
   await launch(page);
   await dialog(page).getByRole('button', { name: /^Etapa 3/ }).click();
   const copy = dialog(page).getByRole('button', { name: 'Copiar roteiro para minha IA' });

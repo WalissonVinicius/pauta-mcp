@@ -1,0 +1,40 @@
+meta {
+  name: Descobrir ideias para um post com imagem
+  type: http
+  seq: 27
+}
+
+post {
+  url: {{baseUrl}}/mcp
+  body: text
+  auth: none
+}
+
+headers {
+  Accept: application/json, text/event-stream
+  Content-Type: application/json
+}
+
+body:text {
+  {
+    "jsonrpc": "2.0",
+    "id": 27,
+    "method": "tools/call",
+    "params": {
+      "name": "find_post_prompts",
+      "arguments": {
+        "group": "Carreira",
+        "format": "imagem"
+      }
+    }
+  }
+}
+
+tests {
+  test("Descobrir ideias para um post com imagem", function () {
+    expect(res.getStatus()).to.equal(200);
+    const data = res.body.result.structuredContent;
+    expect(data.total).to.be.greaterThan(0);
+    expect(data.templates.every(item => item.group === 'Carreira' && item.formats.includes('imagem'))).to.equal(true);
+  });
+}

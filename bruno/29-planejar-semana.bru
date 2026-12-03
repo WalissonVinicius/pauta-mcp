@@ -1,0 +1,41 @@
+meta {
+  name: Planejar três pautas com a IA para começar do zero
+  type: http
+  seq: 29
+}
+
+post {
+  url: {{baseUrl}}/mcp
+  body: text
+  auth: none
+}
+
+headers {
+  Accept: application/json, text/event-stream
+  Content-Type: application/json
+}
+
+body:text {
+  {
+    "jsonrpc": "2.0",
+    "id": 29,
+    "method": "tools/call",
+    "params": {
+      "name": "find_post_prompts",
+      "arguments": {
+        "id": "pauta-semanal",
+        "notes": "Meu público é de iniciantes."
+      }
+    }
+  }
+}
+
+tests {
+  test("Planejar três pautas com a IA para começar do zero", function () {
+    expect(res.getStatus()).to.equal(200);
+    const data = res.body.result.structuredContent;
+    expect(data.format).to.equal('texto');
+    expect(data.prompt).to.include('três pautas diferentes');
+    expect(data.prompt).to.include('Meu público é de iniciantes.');
+  });
+}

@@ -1,4 +1,6 @@
-# Hero Highlight
+# Hero Highlight e Focus Cards
+
+A seleção de fotografias usa o componente `Card` do [Focus Cards da Aceternity UI](https://ui.aceternity.com/components/focus-cards) dentro de botões nativos. A seleção e os rótulos permanecem visíveis no toque e pelo teclado. O [registro oficial](https://ui.aceternity.com/registry/focus-cards.json) tem SHA-256 `545e481dfd448b33508770ab661878382f45636cb1e0fe77e623d408bc35ebec`.
 
 O guia usa a parte `Highlight` do componente gratuito [Hero Highlight da Aceternity UI](https://ui.aceternity.com/components/hero-highlight). O Pauta define a aparência e respeita a preferência de movimento reduzido.
 

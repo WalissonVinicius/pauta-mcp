@@ -3,6 +3,7 @@ import { test, expect } from '@playwright/test';
 test('a revisão exige rascunho e só copia texto e pedido quando a pessoa confirmar', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('./');
+  await page.locator('[data-format="texto"]').click();
   await page.locator('#revision-toggle').click();
   const copy = page.locator('#copy-revision');
   await expect(copy).toBeDisabled();
@@ -38,6 +39,7 @@ test('é possível pedir uma versão mais curta quando o rascunho já excede o l
     configurable: true, value: { writeText: async () => { throw new Error('Uso da área de transferência bloqueado'); } },
   }));
   await page.goto('./');
+  await page.locator('[data-format="texto"]').click();
   const draft = 'Uma ideia. '.repeat(301);
   await page.locator('#post-text').fill(draft);
   await expect(page.locator('#copy')).toBeDisabled();

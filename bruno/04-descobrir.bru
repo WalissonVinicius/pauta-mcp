@@ -1,5 +1,5 @@
 meta {
-  name: Cliente descobre as duas ferramentas editoriais
+  name: Cliente descobre as ferramentas editoriais e visuais
   type: http
   seq: 4
 }
@@ -24,10 +24,10 @@ body:text {
 }
 
 tests {
-  test("Cliente descobre as duas ferramentas editoriais", function () {
+  test("Cliente descobre as ferramentas editoriais e visuais", function () {
     expect(res.getStatus()).to.equal(200);
     const tools = res.body.result.tools;
-    expect(tools.map(t => t.name)).to.deep.equal(['start_post', 'prepare_review']);
+    expect(tools.map(t => t.name)).to.deep.equal(['start_post', 'prepare_review', 'prepare_image_brief', 'plan_carousel', 'find_post_prompts']);
     expect(tools.every(t => t.annotations.readOnlyHint)).to.equal(true);
     expect(tools[1].inputSchema.required).to.deep.equal(['text']);
   });

@@ -1,0 +1,42 @@
+meta {
+  name: Briefing de imagem para o feed
+  type: http
+  seq: 23
+}
+
+post {
+  url: {{baseUrl}}/mcp
+  body: text
+  auth: none
+}
+
+headers {
+  Accept: application/json, text/event-stream
+  Content-Type: application/json
+}
+
+body:text {
+  {
+    "jsonrpc": "2.0",
+    "id": 23,
+    "method": "tools/call",
+    "params": {
+      "name": "prepare_image_brief",
+      "arguments": {
+        "topic": "Bancada de gravura",
+        "placement": "post",
+        "direction": "Luz da janela, papel azul."
+      }
+    }
+  }
+}
+
+tests {
+  test("Briefing de imagem para o feed", function () {
+    expect(res.getStatus()).to.equal(200);
+    const data = res.body.result.structuredContent;
+    expect(data.aspectRatio).to.equal('4:5');
+    expect(data.prompt).to.include('Luz da janela, papel azul.');
+    expect(JSON.parse(res.body.result.content[0].text)).to.deep.equal(data);
+  });
+}
