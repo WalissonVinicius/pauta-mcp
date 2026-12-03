@@ -1,0 +1,38 @@
+meta {
+  name: Roteiro desconhecido recebe opções válidas
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/mcp
+  body: text
+  auth: none
+}
+
+headers {
+  Accept: application/json, text/event-stream
+  Content-Type: application/json
+}
+
+body:text {
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+      "name": "start_post",
+      "arguments": {
+        "kind": "desconhecido"
+      }
+    }
+  }
+}
+
+tests {
+  test("Roteiro desconhecido recebe opções válidas", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.body.result.isError).to.equal(true);
+    expect(res.body.result.content[0].text).to.include('projeto');
+  });
+}

@@ -1,0 +1,34 @@
+meta {
+  name: Rejeita texto que excede 3.000 caracteres
+  type: http
+  seq: 22
+}
+
+post {
+  url: {{baseUrl}}/mcp
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json, text/event-stream
+  Content-Type: application/json
+}
+
+body:json {
+  {}
+}
+
+script:pre-request {
+  req.setBody({jsonrpc: '2.0', id: 22, method: 'tools/call', params: {
+    name: 'prepare_review', arguments: {text: 'á'.repeat(3001)}
+  }});
+}
+
+tests {
+  test("A pessoa recebe instrução para reduzir o texto", function () {
+    expect(res.status).to.equal(200);
+    expect(res.body.result.isError).to.equal(true);
+    expect(res.body.result.content[0].text).to.include('3.000');
+  });
+}

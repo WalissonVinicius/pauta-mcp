@@ -1,0 +1,30 @@
+meta {
+  name: Notificação de inicialização recebe 202 sem conteúdo
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/mcp
+  body: text
+  auth: none
+}
+
+headers {
+  Accept: application/json, text/event-stream
+  Content-Type: application/json
+}
+
+body:text {
+  {
+    "jsonrpc": "2.0",
+    "method": "notifications/initialized"
+  }
+}
+
+tests {
+  test("Notificação de inicialização recebe 202 sem conteúdo", function () {
+    expect(res.getStatus()).to.equal(202);
+    expect(res.body || '').to.equal('');
+  });
+}

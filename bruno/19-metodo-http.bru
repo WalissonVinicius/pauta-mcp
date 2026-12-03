@@ -1,0 +1,18 @@
+meta {
+  name: Endpoint sem streaming recusa GET
+  type: http
+  seq: 19
+}
+
+get {
+  url: {{baseUrl}}/mcp
+  body: none
+  auth: none
+}
+
+tests {
+  test("Endpoint sem streaming recusa GET", function () {
+    expect(res.getStatus()).to.equal(405);
+    expect(res.getHeader('allow')).to.include('POST');
+  });
+}

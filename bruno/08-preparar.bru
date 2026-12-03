@@ -1,0 +1,39 @@
+meta {
+  name: Revisão preserva acentos emoji e quebra de linha
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/mcp
+  body: text
+  auth: none
+}
+
+headers {
+  Accept: application/json, text/event-stream
+  Content-Type: application/json
+}
+
+body:text {
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+      "name": "prepare_review",
+      "arguments": {
+        "text": "Minha revisão tem ação, café e 📝.\nSegunda linha."
+      }
+    }
+  }
+}
+
+tests {
+  test("Revisão preserva acentos emoji e quebra de linha", function () {
+    expect(res.getStatus()).to.equal(200);
+    const expectedFragment = 'eyJ0ZXh0IjoiTWluaGEgcmV2aXPDo28gdGVtIGHDp8OjbywgY2Fmw6kgZSDwn5OdLlxuU2VndW5kYSBsaW5oYS4ifQ';
+    expect(res.body.result.content[0].text).to.equal(bru.getEnvVar('reviewUrl') + '#p=' + expectedFragment);
+    expect(res.getHeader('cache-control')).to.include('no-store');
+  });
+}

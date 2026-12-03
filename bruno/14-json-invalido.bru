@@ -1,0 +1,27 @@
+meta {
+  name: JSON incompleto retorna erro de leitura
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{baseUrl}}/mcp
+  body: file
+  auth: none
+}
+
+headers {
+  Accept: application/json, text/event-stream
+  Content-Type: application/json
+}
+
+body:file {
+  file: @file(fixtures/incomplete.txt) @contentType(application/json)
+}
+
+tests {
+  test("JSON incompleto retorna erro de leitura", function () {
+    expect(res.getStatus()).to.equal(400);
+    expect(res.body.error.code).to.equal(-32700);
+  });
+}

@@ -1,0 +1,28 @@
+meta {
+  name: API não disponibiliza publicação de posts
+  type: http
+  seq: 20
+}
+
+post {
+  url: {{baseUrl}}/publish
+  body: text
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:text {
+  {
+    "text": "Exemplo fictício."
+  }
+}
+
+tests {
+  test("API não disponibiliza publicação de posts", function () {
+    expect(res.getStatus()).to.equal(404);
+    expect(res.body.code).to.equal('not_found');
+  });
+}

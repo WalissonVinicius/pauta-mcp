@@ -1,0 +1,31 @@
+meta {
+  name: Origem de navegador desconhecida recebe 403
+  type: http
+  seq: 17
+}
+
+post {
+  url: {{baseUrl}}/mcp
+  body: text
+  auth: none
+}
+
+headers {
+  Accept: application/json, text/event-stream
+  Content-Type: application/json
+  Origin: https://unknown.example
+}
+
+body:text {
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/list"
+  }
+}
+
+tests {
+  test("Origem de navegador desconhecida recebe 403", function () {
+    expect(res.getStatus()).to.equal(403);
+  });
+}

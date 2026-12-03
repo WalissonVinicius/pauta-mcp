@@ -1,0 +1,30 @@
+meta {
+  name: Transporte exige o tipo JSON
+  type: http
+  seq: 18
+}
+
+post {
+  url: {{baseUrl}}/mcp
+  body: text
+  auth: none
+}
+
+headers {
+  Accept: application/json, text/event-stream
+  Content-Type: text/plain
+}
+
+body:text {
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "ping"
+  }
+}
+
+tests {
+  test("Transporte exige o tipo JSON", function () {
+    expect(res.getStatus()).to.equal(415);
+  });
+}

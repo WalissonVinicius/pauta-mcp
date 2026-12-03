@@ -1,0 +1,42 @@
+meta {
+  name: Cliente negocia a versão e as capacidades MCP
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/mcp
+  body: text
+  auth: none
+}
+
+headers {
+  Accept: application/json, text/event-stream
+  Content-Type: application/json
+}
+
+body:text {
+  {
+    "jsonrpc": "2.0",
+    "id": "bruno-init",
+    "method": "initialize",
+    "params": {
+      "protocolVersion": "2025-11-25",
+      "capabilities": {},
+      "clientInfo": {
+        "name": "bruno",
+        "version": "1"
+      }
+    }
+  }
+}
+
+tests {
+  test("Cliente negocia a versão e as capacidades MCP", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.body.id).to.equal('bruno-init');
+    expect(res.body.result.protocolVersion).to.equal('2025-11-25');
+    expect(res.body.result.capabilities).to.deep.equal({tools: {}});
+    expect(res.body.result.serverInfo.name).to.equal('pauta-mcp');
+  });
+}

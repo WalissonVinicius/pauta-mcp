@@ -1,0 +1,31 @@
+meta {
+  name: Versão de transporte desconhecida recebe 400
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{baseUrl}}/mcp
+  body: text
+  auth: none
+}
+
+headers {
+  Accept: application/json, text/event-stream
+  Content-Type: application/json
+  MCP-Protocol-Version: 2099-01-01
+}
+
+body:text {
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "ping"
+  }
+}
+
+tests {
+  test("Versão de transporte desconhecida recebe 400", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+}

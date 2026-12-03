@@ -1,0 +1,37 @@
+meta {
+  name: Agente recebe erro para ferramenta de publicação
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/mcp
+  body: text
+  auth: none
+}
+
+headers {
+  Accept: application/json, text/event-stream
+  Content-Type: application/json
+}
+
+body:text {
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+      "name": "publish",
+      "arguments": {
+        "text": "Um teste."
+      }
+    }
+  }
+}
+
+tests {
+  test("Agente recebe erro para ferramenta de publicação", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.body.error.code).to.equal(-32602);
+  });
+}

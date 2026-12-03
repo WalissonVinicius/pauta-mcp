@@ -1,0 +1,24 @@
+{
+  "name": "pauta-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Roteiros de escrita em português para a sua IA e um editor de posts para o LinkedIn.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "pauta-mcp": "bin/pauta-mcp.js" },
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node bin/pauta-mcp.js",
+    "api": "node server/local.mjs",
+    "web": "node scripts/preview.mjs",
+    "test": "node --test test/*.test.js server/*.test.mjs",
+    "test:bruno": "node scripts/bruno.mjs",
+    "test:browser": "playwright test",
+    "check": "npm test && npm run test:bruno && npm run test:browser"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@playwright/test": "1.65.2",
+    "@usebruno/cli": "4.4.0"
+  }
+}
