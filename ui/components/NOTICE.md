@@ -1,8 +1,8 @@
 # Créditos dos componentes do editor
 
 - A entrada usa [Stack](https://github.com/DavidHDev/react-bits/tree/1eeb6f105c68b964289d85dabbe84a1d551f3797/src/content/Components/Stack) e [Glare Hover](https://github.com/DavidHDev/react-bits/tree/1eeb6f105c68b964289d85dabbe84a1d551f3797/src/content/Animations/GlareHover) do React Bits. A pilha usa as fotos do Pauta e os dois efeitos respeitam o controle de animação.
-- [Terminal](https://github.com/magicuidesign/magicui/blob/2ef6969696aa8ddea19dbaf9a77536285e318694/apps/www/registry/magicui/terminal.tsx), [Magic Card](https://github.com/magicuidesign/magicui/blob/2ef6969696aa8ddea19dbaf9a77536285e318694/apps/www/registry/magicui/magic-card.tsx) e [Blur Fade](https://github.com/magicuidesign/magicui/blob/2ef6969696aa8ddea19dbaf9a77536285e318694/apps/www/registry/magicui/blur-fade.tsx) vêm do repositório da Magic UI. O Pauta adapta classes e cores e respeita a pausa das animações na abertura.
-- O [Bento Grid da Aceternity UI](aceternity/NOTICE.md) define a grade e a estrutura dos cartões.
+- [Blur Fade](https://github.com/magicuidesign/magicui/blob/2ef6969696aa8ddea19dbaf9a77536285e318694/apps/www/registry/magicui/blur-fade.tsx) anima a entrada do painel e respeita a pausa da abertura.
+- A estrutura e os estilos dos principais componentes da home vêm da [Hyze Cloud](../features/trails/HYZE.md).
 
 O botão **Guia do agente** adapta o [Interactive Hover Button da Magic UI](https://github.com/magicuidesign/magicui/blob/2ef6969696aa8ddea19dbaf9a77536285e318694/apps/www/registry/magicui/interactive-hover-button.tsx). O preenchimento nasce do ponto ao passar o ponteiro ou focar pelo teclado. A legenda duplicada fica fora da árvore de acessibilidade e o efeito respeita movimento reduzido. [Licença MIT](licenses/magic-ui.txt)
 

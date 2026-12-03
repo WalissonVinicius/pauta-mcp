@@ -25,7 +25,7 @@ A aba **Modelos de post** traz 27 modelos em cinco categorias. Busque por notíc
 
 As imagens de exemplo foram geradas para este projeto. A pessoa escolhe os fatos, revisa a peça e publica na própria conta. O roteiro semanal pode ser reutilizado na sua IA. [Guia de criação visual](skills/pauta/references/guia-visual.md)
 
-![Abertura do Pauta e primeira etapa da demonstração, com uma conversa de exemplo](docs/editor.png)
+![Abertura do Pauta e janela de demonstração com os componentes adaptados da Hyze](docs/editor.png)
 
 ## Publicar no LinkedIn
 
@@ -136,4 +136,4 @@ Rode `npm run build` e sirva `dist/` por HTTPS. Na Vercel, importe o repositóri
 
 Para ter um conector próprio, publique a função `pauta-api` em um projeto Supabase e configure `PAUTA_REVIEW_URL` com a URL do seu editor. A função processa as ferramentas em memória. O endereço do conector exibido no frontend fica em [web/config.js](web/config.js).
 
-Contribuições com exemplos de uso, melhorias nos roteiros e correções são bem-vindas. Use histórias fictícias ou exemplos que você tenha permissão para compartilhar. [Licença do projeto](LICENSE)
+Contribuições com exemplos de uso, melhorias nos roteiros e correções são bem-vindas. Use histórias fictícias ou exemplos que você tenha permissão para compartilhar. [Licença do código original do Pauta](LICENSE) · [Origem da arte e dos componentes da Hyze](ui/features/trails/HYZE.md)

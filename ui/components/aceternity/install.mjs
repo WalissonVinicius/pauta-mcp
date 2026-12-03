@@ -4,7 +4,6 @@ import { readFile, writeFile } from 'node:fs/promises';
 const components = [
   ['hero-highlight', 'upstream.tsx', '22ba0ea6a206dfef79d266c296eac3d542df6cbfa1378a977d4986b00f575616'],
   ['focus-cards', 'focus-cards.tsx', '545e481dfd448b33508770ab661878382f45636cb1e0fe77e623d408bc35ebec'],
-  ['bento-grid', 'bento-grid.tsx', 'a3cdb12c2f3183385859da768cd5a66a4024dd017230fb278b8f2d2acf85c730'],
   ['background-beams', 'background-beams.tsx', 'a6cb4847ec4af2602d523b34eb1d3fd991f1b47b803635b114fc8313199f3682'],
 ];
 const upstreamHelper = 'import { cn } from "@/lib/utils";';

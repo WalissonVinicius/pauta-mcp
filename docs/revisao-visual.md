@@ -1,5 +1,11 @@
 # Revisão visual do estúdio
 
+## Componentes da Hyze na home
+
+Com a autorização informada pelo responsável pelo projeto, a home passou a usar a arte de abertura publicada pela Hyze e trechos dos seus estilos de navegação, botões, janela, cartões, FAQ, avisos, chamada final e rodapé. O REA registrou a estrutura renderizada, e o React do Pauta liga essa estrutura aos editores e às rotas do site. [Origem dos arquivos e componentes](../ui/features/trails/HYZE.md)
+
+As verificações de layout cobriram de 320 a 1440 px. O menu flutuante foi verificado com Escape e axe em 320, 390, 768 e 1440 px. Os testes de navegador também cobrem a cópia e a dispensa do aviso, a escolha de formato e o acesso ao editor.
+
 ## Exemplo em três etapas
 
 A demonstração pública da Hyze orientou a sequência que acompanha um mesmo trabalho. No Pauta, a etapa Ideia mostra uma conversa de exemplo e copia o roteiro real. Rascunho alterna entre texto, imagem e carrossel e abre o editor escolhido. Publicação mostra como anexar os arquivos e leva ao guia. O fundo azul-violeta e a fotografia original de folhas dão à abertura uma composição própria. [Hyze](https://hyzecloud.com/pt-br#como) · [Sistema visual](../DESIGN.md)

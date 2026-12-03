@@ -1,8 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import * as ToggleGroup from '@radix-ui/react-toggle-group';
 import { useReducedMotion } from 'motion/react';
-import { ArrowDown, ArrowRight, ArrowUpRight, Bot, ChevronDown, CirclePause, FileText, Images, Image as ImageIcon, Play, Send } from 'lucide-react';
-import { BentoGrid, BentoGridItem } from '../../components/aceternity/bento-grid.tsx';
+import { ArrowDown, ArrowRight, ArrowUpRight, Bot, CirclePause, FileText, Images, Image as ImageIcon, LockKeyhole, Play, Send } from 'lucide-react';
 import { BlurFade } from '../../components/BlurFade.tsx';
 import Stack from '../../components/Stack.jsx';
 import GlareHover from '../../components/GlareHover.jsx';
@@ -11,6 +10,8 @@ import { CopyButton } from '../../components/CopyButton.jsx';
 import camera from '../../assets/studio-cover.webp';
 import architecture from '../../assets/studio-architecture-thumb.webp';
 import print from '../../assets/studio-print-thumb.webp';
+import brand from '../../../web/assets/mark.svg';
+import './hyze-components.css';
 import './trails.css';
 
 const PromptBrowser = lazy(() => import('../prompts/PromptBrowser.jsx'));
@@ -113,32 +114,30 @@ export default function Trails({ chooseFormat, copy, paused, toggleMotion }) {
   const current = formats.find(format => format.id === preview);
 
   return <>
-    <section className="launch" aria-labelledby="studio-title">
-      <div className="launch-field">
+    <section className="hero lc-hero pauta-hero" aria-labelledby="studio-title">
+      <div className="hero__art" aria-hidden="true">
         <PaperSurface cover speed={animated ? .22 : 0} />
         {animated && <Suspense fallback={null}><div className="home-beams" aria-hidden="true"><BackgroundBeams /></div></Suspense>}
       </div>
-      <div className="launch-inner wrap">
-        <div className="launch-copy">
-          <h1 id="studio-title">Faça seu primeiro<br className="wide-break" /> post no LinkedIn.</h1>
-          <p>Encontre um assunto com a sua IA. Prepare texto, imagem ou carrossel e publique pela sua conta.</p>
-          <div className="launch-actions">
-            <a className="primary" href="?prompts=1#trilhas" onClick={event => follow(event, 'ia')}>
-              Usar na minha IA<ArrowRight aria-hidden="true" />
-            </a>
-            <a className="secondary" href="#trilhas" onClick={event => follow(event, 'site')}>
-              Criar no site<ArrowDown aria-hidden="true" />
-            </a>
-          </div>
+      <div className="wrap hero__in">
+        <h1 id="studio-title" className="h1">Crie para o LinkedIn.<br />{' '}<span className="shine">Do texto ao carrossel.</span></h1>
+        <p className="sub">Use os prompts na sua IA ou prepare o post direto no Pauta. Publique pela sua conta quando estiver pronto.</p>
+        <div className="ctas">
+          <a className="btn btn--ink" href="?prompts=1#trilhas" onClick={event => follow(event, 'ia')}>
+            Usar na minha IA<ArrowRight aria-hidden="true" />
+          </a>
+          <a className="btn btn--text" href="#trilhas" onClick={event => follow(event, 'site')}>
+            Criar no site<ArrowDown aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>
 
-    <section id="demonstracao" className="demo-section wrap" aria-labelledby="demo-title">
-      <header className="demo-header">
+    <section id="demonstracao" className="wrap lc-sec lc-how demo-section" aria-labelledby="demo-title">
+      <header className="lc-head demo-header">
         <div>
-          <h2 id="demo-title">Da ideia à publicação</h2>
-          <p>Veja como um primeiro portfólio vira um post.</p>
+          <h2 id="demo-title" className="h2">Da ideia à publicação</h2>
+          <p className="lc-how__sub">Veja como um primeiro portfólio vira um post.</p>
         </div>
         {!reduced && <button type="button" className="quiet motion-control" onClick={toggleMotion}>
           {paused ? <Play aria-hidden="true" /> : <CirclePause aria-hidden="true" />}
@@ -146,88 +145,108 @@ export default function Trails({ chooseFormat, copy, paused, toggleMotion }) {
         </button>}
       </header>
       <BlurFade initial={animated ? undefined : false} duration={animated ? .4 : 0} offset={8} blur="3px">
-        <div className="home-showcase">
-          <ToggleGroup.Root type="single" className="format-switch step-tabs" value={step} aria-label="Etapas de uma publicação"
-            onValueChange={next => { if (next) setStep(next); }}>
-            {steps.map(({ id, label, note }, index) => <ToggleGroup.Item key={id} value={id}
-              aria-label={label} aria-controls="demo-stage">
-              <span className="step-index" aria-hidden="true">0{index + 1}</span>
-              <span>{label}<small>{note}</small></span>
-            </ToggleGroup.Item>)}
-          </ToggleGroup.Root>
-          <div id="demo-stage" className="demo-stage">
-            {step === 'ideia' && <div className="demo-idea">
-              <div className="demo-chat">
-                <p>Acabei de montar meu primeiro portfólio. Sobre o que eu poderia postar?</p>
-                <article>
-                  <Bot aria-hidden="true" />
-                  <div>
-                    <h3>Conte o que mudou no seu jeito de apresentar o trabalho.</h3>
-                    <p>Mostre como você escolheu os projetos e o que aprendeu com a primeira pessoa que viu a página.</p>
+        <div className="tw">
+          <div className="tw__card">
+            <div className="tw__stage">
+              <div className="tw__win home-showcase">
+                <div className="tw__bar" aria-hidden="true">
+                  <span className="tw__dots"><i /><i /><i /></span>
+                  <span className="tw__url"><LockKeyhole />pauta.walisson.dev</span>
+                  <span className="tw__sp" />
+                </div>
+                <div className="tw__top"><img src={brand} width="20" height="20" alt="" /><span className="tw__sl" aria-hidden="true">/</span><span className="tw__pg">Meu primeiro portfólio</span></div>
+                <div className="tw__app">
+                  <ToggleGroup.Root type="single" className="tw__side step-tabs" value={step} aria-label="Etapas de uma publicação"
+                    onValueChange={next => { if (next) setStep(next); }}>
+                    {steps.map(({ id, label, note }, index) => <ToggleGroup.Item key={id} value={id} className={'tw__nav' + (step === id ? ' is-on' : '')}
+                      aria-label={label} aria-controls="demo-stage">
+                      <span className="step-index" aria-hidden="true">0{index + 1}</span>
+                      <span>{label}<small>{note}</small></span>
+                    </ToggleGroup.Item>)}
+                  </ToggleGroup.Root>
+                  <div id="demo-stage" className="tw__main demo-stage">
+                    {step === 'ideia' && <div className="demo-idea">
+                      <div className="demo-chat">
+                        <p>Acabei de montar meu primeiro portfólio. Sobre o que eu poderia postar?</p>
+                        <article>
+                          <Bot aria-hidden="true" />
+                          <div>
+                            <h3>Conte o que mudou no seu jeito de apresentar o trabalho.</h3>
+                            <p>Mostre como você escolheu os projetos e o que aprendeu com a primeira pessoa que viu a página.</p>
+                          </div>
+                        </article>
+                      </div>
+                      <div className="gallery-next">
+                        <h3>Peça ideias à sua IA</h3>
+                        <p>Copie o roteiro para receber ideias sobre o seu trabalho.</p>
+                        <CopyButton className="primary" label="Copiar roteiro" onCopy={copyPrompt} />
+                      </div>
+                    </div>}
+                    {step === 'rascunho' && <div className="gallery-body">
+                      <ToggleGroup.Root type="single" className="format-switch gallery-tabs" value={preview} aria-label="Formato de exemplo"
+                        onValueChange={next => { if (next) setPreview(next); }}>
+                        {formats.map(({ id, label, icon: Icon }) => <ToggleGroup.Item key={id} value={id} aria-controls="home-preview">
+                          <Icon aria-hidden="true" />{label}
+                        </ToggleGroup.Item>)}
+                      </ToggleGroup.Root>
+                      <div id="home-preview" className="gallery-preview" data-preview={preview}>
+                        <GalleryPreview preview={preview} animated={animated} />
+                      </div>
+                      <div className="gallery-next">
+                        <h3>{current.title}</h3>
+                        <p>{current.detail}</p>
+                        <a className="secondary" href={'?formato=' + preview} onClick={event => chooseFormat(event, preview)}>
+                          Abrir editor<ArrowRight aria-hidden="true" />
+                        </a>
+                      </div>
+                    </div>}
+                    {step === 'publicar' && <div className="demo-publish">
+                      <ul className="export-guide">
+                        {exportGuide.map(({ label, detail, icon: Icon }) => <li key={label}>
+                          <Icon aria-hidden="true" />
+                          <div><strong>{label}</strong><p>{detail}</p></div>
+                        </li>)}
+                      </ul>
+                      <div className="gallery-next">
+                        <Send aria-hidden="true" />
+                        <h3>Publique pela sua conta</h3>
+                        <p>Confira a legenda e o arquivo antes de publicar.</p>
+                        <a className="secondary" href="#publicar">Ver instruções<ArrowDown aria-hidden="true" /></a>
+                      </div>
+                    </div>}
                   </div>
-                </article>
+                </div>
               </div>
-              <div className="gallery-next">
-                <h3>Peça ideias à sua IA</h3>
-                <p>Copie o roteiro para receber ideias sobre o seu trabalho.</p>
-                <CopyButton className="primary" label="Copiar roteiro" onCopy={copyPrompt} />
-              </div>
-            </div>}
-            {step === 'rascunho' && <div className="gallery-body">
-              <ToggleGroup.Root type="single" className="format-switch gallery-tabs" value={preview} aria-label="Formato de exemplo"
-                onValueChange={next => { if (next) setPreview(next); }}>
-                {formats.map(({ id, label, icon: Icon }) => <ToggleGroup.Item key={id} value={id} aria-controls="home-preview">
-                  <Icon aria-hidden="true" />{label}
-                </ToggleGroup.Item>)}
-              </ToggleGroup.Root>
-              <div id="home-preview" className="gallery-preview" data-preview={preview}>
-                <GalleryPreview preview={preview} animated={animated} />
-              </div>
-              <div className="gallery-next">
-                <h3>{current.title}</h3>
-                <p>{current.detail}</p>
-                <a className="secondary" href={'?formato=' + preview} onClick={event => chooseFormat(event, preview)}>
-                  Abrir editor<ArrowRight aria-hidden="true" />
-                </a>
-              </div>
-            </div>}
-            {step === 'publicar' && <div className="demo-publish">
-              <ul className="export-guide">
-                {exportGuide.map(({ label, detail, icon: Icon }) => <li key={label}>
-                  <Icon aria-hidden="true" />
-                  <div><strong>{label}</strong><p>{detail}</p></div>
-                </li>)}
-              </ul>
-              <div className="gallery-next">
-                <Send aria-hidden="true" />
-                <h3>Publique pela sua conta</h3>
-                <p>Confira a legenda e o arquivo antes de publicar.</p>
-                <a className="secondary" href="#publicar">Ver instruções<ArrowDown aria-hidden="true" /></a>
-              </div>
-            </div>}
+            </div>
           </div>
         </div>
       </BlurFade>
     </section>
 
-    <section id="trilhas" className="trail-section" tabIndex={-1} aria-labelledby="trails-title">
-      <div className="wrap trail-inner">
-        <header className="trail-header">
-          <h2 id="trails-title">Escolha como começar</h2>
+    <section id="trilhas" className="wrap lc-sec trail-section" tabIndex={-1} aria-labelledby="trails-title">
+        <header className="lc-head trail-header">
+          <h2 id="trails-title" className="h2">Escolha como começar</h2>
           <ToggleGroup.Root className="format-switch trail-tabs" type="single" value={mode} aria-label="Como você quer criar?"
             onValueChange={next => { if (next) select(next); }}>
             <ToggleGroup.Item value="site">Criar no site</ToggleGroup.Item>
             <ToggleGroup.Item value="ia">Prompts para minha IA</ToggleGroup.Item>
           </ToggleGroup.Root>
         </header>
-        {mode === 'site' ? <BentoGrid className="trail-formats">
-          {formats.map(({ id, title, detail, icon: Icon }) => <BentoGridItem key={id} className={'trail-card ' + id}
-            header={id === 'imagem' ? <img className="trail-card-image" src={camera} alt="" loading="lazy" /> :
-              id === 'carrossel' ? <div className="trail-card-pages" aria-hidden="true"><Stack cards={pages} disableDrag reducedMotion={!animated} /></div> : null}
-            title={<a href={'?formato=' + id} data-format={id} onClick={event => chooseFormat(event, id)}>
-              <Icon aria-hidden="true" />{title}<ArrowRight aria-hidden="true" />
-            </a>} description={detail} />)}
-        </BentoGrid> : <div className="home-prompt-panel">
+        {mode === 'site' ? <div className="kinds lc-kinds trail-formats">
+          {formats.map(({ id, title, detail, icon: Icon }) => <article key={id} className={'kind kind--tall trail-card ' + id}>
+            <div className="kind__art" aria-hidden="true">
+              {id === 'imagem' && <img className="trail-card-image" src={camera} alt="" loading="lazy" />}
+              {id === 'carrossel' && <div className="trail-card-pages"><Stack cards={pages} disableDrag reducedMotion={!animated} /></div>}
+              {id === 'texto' && <div className="trail-text-sample"><strong>Meu primeiro portfólio</strong><span>Escolhi cinco fotos e mostrei a página a dois colegas.</span></div>}
+            </div>
+            <div className="kind__txt">
+              <div className="kind__head"><h3><a className="kind__lk" href={'?formato=' + id} data-format={id} onClick={event => chooseFormat(event, id)}>
+                <Icon aria-hidden="true" />{title}<ArrowRight aria-hidden="true" />
+              </a></h3></div>
+              <p>{detail}</p>
+            </div>
+          </article>)}
+        </div> : <div className="home-prompt-panel">
           <aside className="trail-prompt-copy">
             <Bot aria-hidden="true" />
             <h3>Leve o Pauta para seu chat</h3>
@@ -241,15 +260,14 @@ export default function Trails({ chooseFormat, copy, paused, toggleMotion }) {
             </Suspense>
           </div>
         </div>}
-      </div>
     </section>
 
-    <section id="publicar" className="publish-section" aria-labelledby="publish-title">
-      <div className="wrap publish-inner">
+    <section id="publicar" className="wrap lc-sec publish-section" aria-labelledby="publish-title">
+      <div className="ctx publish-inner">
         <div>
-          <h2 id="publish-title">Publique no LinkedIn</h2>
+          <h2 id="publish-title" className="h2">Publique no LinkedIn</h2>
           <p>Você decide quando publicar pela sua conta.</p>
-          <a className="primary" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener noreferrer">
+          <a className="btn btn--ink" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener noreferrer">
             Abrir LinkedIn<ArrowUpRight aria-hidden="true" />
           </a>
         </div>
@@ -261,13 +279,29 @@ export default function Trails({ chooseFormat, copy, paused, toggleMotion }) {
       </div>
     </section>
 
-    <section id="duvidas" className="wrap faq-section" aria-labelledby="faq-title">
-      <h2 id="faq-title">Dúvidas antes de começar</h2>
-      <div className="faq-list">
-        {questions.map(([question, answer]) => <details key={question}>
-          <summary>{question}<ChevronDown aria-hidden="true" /></summary>
-          <p>{answer}</p>
-        </details>)}
+    <section id="duvidas" className="wrap lc-sec faq-section" aria-labelledby="faq-title">
+      <div className="lc-faq">
+        <div className="lc-faq__side"><h2 id="faq-title" className="h2">Dúvidas antes<br />{' '}<span className="dim">de começar.</span></h2></div>
+        <div className="qa fq">
+          {questions.map(([question, answer]) => <details key={question}>
+            <summary>{question}<i aria-hidden="true" /></summary>
+            <div><p>{answer}</p></div>
+          </details>)}
+        </div>
+      </div>
+    </section>
+    <section className="end end--cta" aria-labelledby="start-title">
+      <div className="wrap end__cta">
+        <div className="ctx ctx--solo">
+          <div className="ctx__copy">
+            <h2 id="start-title" className="h2">Qual vai ser<br />{' '}<span className="dim">seu primeiro post?</span></h2>
+            <div className="end__acts">
+              <a className="btn btn--ink btn--lg" href="?prompts=1#trilhas" onClick={event => follow(event, 'ia')}>
+                Ver ideias de post<ArrowRight aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </>;

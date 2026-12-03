@@ -9,6 +9,10 @@ test('a demonstração leva da ideia ao editor e explica a publicação manual',
   await preview.getByRole('button', { name: 'Copiar roteiro' }).click();
   await expect(preview.getByRole('button', { name: 'Copiado' })).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('Eu mesmo vou publicar.');
+  const notice = page.locator('#message');
+  await expect(notice).toContainText('Prompt copiado');
+  await notice.getByRole('button', { name: 'Dispensar aviso' }).click();
+  await expect(notice).toBeEmpty();
   await preview.getByRole('radio', { name: 'Publicação' }).click();
   await expect(preview.getByText('Anexe o PDF como Documento.')).toBeVisible();
   await preview.getByRole('link', { name: 'Ver instruções' }).click();
@@ -20,7 +24,7 @@ test('a demonstração leva da ideia ao editor e explica a publicação manual',
   await preview.getByRole('radio', { name: 'Texto' }).click();
   await expect(preview.getByRole('heading', { name: 'Meu primeiro portfólio' })).toBeVisible();
   await preview.getByRole('radio', { name: 'Carrossel' }).click();
-  await expect(preview.getByText('Meu primeiro portfólio')).toBeVisible();
+  await expect(preview.getByRole('figure').getByText('Meu primeiro portfólio')).toBeVisible();
   await preview.getByRole('link', { name: 'Abrir editor' }).click();
   await expect(page.getByRole('heading', { name: 'Editar carrossel' })).toBeVisible();
   await expect(page).toHaveURL(/formato=carrossel/);

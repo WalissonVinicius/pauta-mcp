@@ -1,10 +1,10 @@
 import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { Button, CloseButton, Input, Popover, PopoverButton, PopoverPanel, Textarea } from '@headlessui/react';
+import { Button, Input, Textarea } from '@headlessui/react';
 import * as Dialog from '@radix-ui/react-dialog';
 import * as ToggleGroup from '@radix-ui/react-toggle-group';
 import { useReducedMotion } from 'motion/react';
 import {
-  ArrowLeft, ArrowUpRight, BookOpen, BriefcaseBusiness, Check, ChevronDown, CircleHelp, ClipboardPaste,
+  ArrowLeft, ArrowUpRight, BookOpen, BriefcaseBusiness, Check, CircleHelp, ClipboardPaste,
   Copy, FileText, FolderOpen, GalleryHorizontalEnd, Image as ImageIcon, Lightbulb, LockKeyhole, Monitor,
   Smartphone, Trash2, Type, UserRound, X,
 } from 'lucide-react';
@@ -21,6 +21,7 @@ import DevicePreview from './components/DevicePreview.jsx';
 import Workshop from './features/Workshop.jsx';
 import RevisionTools from './features/RevisionTools.jsx';
 import Trails from './features/trails/Trails.jsx';
+import { HyzeFooter, HyzeNavigation } from './features/trails/HyzeShell.jsx';
 import GuideButton from './components/GuideButton.jsx';
 import { PromptLibrary } from './features/prompts/PromptLibrary.jsx';
 import { guides } from '../supabase/functions/pauta-api/mcp.js';
@@ -287,29 +288,20 @@ export default function App() {
   }
 
   function close() { setModal(null); setPending(''); }
-  return <>
+  const noticeClass = format === 'inicio'
+    ? 'toast pauta-toast' + (message ? ' is-on' : '')
+    : 'notice' + (message ? ' visible' : '');
+  return <div className={format === 'inicio' ? 'mk hyze-pauta' : undefined}>
     <a className="skip-link" href={format === 'inicio' ? '#trilhas' : format === 'texto' ? '#editor' : '#editor-visual'}>{format === 'inicio' ? 'Ir às trilhas' : 'Ir ao editor'}</a>
-    <header className="masthead">
+    {format === 'inicio' ? <HyzeNavigation formats={formats} followTrail={followTrail} /> : <header className="masthead">
       <div className="nav wrap">
         <a className="brand" href="./" onClick={event => followTrail(event, 'inicio')} aria-label="Pauta, início"><img src={brand} alt="" width="32" height="32" />Pauta</a>
         <nav aria-label="Navegação principal">
-          {format === 'inicio' ? <>
-            <Popover className="tool-menu">
-              <PopoverButton className="quiet tool-menu-trigger">Editores<ChevronDown aria-hidden="true" /></PopoverButton>
-              <PopoverPanel className="tool-menu-panel">
-                {formats.map(({ key, label, icon: Icon }) =>
-                  <CloseButton as="a" href={'?formato=' + key} key={key} onClick={event => followTrail(event, key)}>
-                    <Icon aria-hidden="true" />{label}
-                  </CloseButton>)}
-              </PopoverPanel>
-            </Popover>
-            <a className="nav-demo" href="#demonstracao">Ver o fluxo</a>
-            <a className="nav-publish" href="#publicar">Como publicar</a>
-          </> : <PromptLibrary format={format} copy={copy} />}
+          <PromptLibrary format={format} copy={copy} />
         </nav>
       </div>
-    </header>
-    <main className="studio-shell">
+    </header>}
+    <main className={format === 'inicio' ? 'studio-shell lc' : 'studio-shell'}>
       {format === 'inicio' && <Trails chooseFormat={followTrail} copy={copy} paused={animationsPaused}
         toggleMotion={() => setAnimationsPaused(value => !value)} />}
       <section className="studio-shell-body" aria-labelledby="studio-title" hidden={format === 'inicio'}>
@@ -366,18 +358,18 @@ export default function App() {
       </div>}
       </section>
     </main>
-    <footer className="site-footer">
+    {format === 'inicio' ? <HyzeFooter formats={formats} followTrail={followTrail} showModal={showModal} repo={repo} /> : <footer className="site-footer">
       <div className="footer wrap">
         <div className="footer-brand"><img src={brand} width="28" height="28" alt="" /><strong>Pauta</strong></div>
         <div className="footer-links">
           <Button id="privacy-open" className="quiet" onClick={() => showModal('privacy')}><LockKeyhole aria-hidden="true" />Privacidade dos arquivos</Button>
-          {format !== 'inicio' && <a href="./#publicar">Como publicar</a>}
+          <a href="./#publicar">Como publicar</a>
           <GuideButton id="agent-open" onClick={() => showModal('agent')}>Guia do agente</GuideButton>
           <a href={repo} target="_blank" rel="noopener noreferrer"><BookOpen aria-hidden="true" />Projeto no GitHub</a>
         </div>
       </div>
-    </footer>
-    <div id="message" className={'notice' + (message ? ' visible' : '')} role="status" aria-live="polite">
+    </footer>}
+    <div id="message" className={noticeClass} role="status" aria-live="polite">
       {message && <><CircleHelp aria-hidden="true" />{message}<Button aria-label="Dispensar aviso" onClick={() => setMessage('')}><X /></Button></>}
     </div>
     <Dialog.Root open={Boolean(modal)} onOpenChange={open => { if (!open) close(); }}>
@@ -423,5 +415,5 @@ export default function App() {
         </Dialog.Content>
       </Dialog.Portal>}
     </Dialog.Root>
-  </>;
+  </div>;
 }
