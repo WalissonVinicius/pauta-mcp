@@ -7,9 +7,9 @@ import Stack from '../../components/Stack.jsx';
 import GlareHover from '../../components/GlareHover.jsx';
 import PaperSurface from '../../components/PaperSurface.jsx';
 import { CopyButton } from '../../components/CopyButton.jsx';
-import camera from '../../assets/studio-cover.webp';
-import architecture from '../../assets/studio-architecture-thumb.webp';
-import print from '../../assets/studio-print-thumb.webp';
+import architecture from '../../assets/studio-architecture.webp';
+import architectureThumb from '../../assets/studio-architecture-thumb.webp';
+import lightThumb from '../../assets/folhas-de-luz-thumb.webp';
 import brand from '../../../web/assets/mark.svg';
 import './hyze-components.css';
 import './trails.css';
@@ -26,9 +26,9 @@ const fullPrompt = [
 ].join('\n\n');
 
 const formats = [
-  { id: 'texto', label: 'Texto', title: 'Escrever um post', detail: 'Revise a legenda com uma prévia de leitura.', icon: FileText },
-  { id: 'imagem', label: 'Imagem', title: 'Montar uma imagem', detail: 'Traga sua foto ou escolha uma da galeria. Baixe em PNG.', icon: ImageIcon },
-  { id: 'carrossel', label: 'Carrossel', title: 'Criar um carrossel', detail: 'Organize as páginas e exporte um PDF.', icon: Images },
+  { id: 'texto', label: 'Texto', title: 'Escrever um post', detail: 'Escreva, revise e copie o texto.', icon: FileText },
+  { id: 'imagem', label: 'Imagem', title: 'Montar uma imagem', detail: 'Escolha uma foto e baixe em PNG.', icon: ImageIcon },
+  { id: 'carrossel', label: 'Carrossel', title: 'Criar um carrossel', detail: 'Organize as páginas e baixe um PDF.', icon: Images },
 ];
 const steps = [
   { id: 'ideia', label: 'Ideia', note: 'Encontre um assunto' },
@@ -45,7 +45,7 @@ const questions = [
   ['Preciso de uma IA para usar o editor?', 'Você pode escrever, montar uma imagem ou exportar um carrossel direto no site. A IA ajuda quando você quer ideias ou uma revisão.'],
   ['Onde ficam meus rascunhos?', 'Os rascunhos, as fotos importadas e as páginas ficam neste navegador.'],
 ];
-const pages = [print, architecture].map(src => <img key={src} src={src} width="180" height="224" alt="" />);
+const pages = [lightThumb, architectureThumb].map(src => <img key={src} src={src} width="180" height="224" alt="" />);
 
 function focusTrail() {
   const trail = document.getElementById('trilhas');
@@ -56,8 +56,8 @@ function focusTrail() {
 function GalleryPreview({ preview, animated }) {
   if (preview === 'imagem') {
     return <GlareHover className="gallery-photo" width="100%" height="100%" borderRadius="0"
-      borderColor="transparent" glareColor="#fff4dd" glareOpacity={animated ? .2 : 0}>
-      <img src={camera} width="600" height="750" alt="Câmera analógica sobre papel laranja" fetchPriority="high" />
+      borderColor="transparent" glareColor="#ede2ff" glareOpacity={animated ? .2 : 0}>
+      <img src={architecture} width="600" height="750" alt="Parede com uma janela redonda e sombra diagonal" />
       <span>Meu primeiro<br /> portfólio</span>
     </GlareHover>;
   }
@@ -120,8 +120,8 @@ export default function Trails({ chooseFormat, copy, paused, toggleMotion }) {
         {animated && <Suspense fallback={null}><div className="home-beams" aria-hidden="true"><BackgroundBeams /></div></Suspense>}
       </div>
       <div className="wrap hero__in">
-        <h1 id="studio-title" className="h1">Crie para o LinkedIn.<br />{' '}<span className="shine">Do texto ao carrossel.</span></h1>
-        <p className="sub">Use os prompts na sua IA ou prepare o post direto no Pauta. Publique pela sua conta quando estiver pronto.</p>
+        <h1 id="studio-title" className="h1">Crie seu post<br />{' '}<span className="shine">para o LinkedIn.</span></h1>
+        <p className="sub">Peça ideias à sua IA ou crie texto, imagem e carrossel aqui.</p>
         <div className="ctas">
           <a className="btn btn--ink" href="?prompts=1#trilhas" onClick={event => follow(event, 'ia')}>
             Usar na minha IA<ArrowRight aria-hidden="true" />
@@ -225,7 +225,7 @@ export default function Trails({ chooseFormat, copy, paused, toggleMotion }) {
 
     <section id="trilhas" className="wrap lc-sec trail-section" tabIndex={-1} aria-labelledby="trails-title">
         <header className="lc-head trail-header">
-          <h2 id="trails-title" className="h2">Escolha como começar</h2>
+          <h2 id="trails-title" className="h2">{mode === 'ia' ? 'Prompts para sua IA' : 'Escolha o formato do seu post'}</h2>
           <ToggleGroup.Root className="format-switch trail-tabs" type="single" value={mode} aria-label="Como você quer criar?"
             onValueChange={next => { if (next) select(next); }}>
             <ToggleGroup.Item value="site">Criar no site</ToggleGroup.Item>
@@ -235,7 +235,7 @@ export default function Trails({ chooseFormat, copy, paused, toggleMotion }) {
         {mode === 'site' ? <div className="kinds lc-kinds trail-formats">
           {formats.map(({ id, title, detail, icon: Icon }) => <article key={id} className={'kind kind--tall trail-card ' + id}>
             <div className="kind__art" aria-hidden="true">
-              {id === 'imagem' && <img className="trail-card-image" src={camera} alt="" loading="lazy" />}
+              {id === 'imagem' && <img className="trail-card-image" src={architectureThumb} alt="" loading="lazy" />}
               {id === 'carrossel' && <div className="trail-card-pages"><Stack cards={pages} disableDrag reducedMotion={!animated} /></div>}
               {id === 'texto' && <div className="trail-text-sample"><strong>Meu primeiro portfólio</strong><span>Escolhi cinco fotos e mostrei a página a dois colegas.</span></div>}
             </div>
@@ -249,8 +249,8 @@ export default function Trails({ chooseFormat, copy, paused, toggleMotion }) {
         </div> : <div className="home-prompt-panel">
           <aside className="trail-prompt-copy">
             <Bot aria-hidden="true" />
-            <h3>Leve o Pauta para seu chat</h3>
-            <p>Use o roteiro completo ou copie um dos modelos para começar.</p>
+            <h3>Use sua IA do começo ao fim</h3>
+            <p>Copie o prompt e cole no chat que você já usa.</p>
             <CopyButton id="copy-agent-prompt" className="primary" label="Copiar prompt" onCopy={copyPrompt} />
             <a href="./llms.txt" target="_blank" rel="noopener noreferrer">Ler guia para a IA<ArrowUpRight aria-hidden="true" /></a>
           </aside>

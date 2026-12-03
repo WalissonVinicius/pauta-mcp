@@ -3,8 +3,8 @@ import { renderTexture } from './texture.js';
 
 export default function TextureMaker({ onApply }) {
   const [shape, setShape] = useState('ondas');
-  const [ink, setInk] = useState('#ec7137');
-  const [paper, setPaper] = useState('#182e27');
+  const [ink, setInk] = useState('#bba7ff');
+  const [paper, setPaper] = useState('#211930');
   const [preview, setPreview] = useState(null);
   const [error, setError] = useState('');
   const [applying, setApplying] = useState(false);

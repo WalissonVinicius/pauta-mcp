@@ -20,7 +20,7 @@ test('a demonstração leva da ideia ao editor e explica a publicação manual',
   await page.locator('#duvidas summary').first().click();
   await expect(page.getByText(/você faz a publicação/)).toBeVisible();
   await preview.getByRole('radio', { name: 'Rascunho' }).click();
-  await expect(preview.getByRole('img', { name: /Câmera analógica/ })).toBeVisible();
+  await expect(preview.getByRole('img', { name: /janela redonda/ })).toBeVisible();
   await preview.getByRole('radio', { name: 'Texto' }).click();
   await expect(preview.getByRole('heading', { name: 'Meu primeiro portfólio' })).toBeVisible();
   await preview.getByRole('radio', { name: 'Carrossel' }).click();
@@ -33,7 +33,8 @@ test('a demonstração leva da ideia ao editor e explica a publicação manual',
 test('os formatos abrem editores separados e a cópia do prompt mantém as cores do site', async ({ page, context, isMobile }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('./');
-  const tracks = page.getByRole('region', { name: 'Escolha como começar' });
+  const tracks = page.locator('#trilhas');
+  await expect(tracks.getByRole('heading', { name: 'Escolha o formato do seu post' })).toBeVisible();
   await expect(tracks.getByRole('link')).toHaveCount(3);
   await expect(page.getByRole('heading', { name: 'Editar imagem' })).toHaveCount(0);
   await expect(page.locator('.home-beams svg')).toBeVisible();
@@ -41,14 +42,15 @@ test('os formatos abrem editores separados e a cópia do prompt mantém as cores
   await expect(page.locator('.home-beams')).toHaveCount(0);
   await page.getByRole('link', { name: 'Usar na minha IA' }).click();
   await expect(tracks).toBeFocused();
+  await expect(tracks.getByRole('heading', { name: 'Prompts para sua IA' })).toBeVisible();
   const copy = page.locator('#copy-agent-prompt');
   if (!isMobile) {
     await copy.hover();
-    await expect(copy).toHaveCSS('background-color', 'rgb(255, 184, 158)');
+    await expect(copy).toHaveCSS('background-color', 'rgb(211, 199, 255)');
   }
   await copy.click();
   await expect(copy).toHaveText('Copiado');
-  if (!isMobile) await expect(copy).toHaveCSS('background-color', 'rgb(255, 184, 158)');
+  if (!isMobile) await expect(copy).toHaveCSS('background-color', 'rgb(211, 199, 255)');
   const prompt = await page.evaluate(() => navigator.clipboard.readText());
   expect(prompt).toContain('https://pauta.walisson.dev/llms.txt');
   expect(prompt).toContain('fonte primária');

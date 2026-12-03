@@ -21,7 +21,7 @@
   padding-block: 16% 8%;
   scrollbar-width: thin;
 }
-.phone-proof-screen:focus-visible { outline: 3px solid #455de0; outline-offset: -4px; }
+.phone-proof-screen:focus-visible { outline: 3px solid #8767d5; outline-offset: -4px; }
 .phone-proof-screen .post.mobile {
   width: 100%;
   max-width: none;

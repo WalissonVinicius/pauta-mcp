@@ -94,7 +94,7 @@ function Brief({ kind, setKind, copy }) {
       </ToggleGroup.Root>
       <div className="brief-actions">
         <Workshop kind={kind} copy={copy} />
-        <StarBorder id="copy-instructions" type="button" color="#ffbc93"
+        <StarBorder id="copy-instructions" type="button" color="var(--studio-accent)"
           onClick={() => copy(instructions(kind), 'Roteiro copiado. Cole na conversa com a sua IA.')}>
           <Copy aria-hidden="true" /> Copiar para minha IA
         </StarBorder>
